@@ -2352,7 +2352,7 @@
       }
     }
   },
-  "currentGridLineColor": "#000000",
+  "currentGridLineColor": "#ffffff",
   "currentGridFrameEnabled": true,
   "currentIntervalColor": "#172236",
   "currentIntervalFontColor": "#ffffff",
