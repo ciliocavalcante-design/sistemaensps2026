@@ -2844,7 +2844,7 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                 const footerPrint = document.createElement('div');
                 footerPrint.classList.add('print-footer');
                 const footerP = document.createElement('p');
-                footerP.textContent = 'ENSPS - Calendário 2026';
+                footerP.textContent = getCalendarLabel(getActiveCalendar());
                 footerPrint.appendChild(footerP);
                 const footerImg = document.createElement('img');
                 footerImg.id = 'printFooterLogo';
