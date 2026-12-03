@@ -1589,15 +1589,23 @@
         "2027-01-23": [
           {
             "id": "evt_2027_83b4237e7eb40587",
-            "text": "Boas-vindas ao aluno (Sábado letivo) [proposta baseada em 2026]",
+            "text": "Boas-vindas ao aluno (Sábado letivo)",
             "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-01-27": [
+          {
+            "id": "evt_provas2027_54dffc4631a3cd67",
+            "text": "Av. Parcial EF II - Redação (1ª Etapa)",
+            "color": "green",
             "customColor": null
           }
         ],
         "2027-02-03": [
           {
-            "id": "evt_mv0y13zq_4l",
-            "text": "Av. Parcial EF - Gram/Filo (1ª Etapa)",
+            "id": "evt_provas2027_d77e771d9b7e2dd5",
+            "text": "Av. Parcial EF II - Gram/Filo (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -1636,15 +1644,15 @@
         ],
         "2027-02-17": [
           {
-            "id": "evt_mv0y163n_4m",
-            "text": "Av. Parcial EF - Mat/Hist (1ª Etapa)",
+            "id": "evt_provas2027_7ac26948c2984f11",
+            "text": "Av. Parcial EF II - Mat/Hist (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
         ],
         "2027-02-22": [
           {
-            "id": "evt_mv0y1q9a_4q",
+            "id": "evt_provas2027_a444b9e896aef5ba",
             "text": "Av. Parcial EM - 1º Dia (1ª Etapa)",
             "color": "green",
             "customColor": null
@@ -1652,8 +1660,8 @@
         ],
         "2027-02-24": [
           {
-            "id": "evt_mv0y17wj_4n",
-            "text": "Av. Parcial EF - Geo/Ing (1ª Etapa)",
+            "id": "evt_provas2027_3118b30a69a11f47",
+            "text": "Av. Parcial EF II - Geo/Ing (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -1676,7 +1684,7 @@
         ],
         "2027-03-01": [
           {
-            "id": "evt_mv0y3idc_6t",
+            "id": "evt_provas2027_81b56be3308e5235",
             "text": "Av. Parcial EM - 2º Dia (1ª Etapa)",
             "color": "green",
             "customColor": null
@@ -1684,32 +1692,16 @@
         ],
         "2027-03-03": [
           {
-            "id": "evt_mv0y2mv4_6l",
-            "text": "Av. Parcial EF - Cie/Parad (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-03-08": [
-          {
-            "id": "evt_mv0y2ppx_6m",
-            "text": "Av. Bimestral EF - Redação (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-03-09": [
-          {
-            "id": "evt_mv0y2seo_6n",
-            "text": "Av. Bimestral EF - Redação (1ª Etapa)",
+            "id": "evt_provas2027_e6c455a949307891",
+            "text": "Av. Parcial EF II - Cie/Parad (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
         ],
         "2027-03-10": [
           {
-            "id": "evt_mv0y2tpa_6o",
-            "text": "Av. Bimestral EF - Gram/Filo (1ª Etapa)",
+            "id": "evt_provas2027_1602aedbc14ffa83",
+            "text": "Av. Bimestral EF II - Redação/Gram/Filo (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -1725,7 +1717,7 @@
         "2027-03-13": [
           {
             "id": "evt_2027_68349d008ad8a7ab",
-            "text": "Semana da Poesia (Sábado letivo) [proposta baseada em 2026]",
+            "text": "Semana da Poesia (Sábado letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -1740,8 +1732,8 @@
         ],
         "2027-03-17": [
           {
-            "id": "evt_mv0y2wim_6q",
-            "text": "Av. Bimestral EF - Mat/Hist (1ª Etapa)",
+            "id": "evt_provas2027_0556c470694ec9a2",
+            "text": "Av. Bimestral EF II - Mat/Hist (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -1776,10 +1768,18 @@
             "customColor": null
           }
         ],
+        "2027-03-29": [
+          {
+            "id": "evt_provas2027_01259b59b38fa496",
+            "text": "Av. Bimestral EM - 1º Dia (1ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
         "2027-03-31": [
           {
-            "id": "evt_2027_b5c59b4fbde6652f",
-            "text": "Av. Bimestral EF II - Geo/Ing (1ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_d6ff3a94b4180c09",
+            "text": "Av. Bimestral EF II - Geo/Ing (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -1794,16 +1794,16 @@
         ],
         "2027-04-05": [
           {
-            "id": "evt_2027_322a1fbc81c28dac",
-            "text": "Av. Bimestral EM - 1º Dia (1ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_27a025ba10c5bd0e",
+            "text": "Av. Bimestral EM - 2º Dia (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
         ],
         "2027-04-07": [
           {
-            "id": "evt_2027_f5b90d4995e3869e",
-            "text": "Av. Bimestral EF II Cie/Parad | EM - 2ºDia (1ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_fec32c75d193bc92",
+            "text": "Av. Bimestral EF II - Cie/Parad (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -1811,7 +1811,7 @@
         "2027-04-08": [
           {
             "id": "evt_2027_4259e11ccca91fc5",
-            "text": "2ª Chamadas EF II/EM (1ª Etapa) [proposta baseada em 2026]",
+            "text": "2ª Chamadas EF II/EM (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -1819,7 +1819,7 @@
         "2027-04-09": [
           {
             "id": "evt_2027_b1383e397731c519",
-            "text": "2ª Chamada / Final 1ª Etapa — EF II/EM [proposta baseada em 2026]",
+            "text": "2ª Chamada / Final 1ª Etapa — EF II/EM",
             "color": "yellow",
             "customColor": null
           }
@@ -1827,7 +1827,7 @@
         "2027-04-10": [
           {
             "id": "evt_2027_ea1d9a06bdab87a4",
-            "text": "Reunião Pedagógica (Letivo) [proposta baseada em 2026]",
+            "text": "Reunião Pedagógica (Letivo)",
             "color": "yellow",
             "customColor": null
           },
@@ -1841,15 +1841,15 @@
         "2027-04-12": [
           {
             "id": "evt_2027_be737a10470916d1",
-            "text": "Início 2ª Etapa — EF II/EM [proposta baseada em 2026]",
+            "text": "Início 2ª Etapa — EF II/EM",
             "color": "yellow",
             "customColor": null
           }
         ],
         "2027-04-14": [
           {
-            "id": "evt_2027_628935a5ca8a171a",
-            "text": "Av. Parcial EF II - Redação (2ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_665c9c44cbc7c3a9",
+            "text": "Av. Parcial EF II - Redação (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -1857,16 +1857,8 @@
         "2027-04-17": [
           {
             "id": "evt_2027_fe79f73763ce8e65",
-            "text": "Beleza ENSPS — registro letivo (Sábado letivo) [proposta baseada em 2026]",
+            "text": "Beleza ENSPS — registro letivo (Sábado letivo)",
             "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2027-04-20": [
-          {
-            "id": "evt_2027_a696eeb381f5c338",
-            "text": "Av. Parcial EF II - Gram/Filo (2ª Etapa) [proposta baseada em 2026]",
-            "color": "green",
             "customColor": null
           }
         ],
@@ -1881,15 +1873,15 @@
         "2027-04-27": [
           {
             "id": "evt_2027_84fdf075e6b9c168",
-            "text": "Entrega dos Boletins da 1ª Etapa [proposta baseada em 2026]",
+            "text": "Entrega dos Boletins da 1ª Etapa",
             "color": "green",
             "customColor": null
           }
         ],
         "2027-04-28": [
           {
-            "id": "evt_2027_cdc08f4f1fef21f3",
-            "text": "Av. Parcial EF II - Mat/Hist (2ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_206a7b47285dbbc5",
+            "text": "Av. Parcial EF II - Gram/Filo (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -1902,18 +1894,18 @@
             "customColor": null
           }
         ],
-        "2027-05-05": [
+        "2027-05-03": [
           {
-            "id": "evt_2027_153d864ccc893bbb",
-            "text": "Av. Parcial EF II - Geo/Ing (2ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_1b753d7f043b7894",
+            "text": "Av. Parcial EM - 1º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
         ],
-        "2027-05-07": [
+        "2027-05-05": [
           {
-            "id": "evt_2027_b86c82025763c232",
-            "text": "Av. Parcial EM - 1º Dia (2ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_ead2ebaf36bec036",
+            "text": "Av. Parcial EF II - Mat/Hist (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -1926,26 +1918,34 @@
             "customColor": null
           }
         ],
-        "2027-05-11": [
+        "2027-05-10": [
           {
-            "id": "evt_2027_0da6406bac5c35cc",
-            "text": "Av. Parcial EM - 2º Dia (2ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_84b608a5c1bf0f01",
+            "text": "Av. Parcial EM - 2º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
         ],
         "2027-05-12": [
           {
-            "id": "evt_2027_22d71a0cf484977e",
-            "text": "Av. Parcial EF II - Cie/Parad (2ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_c1b011307bf59f50",
+            "text": "Av. Parcial EF II - Geo/Ing (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-19": [
+          {
+            "id": "evt_provas2027_8da4111a64a43db3",
+            "text": "Av. Parcial EF II - Cie/Parad (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
         ],
         "2027-05-26": [
           {
-            "id": "evt_2027_2751f5a0bea39f95",
-            "text": "Aulas Complementares EF II [proposta baseada em 2026]",
+            "id": "evt_provas2027_c50ff87546a6b6f1",
+            "text": "Av. Bimestral EF II - Redação/Gram/Filo (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -1961,8 +1961,16 @@
         "2027-05-28": [
           {
             "id": "evt_2027_1234aba9d9560d38",
-            "text": "Gincana ENSPS - Tudo Junto e Misturado 2027 [proposta baseada em 2026]",
+            "text": "Gincana ENSPS - Tudo Junto e Misturado 2027",
             "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-06-02": [
+          {
+            "id": "evt_provas2027_b8542a4ec1c11edf",
+            "text": "Av. Bimestral EF II - Mat/Hist (2ª Etapa)",
+            "color": "green",
             "customColor": null
           }
         ],
@@ -1971,6 +1979,14 @@
             "id": "evt_2027_d0b5eb8eb87bbb86",
             "text": "1º Simulado — registro letivo (Sábado letivo)",
             "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-06-09": [
+          {
+            "id": "evt_provas2027_3b1a4412e20a0e86",
+            "text": "Av. Bimestral EF II - Geo/Ing (2ª Etapa)",
+            "color": "green",
             "customColor": null
           }
         ],
@@ -1984,40 +2000,16 @@
         ],
         "2027-06-14": [
           {
-            "id": "evt_2027_62ea286ff01dee73",
-            "text": "Av. Bimestral EF II - Redação / Aula normal (2ª Etapa) [proposta baseada em 2026]",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-06-15": [
-          {
-            "id": "evt_2027_48a7ecd68f9640c3",
-            "text": "Av. Bimestral EF II - Gram/Filo (2ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_e36673cec417c3a0",
+            "text": "Av. Bimestral EM - 1º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
         ],
         "2027-06-16": [
           {
-            "id": "evt_2027_817624f402b97e9a",
-            "text": "Av. Bimestral EF II - Mat/Hist (2ª Etapa) [proposta baseada em 2026]",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-06-17": [
-          {
-            "id": "evt_2027_a716efe20f5c6b78",
-            "text": "Av. Bimestral EF II - Geo/Ing | EM - 1º Dia (2ª Etapa) [proposta baseada em 2026]",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-06-18": [
-          {
-            "id": "evt_2027_ebc1353472021a37",
-            "text": "Av. Bimestral EF II - Cie/Parad | EM - 2º Dia (2ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_23783506647f462f",
+            "text": "Av. Bimestral EF II - Cie/Parad (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2033,7 +2025,13 @@
         "2027-06-21": [
           {
             "id": "evt_2027_6ad08faec48ed1f4",
-            "text": "2ª Chamada EF II/EM (2ª Etapa) [proposta baseada em 2026]",
+            "text": "2ª Chamada EF II/EM (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_provas2027_41fe1ae20f4b4a5d",
+            "text": "Av. Bimestral EM - 2º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2041,7 +2039,7 @@
         "2027-06-22": [
           {
             "id": "evt_2027_350d85d4789c30ad",
-            "text": "2ª Chamada EF II/EM (2ª Etapa) [proposta baseada em 2026]",
+            "text": "2ª Chamada EF II/EM (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2049,7 +2047,7 @@
         "2027-06-23": [
           {
             "id": "evt_mx7y7koe_t",
-            "text": "Final 2ª Etapa / Entrega de Provas e Boletins — EF II/EM [proposta]",
+            "text": "Final 2ª Etapa / Entrega de Provas e Boletins — EF II/EM",
             "color": "green",
             "customColor": null
           }
@@ -2330,18 +2328,26 @@
             "customColor": null
           }
         ],
+        "2027-07-28": [
+          {
+            "id": "evt_provas2027_8c4a9b49c72d8655",
+            "text": "Av. Parcial EF II - Redação (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
         "2027-08-04": [
           {
-            "id": "evt_2027_97828cb3bfeb67f7",
-            "text": "Av. Parcial EF II - Redação (3ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_31844649ba11bf4c",
+            "text": "Av. Parcial EF II - Gram/Filo (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
         ],
         "2027-08-11": [
           {
-            "id": "evt_2027_9fe9ff483ca56572",
-            "text": "Av. Parcial EF II - Gram/Filo (3ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_0e013889c9ea6752",
+            "text": "Av. Parcial EF II - Mat/Hist (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2362,18 +2368,18 @@
             "customColor": null
           }
         ],
-        "2027-08-18": [
+        "2027-08-16": [
           {
-            "id": "evt_2027_f0126aa3b38a8ec5",
-            "text": "Av. Parcial EF II - Mat/Hist (3ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_9543a678dd593f01",
+            "text": "Av. Parcial EM - 1º Dia (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
         ],
-        "2027-08-20": [
+        "2027-08-18": [
           {
-            "id": "evt_2027_59226eb2409bfc8c",
-            "text": "Av. Parcial EM - 1º Dia (3ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_37a93df20b84738b",
+            "text": "Av. Parcial EF II - Geo/Ing (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2386,34 +2392,26 @@
             "customColor": null
           }
         ],
+        "2027-08-23": [
+          {
+            "id": "evt_provas2027_0334eea639f5e133",
+            "text": "Av. Parcial EM - 2º Dia (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
         "2027-08-25": [
           {
-            "id": "evt_2027_83c0000146e20252",
-            "text": "Av. Parcial EF II - Geo/Ing (3ª Etapa) | EM - 2ºDia (3ª Etapa) [proposta baseada em 2026]",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-08-27": [
-          {
-            "id": "evt_2027_408e19ed133797ec",
-            "text": "Av. Parcial EF II Cie/Parad [proposta baseada em 2026]",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-08-31": [
-          {
-            "id": "evt_2027_18306a75e072a889",
-            "text": "Av. Bimestral EF II - Redação (3ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_484380ccb42a4a9b",
+            "text": "Av. Parcial EF II - Cie/Parad (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
         ],
         "2027-09-01": [
           {
-            "id": "evt_2027_c7bc96629c4ca015",
-            "text": "Av. Bimestral EF II - Gram/Filo (3ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_6fa4ac77b1b0929b",
+            "text": "Av. Bimestral EF II - Redação/Gram/Filo (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2428,8 +2426,8 @@
         ],
         "2027-09-08": [
           {
-            "id": "evt_2027_b20949815295e4df",
-            "text": "Av. Bimestral EF II - Mat/Hist (3ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_64a70ea042bf07ef",
+            "text": "Av. Bimestral EF II - Mat/Hist (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2444,8 +2442,8 @@
         ],
         "2027-09-15": [
           {
-            "id": "evt_2027_4d847108224ae6b6",
-            "text": "Av. Bimestral EF II - Geo/Ing (3ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_e2ccc9eacb7865d2",
+            "text": "Av. Bimestral EF II - Geo/Ing (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2458,18 +2456,26 @@
             "customColor": null
           }
         ],
+        "2027-09-20": [
+          {
+            "id": "evt_provas2027_51d5efa06c4ffe37",
+            "text": "Av. Bimestral EM - 1º Dia (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
         "2027-09-21": [
           {
             "id": "evt_2027_a9e07b9d7459bdda",
-            "text": "Aula Normal (Manhã) / Organização dos Estandes (Tarde) [proposta baseada em 2026]",
+            "text": "Aula Normal (Manhã) / Organização dos Estandes (Tarde)",
             "color": "green",
             "customColor": null
           }
         ],
         "2027-09-22": [
           {
-            "id": "evt_2027_b8be261fc0558e16",
-            "text": "Av. Bimestral EF II - Cie/Parad | EM - 1º Dia (3ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_b30706e5f4fb8842",
+            "text": "Av. Bimestral EF II - Cie/Parad (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2483,15 +2489,15 @@
           },
           {
             "id": "evt_2027_bf145a0863bbd495",
-            "text": "Feira Científico-Cultural — registro letivo (Sábado letivo) [proposta baseada em 2026]",
+            "text": "Feira Científico-Cultural — registro letivo (Sábado letivo)",
             "color": "yellow",
             "customColor": null
           }
         ],
-        "2027-10-01": [
+        "2027-09-27": [
           {
-            "id": "evt_2027_52834265c13c4a57",
-            "text": "Av. Bimestral EM - 2º Dia (3ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_9a768553c4fe551d",
+            "text": "Av. Bimestral EM - 2º Dia (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2499,7 +2505,7 @@
         "2027-10-02": [
           {
             "id": "evt_2027_3f762b109fe8f810",
-            "text": "Reunião Pedagógica (Letivo) [proposta baseada em 2026]",
+            "text": "Reunião Pedagógica (Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -2507,7 +2513,7 @@
         "2027-10-04": [
           {
             "id": "evt_2027_4dd35c5febbbb0d0",
-            "text": "2ª Chamadas EF II/EM (3ª Etapa) [proposta baseada em 2026]",
+            "text": "2ª Chamadas EF II/EM (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2515,7 +2521,7 @@
         "2027-10-05": [
           {
             "id": "evt_2027_1251acec8966c00f",
-            "text": "Final 3ª Etapa — EF II/EM [proposta baseada em 2026]",
+            "text": "Final 3ª Etapa — EF II/EM",
             "color": "yellow",
             "customColor": null
           }
@@ -2523,7 +2529,7 @@
         "2027-10-06": [
           {
             "id": "evt_2027_96509a230c3b412a",
-            "text": "Início 4ª Etapa — EF II/EM [proposta baseada em 2026]",
+            "text": "Início 4ª Etapa — EF II/EM",
             "color": "yellow",
             "customColor": null
           }
@@ -2539,7 +2545,7 @@
         "2027-10-13": [
           {
             "id": "evt_2027_84e7b3f8c8cfd59c",
-            "text": "Aulas Complementares EF II [proposta baseada em 2026]",
+            "text": "Aulas Complementares EF II",
             "color": "green",
             "customColor": null
           }
@@ -2547,7 +2553,7 @@
         "2027-10-27": [
           {
             "id": "evt_2027_be60243e17960073",
-            "text": "Aulas Complementares EF II [proposta baseada em 2026]",
+            "text": "Aulas Complementares EF II",
             "color": "green",
             "customColor": null
           }
@@ -2570,8 +2576,8 @@
         ],
         "2027-11-03": [
           {
-            "id": "evt_2027_2ea16a9e7165379d",
-            "text": "Aulas Complementares EF II [proposta baseada em 2026]",
+            "id": "evt_provas2027_da8db75f1322970f",
+            "text": "Av. Bimestral EF II - Redação/Gram/Filo (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2584,10 +2590,18 @@
             "customColor": null
           }
         ],
+        "2027-11-08": [
+          {
+            "id": "evt_provas2027_010cf64d232d2ff3",
+            "text": "Av. Bimestral EM - 1º Dia (4ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
         "2027-11-10": [
           {
-            "id": "evt_2027_d5c8542ecb328bf6",
-            "text": "Aulas Complementares EF II [proposta baseada em 2026]",
+            "id": "evt_provas2027_44a06e8d309126bd",
+            "text": "Av. Bimestral EF II - Mat/Hist (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2601,7 +2615,7 @@
           },
           {
             "id": "evt_2027_6fc3ebdcf96f965d",
-            "text": "Encerramento da Educação Infantil — registro letivo (Sábado letivo) [proposta baseada em 2026]",
+            "text": "Encerramento da Educação Infantil — registro letivo (Sábado letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -2616,16 +2630,8 @@
         ],
         "2027-11-17": [
           {
-            "id": "evt_2027_a53bc0541e31fab9",
-            "text": "Av. Bimestral EF II - Redação/Gram/Filo (4ª Etapa) [proposta baseada em 2026]",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-11-18": [
-          {
-            "id": "evt_2027_fec03961f8956d40",
-            "text": "Av. Bimestral EF II - Mat/Hist (4ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_7686e2b6000ee6e1",
+            "text": "Av. Bimestral EF II - Geo/Ing (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2640,24 +2646,16 @@
         ],
         "2027-11-22": [
           {
-            "id": "evt_2027_4a1ba077b7639980",
-            "text": "Av. Bimestral EF II - Geo/Ing | EM - 1º Dia (4ª Etapa) [proposta baseada em 2026]",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-11-23": [
-          {
-            "id": "evt_2027_c08e84c4a93f508d",
-            "text": "Av. Bimestral EF II - Cie/Parad | EM - 2º Dia (4ª Etapa) [proposta baseada em 2026]",
+            "id": "evt_provas2027_d728cfcd62f45c81",
+            "text": "Av. Bimestral EM - 2º Dia (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
         ],
         "2027-11-24": [
           {
-            "id": "evt_2027_8c90f05198ae68c4",
-            "text": "2ª Chamadas EF II/EM (Registrar) [proposta baseada em 2026]",
+            "id": "evt_provas2027_39179970fcf7316d",
+            "text": "Av. Bimestral EF II - Cie/Parad (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2670,16 +2668,16 @@
             "customColor": null
           },
           {
-            "id": "evt_2027_4ce21eb6deaac274",
-            "text": "2ª Chamadas EF II/EM (Registrar) [proposta baseada em 2026]",
-            "color": "yellow",
+            "id": "evt_provas2027_eb6795062fa935b3",
+            "text": "2ª Chamadas EF II/EM (4ª Etapa)",
+            "color": "green",
             "customColor": null
           }
         ],
         "2027-11-26": [
           {
             "id": "evt_2027_f7d7b5f82eb42bf4",
-            "text": "Entrega dos Boletins Finais — EF II/EM [proposta]",
+            "text": "Entrega dos Boletins Finais — EF II/EM",
             "color": "yellow",
             "customColor": null
           }
@@ -2687,39 +2685,31 @@
         "2027-11-29": [
           {
             "id": "evt_2027_26490a9ee0c6bdc1",
-            "text": "Início da Recuperação — EF II/EM [proposta]",
+            "text": "Início da Recuperação — EF II/EM",
             "color": "yellow",
             "customColor": null
           }
         ],
         "2027-12-06": [
           {
-            "id": "evt_2027_e3b8039400a11fca",
-            "text": "Av. Recuperação EF II/EM [proposta]",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2027-12-07": [
-          {
-            "id": "evt_2027_3a2e5be256075754",
-            "text": "Av. Recuperação EF II/EM [proposta]",
-            "color": "yellow",
+            "id": "evt_provas2027_2924bd502a579ebc",
+            "text": "Avaliações de Recuperação Anual — Ensino Médio",
+            "color": "green",
             "customColor": null
           }
         ],
         "2027-12-08": [
           {
-            "id": "evt_2027_a2fb1950482e6a27",
-            "text": "Av. Recuperação EF II/EM [proposta]",
-            "color": "yellow",
+            "id": "evt_provas2027_7fefb20440fac1d6",
+            "text": "Avaliações de Recuperação Anual — Fundamental II",
+            "color": "green",
             "customColor": null
           }
         ],
         "2027-12-09": [
           {
             "id": "evt_2027_ff5429db9b150839",
-            "text": "Resultados da Recuperação — EF II/EM [proposta]",
+            "text": "Resultados da Recuperação — EF II/EM",
             "color": "yellow",
             "customColor": null
           }
@@ -2742,18 +2732,18 @@
         ]
       },
       "monthNotes": {
-        "2027-02": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial.",
-        "2027-03": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial.\n\nSÁBADOS LETIVOS\n13/03: Semana da Poesia. Fonte: 2026: 14/03; sábado próximo ao esboço.\n\nSemana da Poesia: registro proposto em 13/03. A apresentação de 25/03 preservada do esboço coincide com o feriado da Data Magna; confirmar remanejamento. Projeto Leitura e Arte: registro letivo em 03/04 conforme Word (realização informada em 30/03).",
-        "2027-01": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial.\n\nSÁBADOS LETIVOS\n23/01: Boas-vindas ao aluno. Fonte: 2026: 24/01.\n\nAdaptação da Educação Infantil: 14 e 15/01; entrega do planejamento em 08/01.",
-        "2027-04": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial.\n\nSÁBADOS LETIVOS\n03/04: Projeto Leitura e Arte — registro letivo. Fonte: Word 2027: realização 30/03, registro 03/04.\n10/04: Festa da Páscoa — registro letivo. Fonte: Word 2027: realização 24/03, registro 10/04.\n17/04: Beleza ENSPS — registro letivo. Fonte: 2026: 18/04; realização do evento em 16/04 no Word.",
-        "2027-05": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial.",
-        "2027-06": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial.\n\nSÁBADOS LETIVOS\n05/06: 1º Simulado — registro letivo. Fonte: Word 2027: prova 04/06, registro 05/06.\n12/06: Encerramento do Projeto Rainha/Rei do Milho — registro letivo. Fonte: Word 2027: realização 11/06, registro 12/06.\n\nQuadrilha confirmada pelo responsável em 19/06/2027, sábado letivo. Férias coletivas a partir de 24/06, com retorno em 26/07.",
-        "2027-07": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial.",
-        "2027-08": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial.\n\nSÁBADOS LETIVOS\n14/08: Comemoração do Dia do Estudante — registro letivo. Fonte: Word 2027: comemorações 10 e 12/08, registro 14/08.",
-        "2027-09": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial.\n\nSÁBADOS LETIVOS\n18/09: XXXII Olimpíada de Português — registro letivo. Fonte: Word 2027: prova 17/09, registro 18/09.\n25/09: XXXII Olimpíada de Matemática — registro letivo. Fonte: Word 2027: prova 24/09, registro 25/09.\n25/09: Feira Científico-Cultural — registro letivo. Fonte: 2026: 26/09; proposta próxima.",
-        "2027-10": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial.\n\nSÁBADOS LETIVOS\n30/10: Premiação Anual — registro letivo. Fonte: Word 2027: reunião 29/10, registro 30/10.",
-        "2027-11": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial.\n\nSÁBADOS LETIVOS\n06/11: 2º Simulado — registro letivo. Fonte: Word 2027: prova 05/11, registro 06/11.\n13/11: Noite de Autógrafos — registro letivo. Fonte: Word 2027: realização 18/11, registro 13/11.\n13/11: Encerramento da Educação Infantil — registro letivo. Fonte: 2026: 14/11; proposta próxima ao evento de 19/11 do Word.",
-        "2027-12": "Calendário de EF II e Ensino Médio. Datas identificadas como propostas foram adaptadas de 2026 e aguardam revisão. As avaliações específicas do Infantil/Fundamental I foram retiradas dos dias úteis. Permanecem a adaptação de janeiro, os marcos gerais do ano e os registros de sábados letivos. Avaliações SAS/ENEM aguardam calendário oficial."
+        "2027-02": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
+        "2027-03": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nA apresentação da Semana da Poesia em 25/03 coincide com a Data Magna; revisar esse evento.",
+        "2027-01": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nAdaptação da Educação Infantil: 14 e 15/01. Entrega do planejamento: 08/01.",
+        "2027-04": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
+        "2027-05": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
+        "2027-06": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nQuadrilha em 19/06, sábado letivo. Férias de 24/06 a 25/07; retorno em 26/07.",
+        "2027-07": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
+        "2027-08": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
+        "2027-09": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
+        "2027-10": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
+        "2027-11": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nEnsino Médio: 1º dia em 08/11 e 2º dia em 22/11, devido ao feriado de 15/11. Segunda chamada em 25/11.",
+        "2027-12": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nRecuperação anual: Ensino Médio em 06/12 e Fundamental II em 08/12. Resultados em 09/12."
       },
       "comunicados": [],
       "settings": {
