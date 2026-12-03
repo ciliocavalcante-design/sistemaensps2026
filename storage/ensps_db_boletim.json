@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7zdukq_6u",
+            "id": "evt_mx7ze0yi_6y",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2576,14 +2576,6 @@
             "customColor": null
           }
         ],
-        "2027-12-09": [
-          {
-            "id": "evt_2027_ff5429db9b150839",
-            "text": "Resultados da Recuperação — EF II/EM",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
         "2027-12-25": [
           {
             "id": "evt_mndgx4s8_73",
@@ -2626,7 +2618,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7zdukq_6v",
+            "id": "evt_mx7ze0yi_6z",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2650,7 +2642,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7zdukq_6w",
+            "id": "evt_mx7ze0yi_70",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2737,6 +2729,14 @@
             "id": "evt_mx7zd322_6e",
             "text": "Av. Bimestral EF II - Redação/Gram/Filo (4ª Etapa)",
             "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-12-17": [
+          {
+            "id": "evt_mx7ze0yg_6x",
+            "text": "Resultados da Recuperação — EF II/EM",
+            "color": "yellow",
             "customColor": null
           }
         ]
