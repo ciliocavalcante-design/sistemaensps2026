@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z7qgk_39",
+            "id": "evt_mx7z7w3q_3f",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2696,7 +2696,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7z7qgl_3a",
+            "id": "evt_mx7z7w3q_3g",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2720,7 +2720,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7z7qgl_3b",
+            "id": "evt_mx7z7w3q_3h",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2738,7 +2738,7 @@
           {
             "id": "evt_mx7z7o7e_35",
             "text": "Premiação Anual",
-            "color": "green",
+            "color": "purple",
             "customColor": null
           }
         ]
@@ -2759,8 +2759,8 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 9,
-        "currentSelectedEventColor": "purple",
+        "currentMonth": 10,
+        "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
