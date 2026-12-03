@@ -2873,198 +2873,7 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
                     <title>Boletim Informativo ENSPS - Impressão</title>
                     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-                    <style>
-                        /* Inclui todos os estilos relevantes para impressão */
-                        ${document.querySelector('style').innerHTML}
-                        /* Estilos específicos para a área de impressão */
-                        body {
-                            margin: 0;
-                            padding: 0;
-                            font-family: 'Roboto', sans-serif;
-                            color: #000;
-                            background-color: #fff;
-                        }
-                        .print-area {
-                            width: 100%;
-                            margin: 0;
-                            padding: 0;
-                        }
-                        /* Oculta o título principal na impressão */
-                        .main-title {
-                            display: none;
-                        }
-                        .print-month-container {
-                            page-break-after: always;
-                            break-after: page;
-                            margin: 15mm 15mm 0 15mm; /* Margens: top 15mm, laterais 15mm, bottom 0 */
-                            box-sizing: border-box;
-                            width: auto;
-                            position: relative;
-                            display: block;
-                        }
-                        .print-month-container:last-child {
-                            page-break-after: auto !important;
-                            break-after: auto !important;
-                        }
-                        .month-header-print {
-                            display: flex;
-                            justify-content: space-between;
-                            align-items: baseline;
-                            margin: 10mm 0 10mm 0;
-                        }
-                        .month-title-print {
-                            color: #003366;
-                            font-size: 1.8em;
-                            font-weight: bold;
-                            margin: 0;
-                        }
-                        .school-days-counter-print {
-                            font-size: 1.2em;
-                            color: #555;
-                            font-weight: normal;
-                        }
-                        .month {
-                            box-shadow: none;
-                            border: 1px solid #ccc;
-                            border-radius: 0;
-                            padding: 10px;
-                            width: 100%;
-                            margin-bottom: 10mm;
-                        }
-                        .days-grid {
-                            display: grid;
-                            grid-template-columns: repeat(7, 1fr);
-                            gap: 5px;
-                        }
-                        .day-name {
-                            font-weight: 700;
-                            text-align: center;
-                            color: #333;
-                            padding-bottom: 5px;
-                            border-bottom: 1px solid #ccc;
-                            margin-bottom: 2px;
-                            font-size: 0.82em;
-                        }
-                        .day {
-                            background-color: #f1f3f5;
-                            border: 1px solid #d7dde3;
-                            border-radius: 8px;
-                            padding: 10px;
-                            text-align: center;
-                            cursor: pointer;
-                            min-height: 100px;
-                            display: flex;
-                            flex-direction: column;
-                            justify-content: flex-start;
-                            align-items: center;
-                            font-size: 0.9em;
-                            position: relative;
-                            transition: all 0.2s ease-in-out;
-                            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-                            overflow: hidden;
-                            -webkit-print-color-adjust: exact !important;
-                            print-color-adjust: exact !important;
-                        }
-                        .day-number {
-                            font-weight: 700;
-                            font-size: 1.1em; /* Aumenta a fonte do número do dia */
-                            margin-bottom: 3px;
-                            color: #000;
-                        }
-                        .event-text {
-                            font-size: 0.75em;
-                            line-height: 1.2;
-                            margin-top: 3px;
-                            color: #555;
-                            word-break: break-word;
-                            text-align: center;
-                            width: 100%;
-                            padding: 0 2px;
-                            box-sizing: border-box;
-                            white-space: normal;
-                            font-weight: ${boldEventText ? '700' : '500'} !important;
-                        }
-                        .empty-day {
-                            background-color: #f1f3f5;
-                            border: 1px dashed #dfe3e8;
-                        }
-                        /* Cores dos dias para impressão */
-                        .day.has-event.event-color-green { border-color: #28a745; }
-                        .day.has-event.event-color-pink { border-color: #e83e8c; }
-                        .day.has-event.event-color-yellow { border-color: #ffc107; }
-                        .day.has-event.event-color-blue { border-color: #007bff; }
-                        .day.has-event.event-color-purple { border-color: #6f42c1; }
-                        .day.has-event.event-color-orange { border-color: #fd7e14; }
-                        .holiday { border-color: #dc3545; color: #a00; }
-                        .holiday .day-number, .holiday .event-text { color: #a00; }
-                        .non-school-day { border-color: #6c757d; color: #444; }
-                        .non-school-day .day-number, .non-school-day .event-text { color: #444; }
-                        .weekend { background-color: #f0f0f0; color: #666; }
-                        .weekend .day-number, .weekend .event-text { color: #666; }
-                        /* NOVO: Estilo para o dia não letivo na impressão - apenas remove o texto, não o dia */
-                        .month-info {
-                            box-shadow: none;
-                            border: 1px solid #ccc;
-                            border-radius: 0;
-                            padding: 10px;
-                            width: 100%;
-                            margin-top: 0;
-                            min-height: auto;
-                            flex-grow: 1;
-                        }
-                        .month-info h4 {
-                            color: #000;
-                            border-bottom: 1px solid #ccc;
-                            padding-bottom: 5px;
-                            margin-bottom: 10px;
-                            font-size: 1.2em;
-                        }
-                        .month-event-list-print {
-                            list-style: none;
-                            padding: 0;
-                            margin: 0;
-                        }
-                        .month-event-list-print li {
-                            margin-bottom: 5px;
-                            color: #333;
-                            font-size: 0.9em;
-                        }
-                        .additional-notes-print {
-                            margin-top: 10mm;
-                            padding-top: 5mm;
-                            border-top: 1px solid #ccc;
-                            font-size: 0.9em;
-                            color: #333;
-                        }
-                        .additional-notes-print h4 {
-                            color: #000;
-                            font-size: 1.1em;
-                            margin-bottom: 5px;
-                        }
-                        .print-footer {
-                            display: flex;
-                            justify-content: center;
-                            align-items: center;
-                            padding: 10px 0;
-                            background-color: #fff;
-                            color: #000;
-                            border-top: 1px solid #ccc;
-                            margin-top: 10mm;
-                            width: 100%;
-                            box-sizing: border-box;
-                            page-break-inside: avoid;
-                        }
-                        .print-footer img {
-                            display: inline-block !important;
-                            max-height: 60px;
-                            margin: 0 10px;
-                        }
-                        .print-footer p {
-                            color: #000;
-                            font-size: 1em;
-                            margin: 0;
-                        }
-                    </style>
+                    <link href="${new URL('assets/css/boletim-print.css?v=20260503-print-v1', document.baseURI).href}" rel="stylesheet">
                 </head>
                 <body>
                     ${printContent.innerHTML}
@@ -3073,7 +2882,21 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
             `);
             printWindow.document.close();
             printWindow.focus();
-            printWindow.print();
+            // O CSS de impressão agora é externo: espera carregar antes de abrir o diálogo de impressão.
+            const printLink = printWindow.document.querySelector('link[href*="boletim-print.css"]');
+            let printStarted = false;
+            const startPrint = () => {
+                if (printStarted) return;
+                printStarted = true;
+                printWindow.print();
+            };
+            if (printLink && !printLink.sheet) {
+                printLink.addEventListener('load', startPrint);
+                printLink.addEventListener('error', startPrint);
+                setTimeout(startPrint, 3000);
+            } else {
+                startPrint();
+            }
             // printWindow.close(); // Pode fechar a janela após a impressão, se desejar
         });
 
