@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z9555_3w",
+            "id": "evt_mx7z9fjx_40",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2584,14 +2584,6 @@
             "customColor": null
           }
         ],
-        "2027-11-24": [
-          {
-            "id": "evt_provas2027_39179970fcf7316d",
-            "text": "Av. Bimestral EF II - Cie/Parad (4ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-11-25": [
           {
             "id": "evt_2027_db82b7d51b1eb14f",
@@ -2688,7 +2680,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7z9555_3x",
+            "id": "evt_mx7z9fjx_41",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2712,7 +2704,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7z9555_3y",
+            "id": "evt_mx7z9fjx_42",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2738,6 +2730,14 @@
           {
             "id": "evt_mx7z9552_3v",
             "text": "Av. Bimestral EF II - Redação/Gram/Filo (4ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-23": [
+          {
+            "id": "evt_mx7z9fju_3z",
+            "text": "Av. Bimestral EF II - Cie/Parad (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
