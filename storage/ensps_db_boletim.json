@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7zfj93_8a",
+            "id": "evt_mx7zfsfe_8g",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2602,7 +2602,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7zfj93_8b",
+            "id": "evt_mx7zfsfe_8h",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2626,7 +2626,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7zfj93_8c",
+            "id": "evt_mx7zfsfe_8i",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
