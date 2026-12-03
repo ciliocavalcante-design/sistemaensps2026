@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7zcs28_63",
+            "id": "evt_mx7zcze8_67",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2566,6 +2566,12 @@
             "text": "Av. Bimestral EM - 2º Dia (4ª Etapa)",
             "color": "green",
             "customColor": null
+          },
+          {
+            "id": "evt_mx7zcze4_66",
+            "text": "Av. Bimestral EF II - Geo/Ing (4ª Etapa)",
+            "color": "green",
+            "customColor": null
           }
         ],
         "2027-12-06": [
@@ -2634,7 +2640,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7zcs28_64",
+            "id": "evt_mx7zcze8_68",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2658,7 +2664,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7zcs28_65",
+            "id": "evt_mx7zcze8_69",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2723,14 +2729,6 @@
             "id": "evt_mx7zbx9c_5l",
             "text": "2ª Chamadas EF II/EM (Registrar)",
             "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2027-11-19": [
-          {
-            "id": "evt_mx7zcp56_5u",
-            "text": "Av. Bimestral EF II - Geo/Ing (4ª Etapa)",
-            "color": "green",
             "customColor": null
           }
         ],
