@@ -1838,14 +1838,6 @@
             "customColor": null
           }
         ],
-        "2027-04-17": [
-          {
-            "id": "evt_2027_fe79f73763ce8e65",
-            "text": "Beleza ENSPS — registro letivo (Sábado letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
         "2027-04-21": [
           {
             "id": "evt_mndgx4s8_6x",
@@ -2732,7 +2724,7 @@
       "comunicados": [],
       "settings": {
         "currentMonth": 3,
-        "currentSelectedEventColor": "green",
+        "currentSelectedEventColor": "yellow",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
