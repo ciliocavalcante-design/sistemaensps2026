@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z29fu_1p",
+            "id": "evt_mx7z34m4_1s",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2414,14 +2414,6 @@
             "customColor": null
           }
         ],
-        "2027-09-21": [
-          {
-            "id": "evt_2027_a9e07b9d7459bdda",
-            "text": "Aula Normal (Manhã) / Organização dos Estandes (Tarde)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-09-22": [
           {
             "id": "evt_provas2027_b30706e5f4fb8842",
@@ -2706,9 +2698,17 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7z29fu_1q",
+            "id": "evt_mx7z34m4_1t",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-09-28": [
+          {
+            "id": "evt_mx7z34m1_1r",
+            "text": "Aula Normal (Manhã) / Organização dos Estandes (Tarde)",
+            "color": "green",
             "customColor": null
           }
         ]
