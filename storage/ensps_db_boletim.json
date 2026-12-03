@@ -2024,13 +2024,13 @@
         ],
         "2027-06-21": [
           {
-            "id": "evt_2027_6ad08faec48ed1f4",
+            "id": "evt_mx7yb7ka_r",
             "text": "2ª Chamada EF II/EM (2ª Etapa)",
             "color": "green",
             "customColor": null
           },
           {
-            "id": "evt_provas2027_41fe1ae20f4b4a5d",
+            "id": "evt_mx7yb7ka_s",
             "text": "Av. Bimestral EM - 2º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
@@ -2747,7 +2747,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 6,
+        "currentMonth": 5,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
