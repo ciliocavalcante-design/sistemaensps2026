@@ -1706,14 +1706,6 @@
             "customColor": null
           }
         ],
-        "2027-03-13": [
-          {
-            "id": "evt_2027_68349d008ad8a7ab",
-            "text": "Semana da Poesia (Sábado letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
         "2027-03-15": [
           {
             "id": "evt_mv0y2v3l_6p",
@@ -2719,6 +2711,14 @@
             "id": "evt_mv0xyryp_14",
             "text": "Feriado: Confraternização Universal",
             "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-03-06": [
+          {
+            "id": "evt_mx7yskvc_10",
+            "text": "Semana da Poesia (Sábado letivo)",
+            "color": "yellow",
             "customColor": null
           }
         ]
