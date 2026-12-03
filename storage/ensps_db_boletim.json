@@ -2600,7 +2600,7 @@
         ],
         "2027-11-10": [
           {
-            "id": "evt_provas2027_44a06e8d309126bd",
+            "id": "evt_mx7yc4a7_u",
             "text": "Av. Bimestral EF II - Mat/Hist (4ª Etapa)",
             "color": "green",
             "customColor": null
@@ -2747,7 +2747,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 8,
+        "currentMonth": 10,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
