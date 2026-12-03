@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z61fr_2m",
+            "id": "evt_mx7z768h_2v",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2494,7 +2494,7 @@
           {
             "id": "evt_mx7z61fp_2l",
             "text": "Avaliação SAS Sistemática",
-            "color": "green",
+            "color": "pink",
             "customColor": null
           }
         ],
@@ -2696,7 +2696,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7z61fr_2n",
+            "id": "evt_mx7z768h_2w",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2720,7 +2720,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7z61fr_2o",
+            "id": "evt_mx7z768h_2x",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2751,7 +2751,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 9,
+        "currentMonth": 10,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
