@@ -1610,14 +1610,6 @@
             "customColor": null
           }
         ],
-        "2027-02-06": [
-          {
-            "id": "evt_mv0y11vr_4k",
-            "text": "Entrega dos Alimentos - Projeto Barriga Cheia (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
         "2027-02-08": [
           {
             "id": "evt_mndgx4s8_74",
@@ -2748,7 +2740,7 @@
       "comunicados": [],
       "settings": {
         "currentMonth": 1,
-        "currentSelectedEventColor": "green",
+        "currentSelectedEventColor": "yellow",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
