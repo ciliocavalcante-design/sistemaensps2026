@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7yyl5j_16",
+            "id": "evt_mx7yyt62_17",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2363,14 +2363,6 @@
             "id": "evt_provas2027_37a93df20b84738b",
             "text": "Av. Parcial EF II - Geo/Ing (3ª Etapa)",
             "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-08-21": [
-          {
-            "id": "evt_2027_70e2c4f972684c6a",
-            "text": "Infantil/Fund. I: Festa para os pais. (Sábado letivo)",
-            "color": "purple",
             "customColor": null
           }
         ],
@@ -2730,7 +2722,7 @@
       "comunicados": [],
       "settings": {
         "currentMonth": 7,
-        "currentSelectedEventColor": "green",
+        "currentSelectedEventColor": "purple",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
