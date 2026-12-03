@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7zgbbb_8w",
+            "id": "evt_mx7zge8z_90",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2602,7 +2602,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7zgbbb_8x",
+            "id": "evt_mx7zge8z_91",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2626,7 +2626,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7zgbbb_8y",
+            "id": "evt_mx7zge8z_92",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2740,19 +2740,19 @@
             "customColor": null
           }
         ],
-        "2027-12-14": [
-          {
-            "id": "evt_mx7zf6p9_85",
-            "text": "Avaliações de Recuperação Anual — Ensino Médio",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-12-17": [
           {
             "id": "evt_mx7zgbb9_8v",
             "text": "Resultados da Recuperação — EF II/EM",
             "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-12-13": [
+          {
+            "id": "evt_mx7zge8w_8z",
+            "text": "Avaliações de Recuperação Anual — Ensino Médio",
+            "color": "green",
             "customColor": null
           }
         ]
