@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z9qqv_4i",
+            "id": "evt_mx7z9wdo_4n",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2650,7 +2650,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7z9qqv_4j",
+            "id": "evt_mx7z9wdo_4o",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2674,7 +2674,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7z9qqv_4k",
+            "id": "evt_mx7z9wdo_4p",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2712,20 +2712,6 @@
             "customColor": null
           }
         ],
-        "2027-11-24": [
-          {
-            "id": "evt_mx7z9lnm_48",
-            "text": "Final 4ª Etapa",
-            "color": "yellow",
-            "customColor": null
-          },
-          {
-            "id": "evt_mx7z9lnm_49",
-            "text": "2ª Chamadas EF II/EM (4ª Etapa)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
         "2027-11-30": [
           {
             "id": "evt_mx7z9mce_4d",
@@ -2738,6 +2724,20 @@
           {
             "id": "evt_mx7z9qqr_4h",
             "text": "Entrega dos Boletins Finais — EF II/EM",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-11-25": [
+          {
+            "id": "evt_mx7z9wdk_4l",
+            "text": "Final 4ª Etapa",
+            "color": "yellow",
+            "customColor": null
+          },
+          {
+            "id": "evt_mx7z9wdk_4m",
+            "text": "2ª Chamadas EF II/EM (4ª Etapa)",
             "color": "yellow",
             "customColor": null
           }
