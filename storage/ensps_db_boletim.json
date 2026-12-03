@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7zbx9e_5m",
+            "id": "evt_mx7zc91s_5r",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2650,7 +2650,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7zbx9e_5n",
+            "id": "evt_mx7zc91s_5s",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2674,7 +2674,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7zbx9e_5o",
+            "id": "evt_mx7zc91s_5t",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2730,14 +2730,14 @@
         ],
         "2027-11-25": [
           {
-            "id": "evt_mx7zabc3_56",
+            "id": "evt_mx7zc91p_5p",
             "text": "Final 4ª Etapa",
             "color": "yellow",
             "customColor": null
           },
           {
-            "id": "evt_mx7zabc3_57",
-            "text": "2ª Chamadas EF II/EM (4ª Etapa)",
+            "id": "evt_mx7zc91p_5q",
+            "text": "2ª Chamadas EF II/EM (Registrar) - Fim da 4ª Etapa",
             "color": "yellow",
             "customColor": null
           }
@@ -2768,7 +2768,7 @@
       "comunicados": [],
       "settings": {
         "currentMonth": 10,
-        "currentSelectedEventColor": "yellow",
+        "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
