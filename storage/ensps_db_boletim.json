@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7zc91s_5r",
+            "id": "evt_mx7zcp59_5v",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2560,14 +2560,6 @@
             "customColor": null
           }
         ],
-        "2027-11-17": [
-          {
-            "id": "evt_provas2027_7686e2b6000ee6e1",
-            "text": "Av. Bimestral EF II - Geo/Ing (4ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-11-20": [
           {
             "id": "evt_2027_a5682488c83ad351",
@@ -2650,7 +2642,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7zc91s_5s",
+            "id": "evt_mx7zcp59_5w",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2674,7 +2666,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7zc91s_5t",
+            "id": "evt_mx7zcp59_5x",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2749,6 +2741,14 @@
             "color": "yellow",
             "customColor": null
           }
+        ],
+        "2027-11-19": [
+          {
+            "id": "evt_mx7zcp56_5u",
+            "text": "Av. Bimestral EF II - Geo/Ing (4ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -2768,7 +2768,7 @@
       "comunicados": [],
       "settings": {
         "currentMonth": 10,
-        "currentSelectedEventColor": "green",
+        "currentSelectedEventColor": "yellow",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
