@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z886u_3j",
+            "id": "evt_mx7z8mhx_3s",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2516,7 +2516,7 @@
         ],
         "2027-11-03": [
           {
-            "id": "evt_provas2027_da8db75f1322970f",
+            "id": "evt_mx7z8mhs_3r",
             "text": "Av. Bimestral EF II - Redação/Gram/Filo (4ª Etapa)",
             "color": "green",
             "customColor": null
@@ -2548,13 +2548,13 @@
         ],
         "2027-11-13": [
           {
-            "id": "evt_mx7yc73x_v",
+            "id": "evt_mx7z88yd_3m",
             "text": "Noite de Autógrafos — registro letivo (Sábado letivo)",
             "color": "yellow",
             "customColor": null
           },
           {
-            "id": "evt_mx7yc73x_w",
+            "id": "evt_mx7z88yd_3n",
             "text": "Encerramento da Educação Infantil — registro letivo (Sábado letivo)",
             "color": "yellow",
             "customColor": null
@@ -2696,7 +2696,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7z886u_3k",
+            "id": "evt_mx7z8mhx_3t",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2720,7 +2720,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7z886u_3l",
+            "id": "evt_mx7z8mhx_3u",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
