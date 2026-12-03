@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7zabc4_58",
+            "id": "evt_mx7zad28_5c",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2650,7 +2650,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7zabc4_59",
+            "id": "evt_mx7zad28_5d",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2674,7 +2674,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7zabc4_5a",
+            "id": "evt_mx7zad28_5e",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2739,6 +2739,14 @@
             "id": "evt_mx7zabc3_57",
             "text": "2ª Chamadas EF II/EM (4ª Etapa)",
             "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-11-24": [
+          {
+            "id": "evt_mx7zad26_5b",
+            "text": "2ª Chamadas EF II/EM (4ª Etapa)",
+            "color": "green",
             "customColor": null
           }
         ]
