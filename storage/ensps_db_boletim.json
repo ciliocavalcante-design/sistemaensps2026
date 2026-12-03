@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7yzjl6_1b",
+            "id": "evt_mx7yzlhc_1d",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2322,14 +2322,6 @@
           {
             "id": "evt_provas2027_31844649ba11bf4c",
             "text": "Av. Parcial EF II - Gram/Filo (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-08-11": [
-          {
-            "id": "evt_provas2027_0e013889c9ea6752",
-            "text": "Av. Parcial EF II - Mat/Hist (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2700,6 +2692,14 @@
           {
             "id": "evt_mx7yzjl4_1a",
             "text": "Av. Parcial EF II - Geo/Ing (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-18": [
+          {
+            "id": "evt_mx7yzlha_1c",
+            "text": "Av. Parcial EF II - Mat/Hist (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
