@@ -1472,1145 +1472,11 @@
         "endMonth": 0
       },
       "events": {
-        "2026-01-01": [
-          {
-            "id": "evt_legacy_1",
-            "text": "Feriado: Confraternização Universal",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-02-16": [
-          {
-            "id": "evt_legacy_2",
-            "text": "Feriado: Carnaval",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-02-17": [
-          {
-            "id": "evt_legacy_3",
-            "text": "Feriado: Carnaval",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-02-18": [
-          {
-            "id": "evt_legacy_4",
-            "text": "Feriado: Quarta-feira de Cinzas",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-04-03": [
-          {
-            "id": "evt_legacy_5",
-            "text": "Feriado: Sexta-feira Santa",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-04-21": [
-          {
-            "id": "evt_legacy_6",
-            "text": "Feriado: Tiradentes",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-05-01": [
-          {
-            "id": "evt_legacy_7",
-            "text": "Feriado: Dia do Trabalho",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-06-04": [
-          {
-            "id": "evt_legacy_8",
-            "text": "Feriado: Corpus Christi",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-09-07": [
-          {
-            "id": "evt_legacy_9",
-            "text": "Feriado: Independência do Brasil",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-10-12": [
-          {
-            "id": "evt_legacy_10",
-            "text": "Feriado: Nossa Senhora Aparecida",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-11-02": [
-          {
-            "id": "evt_legacy_11",
-            "text": "Feriado: Finados",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-11-15": [
-          {
-            "id": "evt_legacy_12",
-            "text": "Feriado: Proclamação da República",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-12-25": [
-          {
-            "id": "evt_legacy_13",
-            "text": "Feriado: Natal",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
         "2027-01-01": [
           {
             "id": "evt_legacy_14",
             "text": "Feriado: Confraternização Universal",
             "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-01-20": [
-          {
-            "id": "evt_legacy_15",
-            "text": "Início 1ª Etapa",
-            "color": "yellow",
-            "customColor": null
-          },
-          {
-            "id": "evt_legacy_16",
-            "text": "Início das Aulas",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-11-26": [
-          {
-            "id": "evt_legacy_17",
-            "text": "Final 4ª Etapa",
-            "color": "yellow",
-            "customColor": null
-          },
-          {
-            "id": "evt_legacy_18",
-            "text": "2ª Chamadas EF/EM (Registrar)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-01-02": [
-          {
-            "id": "evt_legacy_19",
-            "text": "Retorno dos Professores e Coordenação EF e Médio",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-01-05": [
-          {
-            "id": "evt_legacy_20",
-            "text": "Av. Recuperação Final",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-01-06": [
-          {
-            "id": "evt_legacy_21",
-            "text": "Av. Recuperação Final",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-01-12": [
-          {
-            "id": "evt_legacy_22",
-            "text": "Semana de Formação",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-01-13": [
-          {
-            "id": "evt_legacy_23",
-            "text": "Semana de Formação",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-01-14": [
-          {
-            "id": "evt_legacy_24",
-            "text": "Semana de Formação",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-01-15": [
-          {
-            "id": "evt_legacy_25",
-            "text": "Semana de Formação/Entrega de Planos e Roteiros do 1º Bim",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-01-16": [
-          {
-            "id": "evt_legacy_26",
-            "text": "Semana de Formação",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-01-19": [
-          {
-            "id": "evt_legacy_27",
-            "text": "Últimos ajustes",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-01-24": [
-          {
-            "id": "evt_legacy_28",
-            "text": "Boas-vindas ao aluno (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-01-28": [
-          {
-            "id": "evt_legacy_29",
-            "text": "Av. Parcial EF - Redação (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-02-04": [
-          {
-            "id": "evt_legacy_30",
-            "text": "Av. Parcial EF - Gram/Filo (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-02-07": [
-          {
-            "id": "evt_legacy_31",
-            "text": "Entrega dos Alimentos - Projeto Barriga Cheia (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-02-11": [
-          {
-            "id": "evt_legacy_32",
-            "text": "Av. Parcial EF - Mat/Hist (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-02-23": [
-          {
-            "id": "evt_legacy_33",
-            "text": "Entrega do Regulamento da Semana da Poesia para os Alunos",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-02-25": [
-          {
-            "id": "evt_legacy_34",
-            "text": "Av. Parcial EF - Geo/Ing (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-02-26": [
-          {
-            "id": "evt_legacy_35",
-            "text": "Reunião de Pais e Mestres EF e EM",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-02-27": [
-          {
-            "id": "evt_legacy_36",
-            "text": "Av. Parcial EM - 1º Dia (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-03-04": [
-          {
-            "id": "evt_legacy_37",
-            "text": "Av. Parcial EF - Cie/Parad (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-03-03": [
-          {
-            "id": "evt_legacy_38",
-            "text": "Av. Parcial EM - 2º Dia (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-03-09": [
-          {
-            "id": "evt_legacy_39",
-            "text": "Av. Bimestral EF - Redação (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-03-10": [
-          {
-            "id": "evt_legacy_40",
-            "text": "Av. Bimestral EF - Redação (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-03-11": [
-          {
-            "id": "evt_legacy_41",
-            "text": "Av. Bimestral EF - Gram/Filo (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-03-12": [
-          {
-            "id": "evt_mndih1mh_5g",
-            "text": "Reunião de Formatura Online 1º EF/9º EF/3º EM",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-03-14": [
-          {
-            "id": "evt_mndi1wy2_1j",
-            "text": "Semana da Poesia (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-03-16": [
-          {
-            "id": "evt_legacy_44",
-            "text": "Início dos Ensaios da Banda",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-03-18": [
-          {
-            "id": "evt_legacy_45",
-            "text": "Av. Bimestral EF - Mat/Hist (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-03-19": [
-          {
-            "id": "evt_legacy_46",
-            "text": "Feriado Sâo José",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-03-21": [
-          {
-            "id": "evt_legacy_47",
-            "text": "Projeto Leitura e Arte (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-03-25": [
-          {
-            "id": "evt_legacy_48",
-            "text": "Feriado: Data Magna do Ceará",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-03-27": [
-          {
-            "id": "evt_legacy_49",
-            "text": "Apresentação da Semana da Poesia",
-            "color": "purple",
-            "customColor": null
-          }
-        ],
-        "2026-04-01": [
-          {
-            "id": "evt_mnem9smq_r",
-            "text": "Av. Bimestral EF - Geo/Ing (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-04-02": [
-          {
-            "id": "evt_legacy_51",
-            "text": "Feriado: Quinta-feira Santa",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-04-05": [
-          {
-            "id": "evt_legacy_52",
-            "text": "Feriado: Páscoa",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-04-06": [
-          {
-            "id": "evt_legacy_53",
-            "text": "Av. Bimestral EM - 1º Dia (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-04-08": [
-          {
-            "id": "evt_mnqdt2ke_r",
-            "text": "Av. Bimestral EF Cie/Parad | EM - 2ºDia (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-04-09": [
-          {
-            "id": "evt_legacy_55",
-            "text": "2ª Chamadas EF/EM (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-04-10": [
-          {
-            "id": "evt_mnem9tfb_s",
-            "text": "2ª Chamadas EF/EM (1ª Etapa) | Fim da 1ª Etapa",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-04-11": [
-          {
-            "id": "evt_mnem9ums_t",
-            "text": "Reunião Pedagógica (Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-04-13": [
-          {
-            "id": "evt_legacy_58",
-            "text": "Início 2ª Etapa",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-04-18": [
-          {
-            "id": "evt_legacy_60",
-            "text": "Beleza ENSPS (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-04-22": [
-          {
-            "id": "evt_legacy_61",
-            "text": "Av. Parcial EF - Gram/Filo (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-04-29": [
-          {
-            "id": "evt_legacy_63",
-            "text": "Av. Parcial EF - Mat/Hist (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-05-06": [
-          {
-            "id": "evt_legacy_64",
-            "text": "Av. Parcial EF - Geo/Ing (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-05-08": [
-          {
-            "id": "evt_legacy_65",
-            "text": "Av. Parcial EM - 1º Dia (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-05-09": [
-          {
-            "id": "evt_legacy_66",
-            "text": "Festa das Mães (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-05-12": [
-          {
-            "id": "evt_legacy_67",
-            "text": "Av. Parcial EM - 2º Dia (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-05-13": [
-          {
-            "id": "evt_legacy_68",
-            "text": "Av. Parcial EF - Cie/Parad (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-05-18": [
-          {
-            "id": "evt_legacy_69",
-            "text": "Início dos Ensaios da Quadrilha EF 2 e EM",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-05-20": [
-          {
-            "id": "evt_legacy_70",
-            "text": "1ª Avaliação SAS Sistemática",
-            "color": "pink",
-            "customColor": null
-          }
-        ],
-        "2026-05-27": [
-          {
-            "id": "evt_legacy_71",
-            "text": "Aulas Complementares EF",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-05-29": [
-          {
-            "id": "evt_mndk8cpz_30",
-            "text": "Gincana ENSPS - Tudo Junto e Misturado 2026",
-            "color": "purple",
-            "customColor": null
-          }
-        ],
-        "2026-06-03": [
-          {
-            "id": "evt_mneidlit_1h",
-            "text": "Aulas Complementares EF",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-06-06": [
-          {
-            "id": "evt_legacy_74",
-            "text": "Encerramento do Projeto Rainha do Milho (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-06-10": [
-          {
-            "id": "evt_legacy_75",
-            "text": "Aulas Complementares EF",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-06-13": [
-          {
-            "id": "evt_mnelsev4_r",
-            "text": "1º Simulado (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-06-17": [
-          {
-            "id": "evt_legacy_77",
-            "text": "Aulas Complementares",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-06-18": [
-          {
-            "id": "evt_legacy_78",
-            "text": "Av. Bimestral EF - Redação (2ª Etapa) / Aula Normal",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-06-19": [
-          {
-            "id": "evt_legacy_79",
-            "text": "Av. Bimestral EF - Gram/Filo (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-06-22": [
-          {
-            "id": "evt_legacy_80",
-            "text": "Av. Bimestral EF - Mat/Hist (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-06-20": [
-          {
-            "id": "evt_legacy_81",
-            "text": "Quadrilha Junina (Registar como Letivo)",
-            "color": "purple",
-            "customColor": null
-          }
-        ],
-        "2026-06-23": [
-          {
-            "id": "evt_legacy_82",
-            "text": "Av. Bimestral EF Geo/Ing | EM - 1ºDia (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-06-24": [
-          {
-            "id": "evt_legacy_83",
-            "text": "Av. Bimestral EF Cie/Parad | EM - 2ºDia (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-06-25": [
-          {
-            "id": "evt_legacy_84",
-            "text": "2ª Chamadas EF/EM (2ª Etapa/Registrar)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-06-26": [
-          {
-            "id": "evt_legacy_85",
-            "text": "2ª Chamadas EF/EM (2ª Etapa/Registrar)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-06-29": [
-          {
-            "id": "evt_legacy_86",
-            "text": "Fim da 2ª Etapa (Registrar)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-06-30": [
-          {
-            "id": "evt_legacy_87",
-            "text": "Dia Não Letivo",
-            "color": "non-school-day",
-            "customColor": null
-          },
-          {
-            "id": "evt_legacy_88",
-            "text": "Entrega de Provas e Boletins da 2ª Etapa",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-07-01": [
-          {
-            "id": "evt_legacy_89",
-            "text": "Dia Não Letivo",
-            "color": "non-school-day",
-            "customColor": null
-          },
-          {
-            "id": "evt_legacy_90",
-            "text": "Início das Férias Coletivas",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-08-03": [
-          {
-            "id": "evt_mr0uzjiv_17",
-            "text": "Início da 3ª Etapa / Início das Aulas do 2º Semestre",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-08-08": [
-          {
-            "id": "evt_legacy_95",
-            "text": "Comemoração do Dia do Estudante (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-08-15": [
-          {
-            "id": "evt_legacy_96",
-            "text": "Feriado: Nossa Senhora da Assunção",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-08-21": [
-          {
-            "id": "evt_mr0v6e5s_1g",
-            "text": "Av. Parcial EM - 1º Dia (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-08-22": [
-          {
-            "id": "evt_legacy_99",
-            "text": "Festa dos Pais (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-09-01": [
-          {
-            "id": "evt_legacy_101",
-            "text": "Av. Bimestral EF - Redação (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-09-02": [
-          {
-            "id": "evt_legacy_102",
-            "text": "Av. Bimestral EF - Gram/Filo (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-09-09": [
-          {
-            "id": "evt_legacy_103",
-            "text": "Av. Bimestral EF - Mat/Hist (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-09-12": [
-          {
-            "id": "evt_legacy_104",
-            "text": "XXXI Olimpíada de Português (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-09-13": [
-          {
-            "id": "evt_legacy_105",
-            "text": "Desfile Cívico (Letivo)",
-            "color": "purple",
-            "customColor": null
-          }
-        ],
-        "2026-09-14": [
-          {
-            "id": "evt_legacy_106",
-            "text": "Recesso Escolar",
-            "color": "yellow",
-            "customColor": null
-          },
-          {
-            "id": "evt_legacy_107",
-            "text": "Dia Não Letivo",
-            "color": "non-school-day",
-            "customColor": null
-          }
-        ],
-        "2026-09-16": [
-          {
-            "id": "evt_legacy_108",
-            "text": "Av. Bimestral EF - Geo/Ing (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-09-19": [
-          {
-            "id": "evt_legacy_109",
-            "text": "XXXI Olimpíada de Matemática (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-09-22": [
-          {
-            "id": "evt_legacy_110",
-            "text": "Aula Normal (Manhã) / Organização dos Estandes (Tarde)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-09-24": [
-          {
-            "id": "evt_legacy_112",
-            "text": "Feira Científico-Cultural ENSPS",
-            "color": "purple",
-            "customColor": null
-          }
-        ],
-        "2026-09-25": [
-          {
-            "id": "evt_legacy_113",
-            "text": "Aula Normal / Feira Científico-Cultural ENSPS (Noite)",
-            "color": "purple",
-            "customColor": null
-          }
-        ],
-        "2026-09-26": [
-          {
-            "id": "evt_legacy_114",
-            "text": "Feira (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-10-02": [
-          {
-            "id": "evt_legacy_116",
-            "text": "Av. Bimestral EM - 2º Dia (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-10-05": [
-          {
-            "id": "evt_legacy_117",
-            "text": "2ª Chamadas EF/EM (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-10-06": [
-          {
-            "id": "evt_legacy_118",
-            "text": "2ª Chamadas EF/EM | Final da 3ª Etapa",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-10-07": [
-          {
-            "id": "evt_legacy_119",
-            "text": "Início da 4ª Etapa / Aulas Complementares EF",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-10-09": [
-          {
-            "id": "evt_legacy_120",
-            "text": "Simulado SAS UECE (Pré-Uni)",
-            "color": "pink",
-            "customColor": null
-          }
-        ],
-        "2026-10-14": [
-          {
-            "id": "evt_legacy_121",
-            "text": "Aulas Complementares EF",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-10-13": [
-          {
-            "id": "evt_legacy_122",
-            "text": "Feriado: Dia do Professor",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-10-21": [
-          {
-            "id": "evt_legacy_123",
-            "text": "2ª Avaliação SAS Sistemática / SAS ENEM (3º EM - 1º Dia)",
-            "color": "pink",
-            "customColor": null
-          }
-        ],
-        "2026-10-23": [
-          {
-            "id": "evt_legacy_124",
-            "text": "SAS ENEM (3º EM - 2º Dia)",
-            "color": "pink",
-            "customColor": null
-          }
-        ],
-        "2026-10-28": [
-          {
-            "id": "evt_legacy_125",
-            "text": "Aulas Complementares EF",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-10-30": [
-          {
-            "id": "evt_legacy_126",
-            "text": "Premiação Anual",
-            "color": "purple",
-            "customColor": null
-          }
-        ],
-        "2026-10-31": [
-          {
-            "id": "evt_legacy_127",
-            "text": "2º Simulado (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-11-04": [
-          {
-            "id": "evt_legacy_128",
-            "text": "Aulas Complementares EF",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-11-07": [
-          {
-            "id": "evt_legacy_129",
-            "text": "Noite de Autógrafos (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-11-11": [
-          {
-            "id": "evt_legacy_130",
-            "text": "Aulas Complementares EF",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-11-14": [
-          {
-            "id": "evt_legacy_131",
-            "text": "Encerramento da Educação Infantil (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-11-18": [
-          {
-            "id": "evt_legacy_132",
-            "text": "Av. Bimestral EF - Redação/Gram/Filo (4ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-11-19": [
-          {
-            "id": "evt_legacy_133",
-            "text": "Av. Bimestral EF - Mat/Hist (4ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-11-20": [
-          {
-            "id": "evt_legacy_134",
-            "text": "Feriado: Consciência Negra",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-11-23": [
-          {
-            "id": "evt_legacy_135",
-            "text": "Av. Bimestral EF - Geo/Ing | EM - 1º Dia (4ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-11-24": [
-          {
-            "id": "evt_legacy_136",
-            "text": "Av. Bimestral EF - Cie/Parad | EM - 2º Dia (4ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-11-25": [
-          {
-            "id": "evt_legacy_137",
-            "text": "2ª Chamadas EF/EM (Registrar)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-11-30": [
-          {
-            "id": "evt_legacy_138",
-            "text": "Entrega de Provas e Boletins da 4ª Etapa",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-12-01": [
-          {
-            "id": "evt_legacy_139",
-            "text": "Aulas de Recuperação Anual",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-12-02": [
-          {
-            "id": "evt_legacy_140",
-            "text": "Aulas de Recuperação Anual",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-12-03": [
-          {
-            "id": "evt_legacy_141",
-            "text": "Aulas de Recuperação Anual",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-12-04": [
-          {
-            "id": "evt_legacy_142",
-            "text": "Aulas de Recuperação Anual",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2026-12-07": [
-          {
-            "id": "evt_legacy_143",
-            "text": "Aulas de Recuperação Anual",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-12-08": [
-          {
-            "id": "evt_legacy_144",
-            "text": "Aulas de Recuperação Anual",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-12-09": [
-          {
-            "id": "evt_legacy_145",
-            "text": "Aulas de Recuperação Anual",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-12-10": [
-          {
-            "id": "evt_legacy_146",
-            "text": "Aulas de Recuperação Anual",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-12-11": [
-          {
-            "id": "evt_legacy_147",
-            "text": "Aulas de Recuperação Anual",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-12-14": [
-          {
-            "id": "evt_legacy_148",
-            "text": "Aulas de Recuperação Anual",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-12-15": [
-          {
-            "id": "evt_legacy_149",
-            "text": "Av. de Recuperação Anual",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-12-16": [
-          {
-            "id": "evt_legacy_150",
-            "text": "Av. de Recuperação Anual",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-12-17": [
-          {
-            "id": "evt_legacy_151",
-            "text": "Av. de Recuperação Anual",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-12-18": [
-          {
-            "id": "evt_legacy_152",
-            "text": "Entrega dos Resultados da Recuperação Anual",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-12-21": [
-          {
-            "id": "evt_legacy_153",
-            "text": "Início do Recesso para Professores",
-            "color": "yellow",
             "customColor": null
           }
         ],
@@ -2634,6 +1500,14 @@
           {
             "id": "evt_legacy_156",
             "text": "Av. de Recuperação Final",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-01-08": [
+          {
+            "id": "evt_2027_8a7a88d2fc009a84",
+            "text": "Infantil/Fund. I: Entrega do planejamento das aulas de adaptação da Ed. Inf. por parte da coordenação.",
             "color": "green",
             "customColor": null
           }
@@ -2668,12 +1542,24 @@
             "text": "Semana de Formação/Entrega de Planos e Roteiros do 1º Bimestre",
             "color": "green",
             "customColor": null
+          },
+          {
+            "id": "evt_2027_c737100ea9afe200",
+            "text": "Infantil/Fund. I: Adaptação da Ed. Infantil sem/com pais.",
+            "color": "green",
+            "customColor": null
           }
         ],
         "2027-01-15": [
           {
             "id": "evt_legacy_161",
             "text": "Semana de Formação",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_f6a0ff5b716b1338",
+            "text": "Infantil/Fund. I: Adaptação da Ed. Infantil sem/com pais.",
             "color": "green",
             "customColor": null
           }
@@ -2692,77 +1578,35 @@
             "text": "Início das Aulas",
             "color": "yellow",
             "customColor": null
-          }
-        ],
-        "2026-08-14": [
+          },
           {
-            "id": "evt_legacy_164",
-            "text": "Feriado: Dia do Estudante",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-10-03": [
-          {
-            "id": "evt_legacy_165",
-            "text": "Reunião Pedagógica (Letivo)",
+            "id": "evt_2027_7a1b7f1605fffb79",
+            "text": "Início 1ª Etapa",
             "color": "yellow",
             "customColor": null
           }
         ],
-        "2027-04-21": [
+        "2027-02-03": [
           {
-            "id": "evt_mndgx4s8_6x",
-            "text": "Feriado: Tiradentes",
-            "color": "holiday",
+            "id": "evt_mv0y13zq_4l",
+            "text": "Av. Parcial EF - Gram/Filo (1ª Etapa)",
+            "color": "green",
             "customColor": null
           }
         ],
-        "2027-05-01": [
+        "2027-02-05": [
           {
-            "id": "evt_mndgx4s8_6y",
-            "text": "Feriado: Dia do Trabalho",
-            "color": "holiday",
+            "id": "evt_2027_04758f24d94d6cf8",
+            "text": "Infantil/Fund. I: Festa de carnaval apenas para os alunos da Ed. Infantil e 1º ano na escola (10h / 16h).",
+            "color": "purple",
             "customColor": null
           }
         ],
-        "2027-09-07": [
+        "2027-02-06": [
           {
-            "id": "evt_mndgx4s8_6z",
-            "text": "Feriado: Independência do Brasil",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2027-10-12": [
-          {
-            "id": "evt_mndgx4s8_70",
-            "text": "Feriado: Nossa Senhora Aparecida",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2027-11-02": [
-          {
-            "id": "evt_mndgx4s8_71",
-            "text": "Feriado: Finados",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2027-11-15": [
-          {
-            "id": "evt_mndgx4s8_72",
-            "text": "Feriado: Proclamação da República",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2027-12-25": [
-          {
-            "id": "evt_mndgx4s8_73",
-            "text": "Feriado: Natal",
-            "color": "holiday",
+            "id": "evt_mv0y11vr_4k",
+            "text": "Entrega dos Alimentos - Projeto Barriga Cheia (Registrar como Letivo)",
+            "color": "yellow",
             "customColor": null
           }
         ],
@@ -2790,218 +1634,10 @@
             "customColor": null
           }
         ],
-        "2027-03-26": [
+        "2027-02-12": [
           {
-            "id": "evt_mndgx4s8_77",
-            "text": "Feriado: Sexta-feira Santa",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2027-05-27": [
-          {
-            "id": "evt_mndgx4s8_78",
-            "text": "Feriado: Corpus Christi",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2026-04-15": [
-          {
-            "id": "evt_mndk7xqy_2y",
-            "text": "Av. Parcial EF - Redação (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-04-28": [
-          {
-            "id": "evt_mo70wdzy_r",
-            "text": "Entrega dos Boletins da 1ª Etapa",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-05-21": [
-          {
-            "id": "evt_mod0skl4_16",
-            "text": "Formação SAS - Professores",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-08-05": [
-          {
-            "id": "evt_mr0ola3w_15",
-            "text": "Av. Parcial EF - Redação (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-08-28": [
-          {
-            "id": "evt_mr0v607h_1f",
-            "text": "Av. Parcial EF Cie/Parad",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-08-26": [
-          {
-            "id": "evt_mr0v5u79_1e",
-            "text": "Av. Parcial EF - Geo/Ing (3ª Etapa) | EM - 2ºDia (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-08-19": [
-          {
-            "id": "evt_mr0v571o_1b",
-            "text": "Av. Parcial EF - Mat/Hist (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-08-12": [
-          {
-            "id": "evt_mr0v58s4_1c",
-            "text": "Av. Parcial EF - Gram/Filo (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2026-09-29": [
-          {
-            "id": "evt_mux07p5d_r",
-            "text": "Feira Científico-Cultural ENSPS",
-            "color": "purple",
-            "customColor": null
-          }
-        ],
-        "2026-09-23": [
-          {
-            "id": "evt_mux07qa6_s",
-            "text": "Av. Bimestral EF - Cie/Parad | EM - 1º Dia (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2028-01-01": [
-          {
-            "id": "evt_mv0xyryp_14",
-            "text": "Feriado: Confraternização Universal",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-04-21": [
-          {
-            "id": "evt_mv0xyryp_15",
-            "text": "Feriado: Tiradentes",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-05-01": [
-          {
-            "id": "evt_mv0xyryp_16",
-            "text": "Feriado: Dia do Trabalho",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-09-07": [
-          {
-            "id": "evt_mv0xyryp_17",
-            "text": "Feriado: Independência do Brasil",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-10-12": [
-          {
-            "id": "evt_mv0xyryp_18",
-            "text": "Feriado: Nossa Senhora Aparecida",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-11-02": [
-          {
-            "id": "evt_mv0xyryp_19",
-            "text": "Feriado: Finados",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-11-15": [
-          {
-            "id": "evt_mv0xyryp_1a",
-            "text": "Feriado: Proclamação da República",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-12-25": [
-          {
-            "id": "evt_mv0xyryp_1b",
-            "text": "Feriado: Natal",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-02-28": [
-          {
-            "id": "evt_mv0xyryp_1c",
-            "text": "Feriado: Carnaval",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-02-29": [
-          {
-            "id": "evt_mv0xyryp_1d",
-            "text": "Feriado: Carnaval",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-03-01": [
-          {
-            "id": "evt_mv0xyryp_1e",
-            "text": "Feriado: Quarta-feira de Cinzas",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-04-14": [
-          {
-            "id": "evt_mv0xyryp_1f",
-            "text": "Feriado: Sexta-feira Santa",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2028-06-15": [
-          {
-            "id": "evt_mv0xyryp_1g",
-            "text": "Feriado: Corpus Christi",
-            "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2027-02-06": [
-          {
-            "id": "evt_mv0y11vr_4k",
-            "text": "Entrega dos Alimentos - Projeto Barriga Cheia (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
-        "2027-02-03": [
-          {
-            "id": "evt_mv0y13zq_4l",
-            "text": "Av. Parcial EF - Gram/Filo (1ª Etapa)",
+            "id": "evt_2027_148ecc3e4685cbe7",
+            "text": "Infantil/Fund. I: Entrega dos alimentos do projeto Barriga Cheia ao IPREDE.",
             "color": "green",
             "customColor": null
           }
@@ -3014,10 +1650,24 @@
             "customColor": null
           }
         ],
+        "2027-02-22": [
+          {
+            "id": "evt_mv0y1q9a_4q",
+            "text": "Av. Parcial EM - 1º Dia (1ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
         "2027-02-24": [
           {
             "id": "evt_mv0y17wj_4n",
             "text": "Av. Parcial EF - Geo/Ing (1ª Etapa)",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_b691f2a584f0178b",
+            "text": "Infantil/Fund. I: Entrega das músicas da páscoa à coordenação para as apresentações (Louvor) .",
             "color": "green",
             "customColor": null
           }
@@ -3028,12 +1678,10 @@
             "text": "Reunião de Pais e Mestres EF e EM",
             "color": "green",
             "customColor": null
-          }
-        ],
-        "2027-02-22": [
+          },
           {
-            "id": "evt_mv0y1q9a_4q",
-            "text": "Av. Parcial EM - 1º Dia (1ª Etapa)",
+            "id": "evt_2027_8a3cf37a7499a249",
+            "text": "Infantil/Fund. I: Reunião de Pais e Mestres (19h) / Apresentação dos Professores / Divulgação da Prática Esportiva.",
             "color": "green",
             "customColor": null
           }
@@ -3044,21 +1692,27 @@
             "text": "Entrega do Regulamento da Semana da Poesia para os Alunos",
             "color": "green",
             "customColor": null
-          }
-        ],
-        "2027-03-14": [
+          },
           {
-            "id": "evt_mv0y2hhz_5p",
-            "text": "Semana da Poesia (Registrar como Letivo)",
-            "color": "yellow",
+            "id": "evt_2027_164cfbac158be1bb",
+            "text": "Fund. I (2º ao 5º): Avaliação parcial de português referentes à março (1ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
             "customColor": null
           }
         ],
-        "2027-03-21": [
+        "2027-03-01": [
           {
-            "id": "evt_mv0y2hhz_5s",
-            "text": "Projeto Leitura e Arte (Registrar como Letivo)",
-            "color": "yellow",
+            "id": "evt_mv0y3idc_6t",
+            "text": "Av. Parcial EM - 2º Dia (1ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-03-02": [
+          {
+            "id": "evt_2027_b12a04895afe7edb",
+            "text": "Infantil/Fund. I: Enviar comunicado da taxa da festa das mães (Beach Park).",
+            "color": "purple",
             "customColor": null
           }
         ],
@@ -3066,6 +1720,14 @@
           {
             "id": "evt_mv0y2mv4_6l",
             "text": "Av. Parcial EF - Cie/Parad (1ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-03-05": [
+          {
+            "id": "evt_2027_470990d1d6351be6",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à março (1ª ETAPA - 2º ao 5º ano).",
             "color": "green",
             "customColor": null
           }
@@ -3094,6 +1756,36 @@
             "customColor": null
           }
         ],
+        "2027-03-11": [
+          {
+            "id": "evt_mv0y2y7h_6r",
+            "text": "Reunião de Formatura Online 1º EF/9º EF/3º EM",
+            "color": "yellow",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_a7a37a61f61d1cc8",
+            "text": "Infantil/Fund. I: Reunião com os pais do 1º ano (19h) – Assunto: Festa de Formatura (Buffet).",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-03-12": [
+          {
+            "id": "evt_2027_9b9fe1db861d30f1",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à março (1ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-03-14": [
+          {
+            "id": "evt_mv0y2hhz_5p",
+            "text": "Semana da Poesia (Registrar como Letivo)",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
         "2027-03-15": [
           {
             "id": "evt_mv0y2v3l_6p",
@@ -3110,11 +1802,27 @@
             "customColor": null
           }
         ],
-        "2027-03-11": [
+        "2027-03-19": [
           {
-            "id": "evt_mv0y2y7h_6r",
-            "text": "Reunião de Formatura Online 1º EF/9º EF/3º EM",
+            "id": "evt_2027_60e1bf281a25a628",
+            "text": "Feriado: São José",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-03-21": [
+          {
+            "id": "evt_mv0y2hhz_5s",
+            "text": "Projeto Leitura e Arte (Registrar como Letivo)",
             "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-03-24": [
+          {
+            "id": "evt_2027_9e1cff776cdbeff3",
+            "text": "Infantil/Fund. I: Festa da Páscoa às 9h/15h, porém, a festa será registrada dia 10 de abril. Fazer 1 aula.",
+            "color": "purple",
             "customColor": null
           }
         ],
@@ -3124,35 +1832,1683 @@
             "text": "Apresentação da Semana da Poesia",
             "color": "purple",
             "customColor": null
+          },
+          {
+            "id": "evt_2027_cedf3ef95c999412",
+            "text": "Feriado: Data Magna do Ceará",
+            "color": "holiday",
+            "customColor": null
           }
         ],
-        "2027-03-01": [
+        "2027-03-26": [
           {
-            "id": "evt_mv0y3idc_6t",
-            "text": "Av. Parcial EM - 2º Dia (1ª Etapa)",
+            "id": "evt_mndgx4s8_77",
+            "text": "Feriado: Sexta-feira Santa",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-03-31": [
+          {
+            "id": "evt_2027_b5c59b4fbde6652f",
+            "text": "Av. Bimestral EF II - Geo/Ing (1ª Etapa) [proposta baseada em 2026]",
             "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-02": [
+          {
+            "id": "evt_2027_f5ca7d2f95859392",
+            "text": "Fund. I (2º ao 5º): Avaliações de Ciências e Paradidático referentes a MARÇO (1ª ETAPA - 2º ao 5º).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-05": [
+          {
+            "id": "evt_2027_320ffb615e0db0ab",
+            "text": "Infantil/Fund. I — Inglês: Avaliação do 1º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_322a1fbc81c28dac",
+            "text": "Av. Bimestral EM - 1º Dia (1ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-06": [
+          {
+            "id": "evt_2027_e2c7a5a95a48d479",
+            "text": "Infantil/Fund. I — Inglês: Avaliação do 1º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-07": [
+          {
+            "id": "evt_2027_8a41ca1540087a35",
+            "text": "Infantil/Fund. I — Inglês: Avaliação do 1º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_f5b90d4995e3869e",
+            "text": "Av. Bimestral EF II Cie/Parad | EM - 2ºDia (1ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-08": [
+          {
+            "id": "evt_2027_3fae04c5092b8819",
+            "text": "Infantil/Fund. I — Inglês: Avaliação do 1º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_4259e11ccca91fc5",
+            "text": "2ª Chamadas EF II/EM (1ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-09": [
+          {
+            "id": "evt_2027_f8285d05e8db7df5",
+            "text": "Infantil/Fund. I — Inglês: Avaliação do 1º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_4a6d2772a3dc7395",
+            "text": "Fund. I (2º ao 5º): Avaliações Bimestrais referentes à abril (1ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_b1383e397731c519",
+            "text": "2ª Chamada / Final 1ª Etapa — EF II/EM [proposta baseada em 2026]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-04-10": [
+          {
+            "id": "evt_2027_ea1d9a06bdab87a4",
+            "text": "Reunião Pedagógica (Letivo) [proposta baseada em 2026]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-04-12": [
+          {
+            "id": "evt_2027_be737a10470916d1",
+            "text": "Início 2ª Etapa — EF II/EM [proposta baseada em 2026]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-04-13": [
+          {
+            "id": "evt_2027_d039b293f13ca908",
+            "text": "Infantil e 1º ano: Avaliação Bimestral da Ed. Infantil e 1º ano (sem saída antecipada – Geral).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-14": [
+          {
+            "id": "evt_2027_8795e5709b2da913",
+            "text": "Infantil e 1º ano: Avaliação Bimestral da Ed. Infantil e 1º ano (sem saída antecipada – Geral).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_628935a5ca8a171a",
+            "text": "Av. Parcial EF II - Redação (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-15": [
+          {
+            "id": "evt_2027_bd2aefe0399a5c9d",
+            "text": "Infantil e 1º ano: Avaliação Bimestral da Ed. Infantil e 1º ano (sem saída antecipada – Geral).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-16": [
+          {
+            "id": "evt_2027_2ec9321f51f4634b",
+            "text": "Fund. I (2º ao 5º): Avaliações Bimestrais referentes à abril (1ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_28e68c88c8d26e4f",
+            "text": "Infantil e 1º ano: Avaliação Bimestral da Ed. Infantil e 1º ano (sem saída antecipada – Geral).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_06981334cc49ee13",
+            "text": "Infantil/Fund. I: Escolha da Beleza ENSPS 2027 às 19h.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-04-20": [
+          {
+            "id": "evt_2027_a696eeb381f5c338",
+            "text": "Av. Parcial EF II - Gram/Filo (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-21": [
+          {
+            "id": "evt_mndgx4s8_6x",
+            "text": "Feriado: Tiradentes",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-04-23": [
+          {
+            "id": "evt_2027_1c4916b0bd070398",
+            "text": "Fund. I (2º ao 5º): Avaliações Bimestrais referentes à abril (1ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-27": [
+          {
+            "id": "evt_2027_84fdf075e6b9c168",
+            "text": "Entrega dos Boletins da 1ª Etapa [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-28": [
+          {
+            "id": "evt_2027_cdc08f4f1fef21f3",
+            "text": "Av. Parcial EF II - Mat/Hist (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-30": [
+          {
+            "id": "evt_2027_ac8dcc9f162421a1",
+            "text": "Fund. I (2º ao 5º): Avaliações Bimestrais referentes à abril (1ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_f839ddaef0943e39",
+            "text": "Final 1ª Etapa — Infantil/Fund. I",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-05-01": [
+          {
+            "id": "evt_mndgx4s8_6y",
+            "text": "Feriado: Dia do Trabalho",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-05-03": [
+          {
+            "id": "evt_2027_198446b6b1b54fc5",
+            "text": "Início 2ª Etapa — Infantil/Fund. I",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-05-05": [
+          {
+            "id": "evt_2027_153d864ccc893bbb",
+            "text": "Av. Parcial EF II - Geo/Ing (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-06": [
+          {
+            "id": "evt_2027_77cd309481cea1b4",
+            "text": "Infantil/Fund. I: Reunião do 1º Bimestre às 19h/ Entrega de Provas e Boletins da 1ª Etapa.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-07": [
+          {
+            "id": "evt_2027_05e5333398842fc6",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à maio (2ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_b86c82025763c232",
+            "text": "Av. Parcial EM - 1º Dia (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-08": [
+          {
+            "id": "evt_2027_ef65a84c0f3347cf",
+            "text": "Infantil/Fund. I: Festa para as mães (PASSEIO).",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-05-11": [
+          {
+            "id": "evt_2027_0da6406bac5c35cc",
+            "text": "Av. Parcial EM - 2º Dia (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-12": [
+          {
+            "id": "evt_2027_22d71a0cf484977e",
+            "text": "Av. Parcial EF II - Cie/Parad (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-14": [
+          {
+            "id": "evt_2027_38efa0edec0f2695",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à maio (2ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-21": [
+          {
+            "id": "evt_2027_351d15cfa23a93c3",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à maio (2ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-26": [
+          {
+            "id": "evt_2027_2751f5a0bea39f95",
+            "text": "Aulas Complementares EF II [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-27": [
+          {
+            "id": "evt_mndgx4s8_78",
+            "text": "Feriado: Corpus Christi",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-05-28": [
+          {
+            "id": "evt_2027_b2ba3cfa113493f5",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à maio (2ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_1234aba9d9560d38",
+            "text": "Gincana ENSPS - Tudo Junto e Misturado 2027 [proposta baseada em 2026]",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-06-04": [
+          {
+            "id": "evt_2027_4c589752a5c39f03",
+            "text": "Infantil/Fund. I: Aplicação da prova do 1º simulado 2027 com cartão resposta ( Registrar dia 5).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-07": [
+          {
+            "id": "evt_2027_ed6fe35699491d81",
+            "text": "Infantil/Fund. I — Inglês: Avaliação do 2º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-08": [
+          {
+            "id": "evt_2027_9012a0efcfe488e1",
+            "text": "Infantil/Fund. I — Inglês: Avaliação do 2º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-09": [
+          {
+            "id": "evt_2027_e6bfd62887fed378",
+            "text": "Infantil/Fund. I — Inglês: Avaliação do 2º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-10": [
+          {
+            "id": "evt_2027_2e7dcabfd91ceb31",
+            "text": "Infantil/Fund. I — Inglês: Avaliação do 2º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-11": [
+          {
+            "id": "evt_2027_5be0d72711f7a108",
+            "text": "Infantil/Fund. I — Inglês: Avaliação do 2º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_beab372ec32738a0",
+            "text": "Infantil/Fund. I: Encerramento do projeto do Instituto do Câncer com a escolha da Rainha ou Rei do Milho 2027, porém, será registrado no dia 12.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-06-14": [
+          {
+            "id": "evt_2027_62ea286ff01dee73",
+            "text": "Av. Bimestral EF II - Redação / Aula normal (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-15": [
+          {
+            "id": "evt_2027_48a7ecd68f9640c3",
+            "text": "Av. Bimestral EF II - Gram/Filo (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-16": [
+          {
+            "id": "evt_2027_5239c38d2c776350",
+            "text": "Infantil/Fund. I: Período de avaliações Bimestrais (2ª ETAPA) com saída antecipada (registrar revisão).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_817624f402b97e9a",
+            "text": "Av. Bimestral EF II - Mat/Hist (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-17": [
+          {
+            "id": "evt_2027_0219bd1629982f66",
+            "text": "Infantil/Fund. I: Período de avaliações Bimestrais (2ª ETAPA) com saída antecipada (registrar revisão).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_a716efe20f5c6b78",
+            "text": "Av. Bimestral EF II - Geo/Ing | EM - 1º Dia (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-18": [
+          {
+            "id": "evt_2027_2db16c65782b1178",
+            "text": "Infantil/Fund. I: Período de avaliações Bimestrais (2ª ETAPA) com saída antecipada (registrar revisão).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_ebc1353472021a37",
+            "text": "Av. Bimestral EF II - Cie/Parad | EM - 2º Dia (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-20": [
+          {
+            "id": "evt_2027_5fc7ed0adfe9ddd0",
+            "text": "Quadrilha junina — Infantil/Fund. I (20/06 no Word; domingo, confirmar)",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-06-21": [
+          {
+            "id": "evt_2027_f3245d70e2fc67c1",
+            "text": "Infantil/Fund. I: Período de avaliações Bimestrais (2ª ETAPA) com saída antecipada (registrar revisão).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_6ad08faec48ed1f4",
+            "text": "2ª Chamada EF II/EM (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-22": [
+          {
+            "id": "evt_2027_a58f4bfd0d5c2d03",
+            "text": "Infantil/Fund. I: 2ª Chamada (REGISTRAR COMO LETIVO) - Reforço de conteúdo",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_350d85d4789c30ad",
+            "text": "2ª Chamada EF II/EM (2ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-23": [
+          {
+            "id": "evt_2027_ba2bda1f509bcfd4",
+            "text": "Infantil/Fund. I: Entrega de Provas e boletins da 2ª Etapa.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_7503f8f3e7946b66",
+            "text": "Final 2ª Etapa / Entrega de Provas e Boletins — Infantil/Fund. I; EF II/EM proposto",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-06-24": [
+          {
+            "id": "evt_2027_3eff3e53163cc54f",
+            "text": "Infantil/Fund. I: Início das Férias Coletivas.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_9491d95616cd967e",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-06-25": [
+          {
+            "id": "evt_2027_21f6f6682fca4930",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-06-26": [
+          {
+            "id": "evt_2027_fcf54b01ab501a55",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-06-27": [
+          {
+            "id": "evt_2027_b3fccc4828a9a63b",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-06-28": [
+          {
+            "id": "evt_2027_9515655031abdedf",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-06-29": [
+          {
+            "id": "evt_2027_62e5967638b42bd0",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-06-30": [
+          {
+            "id": "evt_2027_42513ea59e94b319",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-01": [
+          {
+            "id": "evt_2027_7ba702256ad60b4d",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-02": [
+          {
+            "id": "evt_2027_e1568b6306dc352f",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-03": [
+          {
+            "id": "evt_2027_298cca0fd3706471",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-04": [
+          {
+            "id": "evt_2027_d6c9c84148b1aff1",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-05": [
+          {
+            "id": "evt_2027_75e05325a430332b",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-06": [
+          {
+            "id": "evt_2027_dce11521f74ee7dd",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-07": [
+          {
+            "id": "evt_2027_ed7ac770c3f556f4",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-08": [
+          {
+            "id": "evt_2027_4ace8536f6cf7688",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-09": [
+          {
+            "id": "evt_2027_8b155a36d3d163ef",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-10": [
+          {
+            "id": "evt_2027_edcf18147f364bf4",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-11": [
+          {
+            "id": "evt_2027_cce0708afd8df2b3",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-12": [
+          {
+            "id": "evt_2027_54e1aad074124231",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-13": [
+          {
+            "id": "evt_2027_2d6389175b2c8f92",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-14": [
+          {
+            "id": "evt_2027_b166ded7384f1059",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-15": [
+          {
+            "id": "evt_2027_129454333f030ec6",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-16": [
+          {
+            "id": "evt_2027_955ded685c89cbb4",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-17": [
+          {
+            "id": "evt_2027_a5f33cddd6214023",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-18": [
+          {
+            "id": "evt_2027_303f0bdf2c8dfd48",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-19": [
+          {
+            "id": "evt_2027_57f94e9af1e3e23d",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-20": [
+          {
+            "id": "evt_2027_97a63e74931f8370",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-21": [
+          {
+            "id": "evt_2027_324cdcf6b4facd76",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-22": [
+          {
+            "id": "evt_2027_fb75416008cb2154",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-23": [
+          {
+            "id": "evt_2027_83707c66fd0e7fcf",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-24": [
+          {
+            "id": "evt_2027_2773f93b55f215e2",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-25": [
+          {
+            "id": "evt_2027_56698ba26ecd6307",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
+          }
+        ],
+        "2027-07-26": [
+          {
+            "id": "evt_2027_3182017a4f4e52b7",
+            "text": "Infantil/Fund. I: Início das aulas do 2° semestre",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_92d4c5a09c91b495",
+            "text": "Infantil/Fund. I: Enviar comunicado de participação na festa dos pais.",
+            "color": "purple",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_ce40c2f345b8c497",
+            "text": "Início das Aulas do 2º Semestre",
+            "color": "yellow",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_33e2683d6011228f",
+            "text": "Início 3ª Etapa",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-07-30": [
+          {
+            "id": "evt_2027_94fd18ecd9ba3b61",
+            "text": "Fund. I (2º ao 5º): Avaliação parcial de português referente a agosto (3ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-04": [
+          {
+            "id": "evt_2027_97828cb3bfeb67f7",
+            "text": "Av. Parcial EF II - Redação (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-06": [
+          {
+            "id": "evt_2027_a038a67f5c770b9a",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à agosto (3ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-10": [
+          {
+            "id": "evt_2027_41f19e163a62d4b4",
+            "text": "Infantil/Fund. I: Comemoração do dia do estudante. (Registrar dia 14)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-11": [
+          {
+            "id": "evt_2027_9fe9ff483ca56572",
+            "text": "Av. Parcial EF II - Gram/Filo (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-12": [
+          {
+            "id": "evt_2027_2e61925d34e06ddf",
+            "text": "Infantil/Fund. I: Comemoração do dia do estudante. (Registrar dia 14)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-15": [
+          {
+            "id": "evt_2027_2146297122b0f5ac",
+            "text": "Feriado: Nossa Senhora da Assunção",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-08-17": [
+          {
+            "id": "evt_2027_506e899f8c775243",
+            "text": "Infantil/Fund. I: Enviar comunicado da foto da cadeira referente à festa do ABC.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-08-18": [
+          {
+            "id": "evt_2027_f0126aa3b38a8ec5",
+            "text": "Av. Parcial EF II - Mat/Hist (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-20": [
+          {
+            "id": "evt_2027_c8fa19f4209f216a",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à agosto (3ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_59226eb2409bfc8c",
+            "text": "Av. Parcial EM - 1º Dia (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-21": [
+          {
+            "id": "evt_2027_70e2c4f972684c6a",
+            "text": "Infantil/Fund. I: Festa para os pais.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-08-25": [
+          {
+            "id": "evt_2027_83c0000146e20252",
+            "text": "Av. Parcial EF II - Geo/Ing (3ª Etapa) | EM - 2ºDia (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-27": [
+          {
+            "id": "evt_2027_f02bd2822024716d",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à agosto (3ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_408e19ed133797ec",
+            "text": "Av. Parcial EF II Cie/Parad [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-31": [
+          {
+            "id": "evt_2027_18306a75e072a889",
+            "text": "Av. Bimestral EF II - Redação (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-01": [
+          {
+            "id": "evt_2027_c7bc96629c4ca015",
+            "text": "Av. Bimestral EF II - Gram/Filo (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-03": [
+          {
+            "id": "evt_2027_fb362eb36e131359",
+            "text": "Fund. I (2º ao 5º): Avaliações bimestrais referentes à setembro (3ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-04": [
+          {
+            "id": "evt_2027_77038d08dfc91667",
+            "text": "Infantil/Fund. I: O conteúdo de HIST/GEO das avaliações de SET não será cobrado novamente em OUT.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-07": [
+          {
+            "id": "evt_mndgx4s8_6z",
+            "text": "Feriado: Independência do Brasil",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-09-08": [
+          {
+            "id": "evt_2027_b20949815295e4df",
+            "text": "Av. Bimestral EF II - Mat/Hist (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-10": [
+          {
+            "id": "evt_2027_40f52afaacc5e552",
+            "text": "Fund. I (2º ao 5º): Avaliações bimestrais referentes à setembro (3ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-12": [
+          {
+            "id": "evt_2027_396d31c375329f49",
+            "text": "Infantil/Fund. I: Dia em que a escola fará o desfile cívico em homenagem a independência do Brasil",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-09-13": [
+          {
+            "id": "evt_2027_9442c3fb5aba1044",
+            "text": "Infantil/Fund. I: Recesso Escolar: só válido para os funcionários que participarem do desfile.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-09-14": [
+          {
+            "id": "evt_2027_3fe0862a62ef2842",
+            "text": "Infantil/Fund. I: Entr. dos roteiros da Ed. Inf. e 1º ano referente às avaliações da 3ª Etapa.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-15": [
+          {
+            "id": "evt_2027_4d847108224ae6b6",
+            "text": "Av. Bimestral EF II - Geo/Ing (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-16": [
+          {
+            "id": "evt_2027_3b2238000e32fc5b",
+            "text": "Fund. I (2º ao 5º): Avaliações bimestrais referentes à setembro (3ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-17": [
+          {
+            "id": "evt_2027_4957c91632a65a03",
+            "text": "Fund. I (2º ao 5º): Avaliação da XXXII Olimpíada de Português – 7h / 13h (2º ao 5º ano) - Registrar dia 18",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-20": [
+          {
+            "id": "evt_2027_35e42ef696b4734c",
+            "text": "Infantil/Fund. I — Inglês: Avaliações do 3º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-21": [
+          {
+            "id": "evt_2027_734d50b04b3106be",
+            "text": "Infantil/Fund. I — Inglês: Avaliações do 3º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_6eca6adfcf223b7e",
+            "text": "Infantil e 1º ano: Avaliação Bimestral da Ed. Infantil e 1º ano (sem saída antecipada – Geral).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_a9e07b9d7459bdda",
+            "text": "Aula Normal (Manhã) / Organização dos Estandes (Tarde) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-22": [
+          {
+            "id": "evt_2027_87932ac611117af9",
+            "text": "Infantil/Fund. I — Inglês: Avaliações do 3º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_0f0d95e7496687e1",
+            "text": "Infantil e 1º ano: Avaliação Bimestral da Ed. Infantil e 1º ano (sem saída antecipada – Geral).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_b8be261fc0558e16",
+            "text": "Av. Bimestral EF II - Cie/Parad | EM - 1º Dia (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-23": [
+          {
+            "id": "evt_2027_8ee1a4c779d92ffa",
+            "text": "Infantil/Fund. I — Inglês: Avaliações do 3º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_58b0686b6ce1afe8",
+            "text": "Infantil e 1º ano: Avaliação Bimestral da Ed. Infantil e 1º ano (sem saída antecipada – Geral).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-24": [
+          {
+            "id": "evt_2027_09e8803934f5b865",
+            "text": "Infantil/Fund. I — Inglês: Avaliações do 3º Bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_4d97c9f6d49c18a8",
+            "text": "Infantil e 1º ano: Avaliação Bimestral da Ed. Infantil e 1º ano (sem saída antecipada – Geral).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_8133cdb99dc5306b",
+            "text": "Fund. I (2º ao 5º): Avaliações da XXXII Olimpíada de Matemática – 7h / 13h (2º ao 5º ano) - Registrar dia 25",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-29": [
+          {
+            "id": "evt_2027_bd02be068b238a8a",
+            "text": "Infantil/Fund. I: Preparação para feira no turno da manhã e apresentação dos trabalhos no turno da tarde.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-09-30": [
+          {
+            "id": "evt_2027_32ccc3162bddffec",
+            "text": "Infantil/Fund. I: Apresentação dos trabalhos da Feira manhã e tarde.",
+            "color": "purple",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_a551a5374dfe875e",
+            "text": "Final 3ª Etapa — Infantil/Fund. I [proposta: fechamento do mês]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-10-01": [
+          {
+            "id": "evt_2027_e765747e23fd1f50",
+            "text": "Infantil/Fund. I: Apresentação dos trabalhos da Feira ( manhã) / Apresentações artísticas no turno tarde às 15:30.",
+            "color": "purple",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_52834265c13c4a57",
+            "text": "Av. Bimestral EM - 2º Dia (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-10-02": [
+          {
+            "id": "evt_2027_3f762b109fe8f810",
+            "text": "Reunião Pedagógica (Letivo) [proposta baseada em 2026]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-10-04": [
+          {
+            "id": "evt_2027_4dd35c5febbbb0d0",
+            "text": "2ª Chamadas EF II/EM (3ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_5a5aa0d88eebb490",
+            "text": "Início 4ª Etapa — Infantil/Fund. I [proposta]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-10-05": [
+          {
+            "id": "evt_2027_1251acec8966c00f",
+            "text": "Final 3ª Etapa — EF II/EM [proposta baseada em 2026]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-10-06": [
+          {
+            "id": "evt_2027_96509a230c3b412a",
+            "text": "Início 4ª Etapa — EF II/EM [proposta baseada em 2026]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-10-07": [
+          {
+            "id": "evt_2027_77009ee81db25113",
+            "text": "Infantil/Fund. I: Reunião de pais e professores para entrega de provas e boletins 3ª Etapa.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-10-08": [
+          {
+            "id": "evt_2027_b6c28c872c920f68",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à outubro (4ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-10-12": [
+          {
+            "id": "evt_mndgx4s8_70",
+            "text": "Feriado: Nossa Senhora Aparecida",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-10-13": [
+          {
+            "id": "evt_2027_84e7b3f8c8cfd59c",
+            "text": "Aulas Complementares EF II [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-10-15": [
+          {
+            "id": "evt_2027_545f93964e7a19c1",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à outubro (4ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-10-20": [
+          {
+            "id": "evt_2027_0113481e8d8a45a8",
+            "text": "Infantil/Fund. I: Divulgação dos venced. da olimp. de Port. e Mat aos alunos e entr d convite p/ premiação na Premiação Geral.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-10-22": [
+          {
+            "id": "evt_2027_65d433e5d414ed46",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à outubro (4ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-10-27": [
+          {
+            "id": "evt_2027_be60243e17960073",
+            "text": "Aulas Complementares EF II [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-10-29": [
+          {
+            "id": "evt_2027_044b5c341d86d2de",
+            "text": "Fund. I (2º ao 5º): Avaliações parciais referentes à outubro (4ª ETAPA - 2º ao 5º ano).",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_272e036a824abd30",
+            "text": "Infantil/Fund. I: Reunião Geral de pais (19h) / Premiação para os dez alunos do ano / Sorteio de matrículas grátis",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-02": [
+          {
+            "id": "evt_mndgx4s8_71",
+            "text": "Feriado: Finados",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-11-03": [
+          {
+            "id": "evt_2027_2ea16a9e7165379d",
+            "text": "Aulas Complementares EF II [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-05": [
+          {
+            "id": "evt_2027_95cb7628cddbe5de",
+            "text": "Infantil/Fund. I: Aplicação da prova do 2º simulado 2027 com cartão resposta ( Registrar dia 06).",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-08": [
+          {
+            "id": "evt_2027_1fed0aa963a4ae67",
+            "text": "Infantil/Fund. I — Inglês: Avaliações 4º bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-09": [
+          {
+            "id": "evt_2027_b7e8dd4fbe822aaa",
+            "text": "Infantil/Fund. I — Inglês: Avaliações 4º bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_9f863fcfd758c952",
+            "text": "Infantil/Fund. I: Entrega das músicas e leituras da festa do 1º ano.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-11-10": [
+          {
+            "id": "evt_2027_48a0715d849a5322",
+            "text": "Infantil/Fund. I — Inglês: Avaliações 4º bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_b53dd7506ca75849",
+            "text": "Infantil/Fund. I: Revisões para as avaliações Finais.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_d5c8542ecb328bf6",
+            "text": "Aulas Complementares EF II [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-11": [
+          {
+            "id": "evt_2027_523e1a7b4b6064aa",
+            "text": "Infantil/Fund. I — Inglês: Avaliações 4º bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_cae6da1cc816edb9",
+            "text": "Infantil/Fund. I: Revisões para as avaliações Finais.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-12": [
+          {
+            "id": "evt_2027_4f77218c9640868e",
+            "text": "Infantil/Fund. I — Inglês: Avaliações 4º bimestre de Inglês.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_467884ea60dd7ba9",
+            "text": "Infantil/Fund. I: Revisões para as avaliações Finais.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-15": [
+          {
+            "id": "evt_mndgx4s8_72",
+            "text": "Feriado: Proclamação da República",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-11-16": [
+          {
+            "id": "evt_2027_4edbaec0dc2402ce",
+            "text": "Infantil/Fund. I: Revisões para as avaliações Finais.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-17": [
+          {
+            "id": "evt_2027_0f4b166d8627be68",
+            "text": "Infantil/Fund. I: Revisões para as avaliações Finais.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_a53bc0541e31fab9",
+            "text": "Av. Bimestral EF II - Redação/Gram/Filo (4ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-18": [
+          {
+            "id": "evt_2027_72a29cd44309afd4",
+            "text": "Infantil/Fund. I: Realização da Noite de Autógrafos (Fund. I) na escola às 19h. (Registrar dia 13)",
+            "color": "purple",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_fec03961f8956d40",
+            "text": "Av. Bimestral EF II - Mat/Hist (4ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-19": [
+          {
+            "id": "evt_2027_3c7e53dab8d8c24e",
+            "text": "Infantil/Fund. I: Encerramento da Ed. Infantil às 19:00.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-11-20": [
+          {
+            "id": "evt_2027_a5682488c83ad351",
+            "text": "Feriado: Consciência Negra",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-11-22": [
+          {
+            "id": "evt_2027_4a1ba077b7639980",
+            "text": "Av. Bimestral EF II - Geo/Ing | EM - 1º Dia (4ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-23": [
+          {
+            "id": "evt_2027_c08e84c4a93f508d",
+            "text": "Av. Bimestral EF II - Cie/Parad | EM - 2º Dia (4ª Etapa) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-24": [
+          {
+            "id": "evt_2027_3ae72824e95bfe8a",
+            "text": "Infantil/Fund. I: 2ª Chamada (REGISTRAR COMO LETIVO) - Reforço de conteúdo.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_8c90f05198ae68c4",
+            "text": "2ª Chamadas EF II/EM (Registrar) [proposta baseada em 2026]",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-25": [
+          {
+            "id": "evt_2027_0670cc070d2582af",
+            "text": "Infantil/Fund. I: 2ª Chamada (REGISTRAR COMO LETIVO) - Reforço de conteúdo.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_db82b7d51b1eb14f",
+            "text": "Final 4ª Etapa",
+            "color": "yellow",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_4ce21eb6deaac274",
+            "text": "2ª Chamadas EF II/EM (Registrar) [proposta baseada em 2026]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-11-26": [
+          {
+            "id": "evt_2027_3d5476bc019074b5",
+            "text": "Infantil/Fund. I: Entrega de Provas e Boletins Finais.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_f7d7b5f82eb42bf4",
+            "text": "Entrega dos Boletins Finais — Infantil/Fund. I; EF II/EM proposto",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-11-29": [
+          {
+            "id": "evt_2027_88c01b98ec862662",
+            "text": "Infantil/Fund. I: Início das aulas de recuperação somente no turno manhã.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_26490a9ee0c6bdc1",
+            "text": "Início da Recuperação — Infantil/Fund. I; EF II/EM proposto",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-12-01": [
+          {
+            "id": "evt_2027_3eb63d7dbe35e672",
+            "text": "Fund. I (2º ao 5º): Aulas de Recuperação (2º ao 5º) somente pela manhã.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_25ec2493b372cb9a",
+            "text": "Infantil/Fund. I: Ensaios com alunos do 1º ano para as apresentações da Festa do ABC.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-12-02": [
+          {
+            "id": "evt_2027_13f89fd4412aecbf",
+            "text": "Fund. I (2º ao 5º): Aulas de Recuperação (2º ao 5º) somente pela manhã.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_3e48fe0449d42b24",
+            "text": "Infantil/Fund. I: Ensaios com alunos do 1º ano para as apresentações da Festa do ABC.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-12-03": [
+          {
+            "id": "evt_2027_c10504d34961561b",
+            "text": "Fund. I (2º ao 5º): Aulas de Recuperação (2º ao 5º) somente pela manhã.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_3f3bb56565c3dca7",
+            "text": "Infantil/Fund. I: Ensaios com alunos do 1º ano para as apresentações da Festa do ABC.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-12-06": [
+          {
+            "id": "evt_2027_b3c1351a9cf2b77e",
+            "text": "Infantil/Fund. I: Ensaios com alunos do 1º ano para as apresentações da Festa do ABC.",
+            "color": "purple",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_0fe73a89fec60dec",
+            "text": "Infantil/Fund. I: Avaliações de recuperação e resultado imediato das recuperações à Coordenação.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_e3b8039400a11fca",
+            "text": "Av. Recuperação EF II/EM [proposta alinhada ao Fund. I]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-12-07": [
+          {
+            "id": "evt_2027_c051ce6336ee1261",
+            "text": "Infantil/Fund. I: Ensaios com alunos do 1º ano para as apresentações da Festa do ABC.",
+            "color": "purple",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_4c04bf6ad8142429",
+            "text": "Infantil/Fund. I: Avaliações de recuperação e resultado imediato das recuperações à Coordenação.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_3a2e5be256075754",
+            "text": "Av. Recuperação EF II/EM [proposta alinhada ao Fund. I]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-12-08": [
+          {
+            "id": "evt_2027_8d49f3c86b132cfc",
+            "text": "Infantil/Fund. I: Ensaios com alunos do 1º ano para as apresentações da Festa do ABC.",
+            "color": "purple",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_ad443937691914af",
+            "text": "Infantil/Fund. I: Avaliações de recuperação e resultado imediato das recuperações à Coordenação.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_a2fb1950482e6a27",
+            "text": "Av. Recuperação EF II/EM [proposta alinhada ao Fund. I]",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-12-09": [
+          {
+            "id": "evt_2027_27a75df9798279d0",
+            "text": "Infantil/Fund. I: Ensaios com alunos do 1º ano para as apresentações da Festa do ABC.",
+            "color": "purple",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_6452f6aeb3465d43",
+            "text": "Infantil/Fund. I: Resultado das Recuperações Finais.",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_ff5429db9b150839",
+            "text": "Resultados da Recuperação — Fund. I; EF II/EM proposto",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-12-10": [
+          {
+            "id": "evt_2027_a1fff9ba66c3cd68",
+            "text": "Infantil/Fund. I: Ensaios com alunos do 1º ano para as apresentações da Festa do ABC.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-12-13": [
+          {
+            "id": "evt_2027_9074d5a37790aa6f",
+            "text": "Infantil/Fund. I: Ensaios com alunos do 1º ano para as apresentações da Festa do ABC.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-12-14": [
+          {
+            "id": "evt_2027_01e64b7b6bfa74ce",
+            "text": "Infantil/Fund. I: Ensaios com alunos do 1º ano para as apresentações da Festa do ABC.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-12-15": [
+          {
+            "id": "evt_2027_087f8e40643b7e3a",
+            "text": "Infantil/Fund. I: Festa do 1º ano Manhã e Tarde (19h) no Buffet.",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-12-20": [
+          {
+            "id": "evt_2027_75913fd97ef77cf4",
+            "text": "Infantil/Fund. I: Confraternização dos funcionários ENSPS.",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-12-25": [
+          {
+            "id": "evt_mndgx4s8_73",
+            "text": "Feriado: Natal",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2028-01-01": [
+          {
+            "id": "evt_mv0xyryp_14",
+            "text": "Feriado: Confraternização Universal",
+            "color": "holiday",
             "customColor": null
           }
         ]
       },
       "monthNotes": {
-        "2026-03": "As avaliações de redação acontecerão nos respectivos horários das aulas.\nMês ideal para realização de aulas de campo.",
-        "2026-04": "Mês ideal para realização de aulas de campo.",
-        "2026-08": "Mês ideal para realização de aulas de campo.",
-        "2026-10": "Mês ideal para realização de aulas de campo.\nO Simulado SAS ENEM do 3º EM valerá como Avaliação Parcial da 4ª Etapa.",
-        "2027-02": "",
-        "2027-03": "As avaliações de redação acontecerão nos respectivos horários das aulas.\nMês ideal para realização de aulas de campo."
+        "2027-02": "08 a 10/02: recesso escolar de Carnaval/Cinzas herdado do esboço; não representa classificação como feriado nacional.\n\nFONTE 2027 — INFANTIL E FUNDAMENTAL I\n01 a 19.\tSocialização, coordenação motora e revisão de conteúdo (Ed. Infantil).\n05.\tFesta de carnaval apenas para os alunos da Ed. Infantil e 1º ano na escola (10h / 16h).\n12. \tEntrega dos alimentos do projeto Barriga Cheia ao IPREDE.\n15.\tEntrega de roteiros do mês de MARÇO aos alunos (2º ao 5º ano).\n22.\tInício do livro didático para Ed. Infantil.\n23.\tInício dos Trabalhos com o 1º livro Paradidático (Projeto Leitura e Arte) - 2º ao 5º.\n24.\t\tEntrega das músicas da páscoa à coordenação para as apresentações (Louvor) .\n25.\tReunião de Pais e Mestres (19h) / Apresentação dos Professores / Divulgação da Prática Esportiva.\n26.\t   Avaliação parcial de português referentes à março (1ª ETAPA - 2º ao 5º ano).\n26.\tContação de história para todas as salas da Ed. Infantil (Resp. Infantil 2).\nOBSERVAÇÃO PARADIDÁTICO (2º AO 5º ANO) :\nForam adotados quatro livros paradidáticos. Um paradidático por bimestre. A ordem dos paradidáticos será escolhida pelas professoras.\nO livro não deve ser usado somente para realização da prova, deve-se encaixar aulas no período que antecede a prova para comentar sobre o mesmo.\nCom o primeiro paradidático, será realizado o projeto leitura e arte (Dramatização com os alunos do livro lido).\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word).",
+        "2027-03": "As avaliações de redação acontecerão nos respectivos horários das aulas.\nMês ideal para realização de aulas de campo.\n\n25/03: a apresentação da Semana da Poesia do esboço coincide com a Data Magna; confirmar remanejamento.\n\nFONTE 2027 — INFANTIL E FUNDAMENTAL I\n01.\tEntrega de planos de ABR à coordenação (exceção Ed. Inf. e 1º ano).\n01.\tInício do período de Reajuste\n02.\tEnviar comunicado da taxa da festa das mães (Beach Park).\n05 e 12.\tAvaliações parciais referentes à março (1ª ETAPA - 2º ao 5º ano).\n06.\t\tMarcar com os alunos das histórias dos paradidático para fazer a gravação das vozes\npara o projeto Leitura e arte.\n11.\t\tReunião com os pais do 1º ano (19h) – Assunto: Festa de Formatura (Buffet).\n12. \t\tContação de história para todas as salas da Ed. Infantil (Resp. Infantil 3)\n22.\tEntrega de Material do Reajuste à coordenação (Geral).\n23.\t\tEnviar com. para as mães das meninas para participar da escolha da beleza ENSPS\n24.\t\tFesta da Páscoa às 9h/15h, porém, a festa será registrada dia 10 de abril. Fazer 1 aula.\n30.    \tProjeto Leitura e Arte (2º ao 5º ano) às 19:00, porém será registrado dia 03 de abril.\nPROJETO LEITURA E ARTE:\nApresentações de teatro baseadas nos paradidáticos das salas do 2º ao 5º.\nEstas apresentações serão à noite como um espetáculo em teatro improvisado (Palco, Cortina e etc...)\nEste projeto não poderá trazer nenhum custo para o pai ou à escola, tudo será improvisado\npelas professoras, não esquecendo de todas fantasias já pedidas em anos anteriores.\nAs vozes deverão ser gravadas. (Marcar com antecedência com o Junior).\n\nREVISÃO NECESSÁRIA: Projeto Leitura e Arte em 21/03 no esboço e 30/03 às 19h no Word (registro letivo em 03/04). Preservada a data do esboço; confirmar a realização.\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word).",
+        "2027-01": "FONTE 2027 — INFANTIL E FUNDAMENTAL I\n04.\tRetorno do recesso dos professores e início da decoração de sala.\n04 a 07.\tPeríodo do reajuste de Planos por parte da coordenação com os professores conforme requisição da mesma, até dia 6 (Ed. infantil) e até dia 7 de janeiro (Fund 1).\n05 a 08.\tPeríodo de oficinas.\n05 a 16.\tPeríodo da entrega do material escolar do aluno à escola.\n08.\tEntrega do planejamento das aulas de adaptação da Ed. Inf. por parte da coordenação.\n08.\tEncontro com a representante da Editora FTD no período da tarde. (Sâmia)\n11.\tEntrega do Material de Reajuste à Coordenação (GERAL).\n14 e 15.\tAdaptação da Ed. Infantil sem/com pais.\n19.\tInício das aulas (!ª ETAPA). /  Início da Prática Esportiva.\n19 a 22.\tRevisão de Conteúdo ( Fund. I - Revisar português e matemática)\n19 a 29.\tSocialização, Coordenação Motora, Revisão de Conteúdo (Ed. Inf. Revisar port. e matem.)\n25.\tInício do livro didático para os alunos do 1º ao 5º ano.\n26.\tInício do Projeto Barriga Cheia.\nPROJETO ED. INFANTIL E FUNDAMENTAL I: “Barriga Cheia”\nConscientização em sala de aula (Texto, reportagens, conversação, vídeo, etc...) / Explicação do  projeto aos alunos.\nDivulgação da campanha (confecção de cartazes, avisos em sala de aula, peças, músicas e etc.)\nArrecadação.\nDoação de alimentos.\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word).",
+        "2027-04": "FONTE 2027 — INFANTIL E FUNDAMENTAL I\n02.\tAvaliações de Ciências e Paradidático referentes a MARÇO (1ª ETAPA - 2º ao 5º).\n02.\tEntrega de roteiros do mês de  ABRIL aos alunos de todas as salas.\n05.\tEntrega de planos de MAIO à coordenação (Geral). Incluir projeto do Instituto do Câncer.\n05.\tInício do período de Reajuste\n05 a 09.\tAvaliação do 1º Bimestre de Inglês.\n06.\tInício dos ensaios para o desfile do concurso da Beleza ENSPS 2027.\n09. \tEntrega das provas do mês de março ao aluno em sala / Entrega de Notas de março à \t  \tcoordenação (2º ao 5º ano).\n09,16,23,30. Avaliações Bimestrais referentes à abril (1ª ETAPA - 2º ao 5º ano).\n13 a 16.\tAvaliação Bimestral da Ed. Infantil e 1º ano (sem saída antecipada – Geral).\n16.\tEscolha da Beleza ENSPS 2027 às 19h.\n19.\tEntrega de Material do Reajuste à coordenação (Geral).\n20.\tEscolha da Rainha do milho em classe.\n23. \tContação de história para todas as salas da Ed. Infantil (Resp. Infantil 4)\n30.\tEntrega de roteiros do mês de MAIO aos alunos (2º ao 5º ano).\nOBSERVAÇÃO:\nNa semana de Avaliação da Educação Infantil, as provas serão realizadas no 1º tempo e no segundo, planejar somente aulas de REVISÃO.\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word).",
+        "2027-05": "FONTE 2027 — INFANTIL E FUNDAMENTAL I\n03.\tEntrega de Notas de Abril à Coordenação.\n03.\tInício do projeto do Instituto do Câncer (trabalhos das rainhas do milho).\n04.\tInício das homenagens para mamãe no início da aula.\n05.\tEntrega do plano de JUN à coordenação (Geral).\n05.\tInício do Período de Reajuste.\n06.\tReunião do 1º Bimestre às 19h/ Entrega de Provas e Boletins da 1ª Etapa.\n07,14,21,28.  Avaliações parciais referentes à maio (2ª ETAPA - 2º ao 5º ano).\n08.\tFesta para as mães (PASSEIO).\n10.\t\tPreparação em sala de aula para quadrilha. Enviar comun. (confirmação / horário dos ensaios / roupa).\n11.\tInício dos ensaios da quadrilha (1º ao 5º ano).\n14.\tInício dos ensaios da quadrilha para os alunos da Ed. Infantil.\n17.\tEntrega de Material do Reajuste à coordenação.\n21. \t\tContação de história para todas as salas da Ed. Infantil (Resp. Infantil 5)\n24.\tInício dos trabalhos com o 2º livro Paradidático (2º ao 5º ano).\nOBSERVAÇÕES:\nOs ensaios da quadrilha do 1º, 2º e 3º serão realizados nas aulas de recreação. O professor de recreação ajudará nos ensaios.\nOs ensaios da quadrilha do 4º e 5º serão realizados de acordo calendário.\nOs ensaios da quadrilha para os alunos da Ed. Infantil serão no lugar da Contação\nde História e/ou Recreação.\nPROJETO “Instituto do Câncer – Rainhas do milho”\nConscientização em sala de aula (Texto, reportagens, conversação, vídeo, etc...) / Explicação do Projeto aos alunos.\nDivulgação da campanha (confecção de cartazes, avisos em sala de aula, peças, música, etc...)\nTrabalhos para arrecadação de dinheiro.\n.\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word).",
+        "2027-06": "FONTE 2027 — INFANTIL E FUNDAMENTAL I\n01.\t\tEntrega de plano de AGOSTO (GERAL) à coordenação.\n01.\t\tInício do período de Reajuste.\n01.\t\tEntrega de roteiros (GERAL) do mês de  JUNHO aos alunos.\n02. \t\tVerificar tamanhos da Blusa da Feira Cultural.\n03.\t\tAplicar a prova do simulado de 2026 para os alunos e preencher o cartão resposta como \t\ttreino para o 1º simulado, em seguida a professora deve responder e explicar as questões.\n04.\tAplicação da prova do 1º simulado 2027 com cartão resposta ( Registrar dia 5).\n04.\t\tEntrega de provas de maio ao aluno em classe / Entrega de notas de maio à coordenação.\n07 a 11.\tAvaliação do 2º Bimestre de Inglês.\n07.\t\tEntrega de Material do Reajuste (GERAL) à coordenação.\n09 a 15.\tPeríodo de Revisão.\n11.\t\tEncerramento do projeto do Instituto do Câncer com a escolha da Rainha ou Rei do Milho \t\t2027, porém, será registrado no dia 12.\n16 a 21.\tPeríodo de avaliações Bimestrais (2ª ETAPA) com saída antecipada (registrar revisão).\n20.\tQuadrilha junina (Sábado Letivo).\n22.\t2ª Chamada (REGISTRAR COMO LETIVO) - Reforço de conteúdo\n22.\tReunião com professores para leitura do Bol. Informativo (2º semestre) às 14h.\nDiscussão das festas: Pais e Feira.\n23.\t\tEntrega de Provas e boletins da 2ª Etapa.\n24.\tInício das Férias Coletivas.\nOBSERVAÇÕES:\nNa semana de avaliação registrar revisão também.\nRegistrar 22 como reforço de conteúdo.\n\nREVISÃO NECESSÁRIA: o Word informa quadrilha em 20/06 como sábado letivo, mas 20/06/2027 é domingo. Data mantida conforme o documento para confirmação.\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word).",
+        "2027-07": "FONTE 2027 — INFANTIL E FUNDAMENTAL I\n26.\tInício das aulas do 2° semestre\n26.\tInício dos Trabalhos com o 3º livro Paradidático (2º ao 5º ano).\n26.\tEntrega de roteiros do mês de  AGOSTO aos alunos (2º ao 5º ano).\n26.\tEnviar comunicado de participação na festa dos pais.\n27.\tEntrega de plano de SETEMBRO (GERAL) à coordenação.\n27. \tInício do período de Reajuste.\n28.\tRevisão de gramática para prova de português da sexta-feira - mesmo conteúdo de junho\n29.\tEnviar comunicado de divulgação do KIT da FEIRA a partir do 2º ano do Fundamental\n30. \tAvaliação parcial de português referente a agosto (3ª ETAPA - 2º ao 5º ano).\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word).",
+        "2027-08": "FONTE 2027 — INFANTIL E FUNDAMENTAL I\n06,20,27. Avaliações parciais referentes à agosto (3ª ETAPA - 2º ao 5º ano).\n09.\tEntrega do projeto da Feira Científico-Cultural à Coordenação.\n10 e 12.Comemoração do dia do estudante. (Registrar dia 14)\n16.\tEntrega do Material de Reajuste (GERAL) à coordenação.\n17.\tEnviar comunicado da foto da cadeira referente à festa do ABC.\n21. \tFesta para os pais.\n23.\tEntrega das Provas da Olimpíada de Port. e Matemática à coordenação.\n24. \tEnviar comunicado com a taxa para compra dos materiais da Feira de Ciências.\n26. \tDia da foto da cadeira do ABC.\n27. \tContação de história para todas as salas da Ed. Infantil (Resp. Infantil 2).\n27.\tEntrega dos roteiros de  SET aos alunos (2º ao 5º ano).\n30.\tConvite p/ alunos do 2º ao 5º que têm média igual ou maior a 8 nas 1ª e 2ª etapas\nem Port. e/ou mat.\nOBSERVAÇÕES:\nTRABALHOS DA FEIRA:\nINFANTIL 2 e 3 --> 2 Científicos e 4 pedagógicos\nINFANTIL 4, 5 e 1º ano --> 3 Científicos e 5 pedagógicos\n2º ao 5º ano --> 8 científicos\nOs 2 turnos trabalharão todos os trabalhos. Enfatizando a importância do aluno executá-lo e não o professor.\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word).",
+        "2027-09": "FONTE 2027 — INFANTIL E FUNDAMENTAL I\n01.\t\tEntr. do plano de OUTUBRO (GERAL) à coordenação / Início do período de Reajuste.\n03.\t\tEntrega de provas de agosto ao aluno / Entrega de notas de agosto à coordenação (2º ao 5º ano).\n03,10,16.\t\tAvaliações bimestrais referentes à setembro (3ª ETAPA - 2º ao 5º ano).\n10. \t\tContação de história para todas as salas da Ed. Infantil (Resp. Infantil 3)\n12.\t\tDia em que a escola fará o desfile cívico em homenagem a independência do Brasil\n13.\t\tRecesso Escolar: só válido para os funcionários que participarem do desfile.\n14.\t\tEntr. dos roteiros da Ed. Inf. e 1º ano referente às avaliações da 3ª Etapa.\n17.\t\tAvaliação da XXXII Olimpíada de Português – 7h / 13h (2º ao 5º ano) - Registrar dia 18\n20.\t\tEntrega do Material de Reajuste\n20 a 24.\t\tAvaliações do 3º Bimestre de Inglês.\n21 a 24.\t\tAvaliação Bimestral da Ed. Infantil e 1º ano (sem saída antecipada – Geral).\n24.\t\tAvaliações da XXXII Olimpíada de Matemática – 7h / 13h (2º ao 5º ano) - Registrar dia 25\n29.\t\t\tPreparação para feira no turno da manhã e apresentação dos trabalhos no turno da tarde.\n30.\t\t\tApresentação dos trabalhos da Feira manhã e tarde.\nOBSERVAÇÕES:\nEm Setembro não haverá prova de ciências, pois a nota será a participação do aluno na feira.\nNas salas do 2º ao 5º ano, caso o aluno compareça ao Desfile Cívico, este não fará aval de HIST/GEO.\nEm todos os roteiros de SET, deve constar o conteúdo de HIST/GEO, assim como as provas destas\ndisciplinas devem acompanhar o plano de SET.\n04.   O conteúdo de HIST/GEO das avaliações de SET não será cobrado novamente em OUT.\n\nREVISÃO NECESSÁRIA: as avaliações em 16/09 constam na quinta-feira no Word; data preservada. O desfile está em 12/09 (domingo), com recesso em 13/09 para participantes.\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word).",
+        "2027-10": "FONTE 2027 — INFANTIL E FUNDAMENTAL I\n01.\tApresentação dos trabalhos da Feira ( manhã) / Apresentações artísticas no turno tarde às 15:30.\n04.\tDivulgação do resultado dos vencedores da Feira Cultura.\n04.\tEntrega dos roteiros do mês de  OUT aos alunos (2º ao 5º ano).\n05. \tEntrega de notas de setembro à coordenação / Início do período de Reajuste.\n05.\tEnviar comunicado da taxa dos livros da Noite de Autógrafos.\n05. \tEntrega de planos de NOV (GERAL) à coordenação e Incluir Planejamento e provas de recup (2º ao 5º)\n06.\tConc. da capa de cd sala e por turno dos livros da Noit de Autóg. com entr. imed. à coord. (1º ao 5º).\n07.\tReunião de pais e professores para entrega de provas e boletins 3ª Etapa.\n08,15,22,29.     Avaliações parciais referentes à outubro (4ª ETAPA - 2º ao 5º ano).\n13.\tPasseio em comemoração ao dia das crianças - sem conteúdo didático (1° ao 5°)\n14.\tPasseio em comemoração ao dia das crianças - sem conteúdo didático (Ed. Infantil)\n15.\tEntrega das músicas do espetáculo da Noite de Autógrafos e do Encerramento da Ed. Infantil.\n18.\tEntrega das redações digitadas e corrigidas (2º ao 5º) e originais das redações do 1º ano.\n19.\tJogos da Olimpíada esportiva - Com aula de matemática (2º ao 5º ano).\n20.\tDivulgação dos venced. da olimp. de Port. e Mat aos alunos e entr d convite p/ premiação na Premiação Geral.\n20.\tEntrega do Material de Reajuste (GERAL) à coordenação.\n22. \tContação de história para todas as salas da Ed. Infantil (Resp. Infantil 4)\n25.\tInício dos trabalhos com o 4º livro paradidático.\n26.\tEnviar comunicado com o valor do Encerramento da Ed. Infantil.\n29.\tOs alunos farão a prova do 2º simulado de 2026 com o cartão resposta, após todo este processo, as professoras farão a \tcorreção de toda a prova na lousa para os alunos.\n29.\tReunião Geral de pais (19h) / Premiação para os dez alunos do ano / Sorteio de matrículas grátis\n/Sorteio do Computador para os primeiros lugares de cada sala a partir do 1º ano / Últimas Informações /\nDivulgação das matrículas para o ano de 2028. (Registrar dia 30)\nOBSERVAÇÕES:\nNa reunião da premiação serão entregues os boletos de Matrículas Promocionais, Informativo\nde Matrícula 2028 e Lista de Material 2028.\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word).",
+        "2027-11": "FONTE 2027 — INFANTIL E FUNDAMENTAL I\n04.\tEntrega de provas em sala de OUT ao aluno / Entrega de notas de OUT à coordenação.\n04.\tEntrega dos roteiros de  NOV aos alunos.\n05.\tAplicação da prova do 2º simulado 2027 com cartão resposta ( Registrar dia 06).\n05. \tContação de história para todas as salas da Ed. Infantil (Resp. Infantil 5)\n08 a 12.\tAvaliações 4º bimestre de Inglês.\n09.\tEntrega das músicas e leituras da festa do 1º ano.\n09.  \tEnviar folha com o cronograma das últimas atividades do ano de cada sala.\n10 a 17. \tRevisões para as avaliações Finais.\n16.\tEnsaio geral para N.A. com Fund 1. (Fazer cronograma com turnos manhã e tarde).\n17.\tEnsaio geral para Encerramento Ed. Infantil. (Fazer cronograma c/ turnos manhã e tarde).\n18. \tRealização da Noite de Autógrafos (Fund. I) na escola às 19h. (Registrar dia 13)\n18,19,22,23.\tAv. finais e entrega imediata de notas à coordenação.\n19.\tEncerramento da Ed. Infantil às 19:00.\n22 a 26.\tEnsaio com os alunos do 1º ano cada turno no seu horário.\n23.\tLazer para os vencedores da Olimpíada Esportiva (Duração de 1 hora por turma).\n24 e 25.\t2ª Chamada (REGISTRAR COMO LETIVO) - Reforço de conteúdo.\n25.\t\tReunião com professores para leitura do Bol. Informativo 2028 às 14h.\n26.\tEntrega de Provas e Boletins Finais.\n29.\tInício das aulas de recuperação somente no turno manhã.\n29 e 30. \tEnsaio dos alunos do 1º ano MANHÃ E TARDE somente no turno manhã.\nOBSERVAÇÕES:\nRegistrar provas e revisão para ser considerado letivo.\nSerá letivo dias 24 e 25. Registrar como reforço de conteúdo.\nNas revisões de gramática e matemática do 2º ao 5º ano, fazer 2 tarefas de classe e 1 tarefa de casa,  correção no outro dia.\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word).",
+        "2027-12": "FONTE 2027 — INFANTIL E FUNDAMENTAL I\n01 a 03.\tAulas de Recuperação (2º ao 5º) somente pela manhã.\n01 a 14.\tEnsaios com alunos do  1º ano para as apresentações da Festa do ABC.\n06 a 08.\tAvaliações de recuperação e resultado imediato das recuperações à Coordenação.\n09. \t\tResultado das Recuperações Finais.\n13.\t    \tEntr. de Planos de JAN / FEV / MAR. (Ed. Infantil inclui ABR) à coordenação. Incluir projeto \t\t( Barriga Cheia –> FEV).\n15. \t\tFesta do 1º ano Manhã e Tarde (19h) no Buffet.\n20.\t\tConfraternização dos funcionários ENSPS.\n25.\t\tNatal (feriado)\nOBSERVAÇÕES:\nFazer um calendário de aulas de recuperação somente para as recuperações. As aulas de recuperação serão realizadas em 1 semana somente pela manhã.\nO aluno deverá atingir média 7 na prova de recuperação para que possa obter aprovação.\n\nPLANEJAMENTO 2027: avaliações do Word referem-se apenas à Educação Infantil/Fundamental I. Itens com [proposta] são adaptações de 2026 para EF II/Ensino Médio, sujeitos à revisão. Datas SAS e ENEM aguardam calendário oficial. Os fechamentos por segmento podem ser diferentes. O fim geral de contagem foi definido em 25/11 (último dia de 2ª chamada do Word)."
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 3,
+        "currentMonth": 0,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
         "boldEventText": false,
-        "startDateContagem": "2026-01-20",
-        "endDateContagem": "2026-11-26",
+        "startDateContagem": "2027-01-19",
+        "endDateContagem": "2027-11-25",
         "currentTheme": "dark"
       }
     }
