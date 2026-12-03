@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7zg8ec_8s",
+            "id": "evt_mx7zgbbb_8w",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2602,7 +2602,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7zg8ec_8t",
+            "id": "evt_mx7zgbbb_8x",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2626,7 +2626,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7zg8ec_8u",
+            "id": "evt_mx7zgbbb_8y",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2748,9 +2748,9 @@
             "customColor": null
           }
         ],
-        "2027-12-20": [
+        "2027-12-17": [
           {
-            "id": "evt_mx7zfj91_89",
+            "id": "evt_mx7zgbb9_8v",
             "text": "Resultados da Recuperação — EF II/EM",
             "color": "yellow",
             "customColor": null
