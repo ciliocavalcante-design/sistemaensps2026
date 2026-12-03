@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z25nd_1n",
+            "id": "evt_mx7z29fu_1p",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2706,7 +2706,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7z25nd_1o",
+            "id": "evt_mx7z29fu_1q",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2729,7 +2729,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 9,
+        "currentMonth": 8,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
