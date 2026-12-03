@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7yzi1t_19",
+            "id": "evt_mx7yzjl6_1b",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2354,14 +2354,6 @@
           {
             "id": "evt_provas2027_9543a678dd593f01",
             "text": "Av. Parcial EM - 1º Dia (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-08-18": [
-          {
-            "id": "evt_provas2027_37a93df20b84738b",
-            "text": "Av. Parcial EF II - Geo/Ing (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2700,6 +2692,14 @@
           {
             "id": "evt_mx7yzi1q_18",
             "text": "Av. Parcial EF II - Cie/Parad (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-25": [
+          {
+            "id": "evt_mx7yzjl4_1a",
+            "text": "Av. Parcial EF II - Geo/Ing (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
