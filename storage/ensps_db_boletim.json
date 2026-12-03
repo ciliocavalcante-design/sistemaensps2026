@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7yxxrh_15",
+            "id": "evt_mx7yyl5j_16",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2729,7 +2729,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 6,
+        "currentMonth": 7,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
