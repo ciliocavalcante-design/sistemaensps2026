@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z1af1_1g",
+            "id": "evt_mx7z1ie4_1j",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2701,6 +2701,14 @@
             "id": "evt_mx7yzlha_1c",
             "text": "Av. Parcial EF II - Mat/Hist (3ª Etapa)",
             "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-11": [
+          {
+            "id": "evt_mx7z1ie4_1k",
+            "text": "Feriado: Dia do Estudante",
+            "color": "holiday",
             "customColor": null
           }
         ]
