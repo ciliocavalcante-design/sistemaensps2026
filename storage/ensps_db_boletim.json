@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7zgmk0_9a",
+            "id": "evt_mx7zgtdd_9d",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2602,7 +2602,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7zgmk0_9b",
+            "id": "evt_mx7zgtde_9e",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2626,7 +2626,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7zgmk0_9c",
+            "id": "evt_mx7zgtde_9f",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2724,14 +2724,6 @@
             "customColor": null
           }
         ],
-        "2027-12-01": [
-          {
-            "id": "evt_mx7zentf_7t",
-            "text": "Início da Recuperação — EF II/EM",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
         "2027-12-15": [
           {
             "id": "evt_mx7zf57p_81",
@@ -2774,7 +2766,7 @@
       "comunicados": [],
       "settings": {
         "currentMonth": 11,
-        "currentSelectedEventColor": "green",
+        "currentSelectedEventColor": "yellow",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
