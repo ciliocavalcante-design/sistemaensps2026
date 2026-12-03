@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7yyt62_17",
+            "id": "evt_mx7yzi1t_19",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2374,14 +2374,6 @@
             "customColor": null
           }
         ],
-        "2027-08-25": [
-          {
-            "id": "evt_provas2027_484380ccb42a4a9b",
-            "text": "Av. Parcial EF II - Cie/Parad (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-09-01": [
           {
             "id": "evt_provas2027_6fa4ac77b1b0929b",
@@ -2703,6 +2695,14 @@
             "color": "holiday",
             "customColor": null
           }
+        ],
+        "2027-08-27": [
+          {
+            "id": "evt_mx7yzi1q_18",
+            "text": "Av. Parcial EF II - Cie/Parad (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -2722,7 +2722,7 @@
       "comunicados": [],
       "settings": {
         "currentMonth": 7,
-        "currentSelectedEventColor": "purple",
+        "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
