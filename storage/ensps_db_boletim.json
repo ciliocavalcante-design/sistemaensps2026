@@ -2026,6 +2026,12 @@
             "text": "Final 2ª Etapa / Entrega de Provas e Boletins — EF II/EM",
             "color": "green",
             "customColor": null
+          },
+          {
+            "id": "evt_mx7yxsrs_14",
+            "text": "Dia Não Letivo",
+            "color": "non-school-day",
+            "customColor": null
           }
         ],
         "2027-06-24": [
