@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z9fjx_40",
+            "id": "evt_mx7z9i1r_45",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2584,20 +2584,6 @@
             "customColor": null
           }
         ],
-        "2027-11-25": [
-          {
-            "id": "evt_2027_db82b7d51b1eb14f",
-            "text": "Final 4ª Etapa",
-            "color": "yellow",
-            "customColor": null
-          },
-          {
-            "id": "evt_provas2027_eb6795062fa935b3",
-            "text": "2ª Chamadas EF II/EM (4ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-11-26": [
           {
             "id": "evt_2027_f7d7b5f82eb42bf4",
@@ -2680,7 +2666,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7z9fjx_41",
+            "id": "evt_mx7z9i1r_46",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2704,7 +2690,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7z9fjx_42",
+            "id": "evt_mx7z9i1r_47",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2738,6 +2724,20 @@
           {
             "id": "evt_mx7z9fju_3z",
             "text": "Av. Bimestral EF II - Cie/Parad (4ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-24": [
+          {
+            "id": "evt_mx7z9i1o_43",
+            "text": "Final 4ª Etapa",
+            "color": "yellow",
+            "customColor": null
+          },
+          {
+            "id": "evt_mx7z9i1o_44",
+            "text": "2ª Chamadas EF II/EM (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
