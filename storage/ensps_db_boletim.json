@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z4agn_21",
+            "id": "evt_mx7z4kq7_24",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2446,7 +2446,7 @@
         ],
         "2027-10-04": [
           {
-            "id": "evt_2027_4dd35c5febbbb0d0",
+            "id": "evt_mx7z4kq5_23",
             "text": "2ª Chamadas EF II/EM (3ª Etapa)",
             "color": "green",
             "customColor": null
@@ -2690,7 +2690,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7z4ago_22",
+            "id": "evt_mx7z4kq7_25",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
