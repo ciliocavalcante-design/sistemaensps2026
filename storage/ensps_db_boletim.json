@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7zd7l6_6n",
+            "id": "evt_mx7zdlkl_6r",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2524,14 +2524,8 @@
         ],
         "2027-11-13": [
           {
-            "id": "evt_mx7z88yd_3m",
+            "id": "evt_mx7zdlkk_6q",
             "text": "Noite de Autógrafos — registro letivo (Sábado letivo)",
-            "color": "yellow",
-            "customColor": null
-          },
-          {
-            "id": "evt_mx7z88yd_3n",
-            "text": "Encerramento da Educação Infantil — registro letivo (Sábado letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -2632,7 +2626,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7zd7l6_6o",
+            "id": "evt_mx7zdlkl_6s",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2656,7 +2650,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7zd7l6_6p",
+            "id": "evt_mx7zdlkl_6t",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
