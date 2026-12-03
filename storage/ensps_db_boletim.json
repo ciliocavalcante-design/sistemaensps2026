@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z7w3q_3f",
+            "id": "evt_mx7z886u_3j",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2524,7 +2524,7 @@
         ],
         "2027-11-06": [
           {
-            "id": "evt_2027_c20bcfdcdf5f0e3a",
+            "id": "evt_mx7z886t_3i",
             "text": "2º Simulado — registro letivo (Sábado letivo)",
             "color": "yellow",
             "customColor": null
@@ -2696,7 +2696,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7z7w3q_3g",
+            "id": "evt_mx7z886u_3k",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2720,7 +2720,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7z7w3q_3h",
+            "id": "evt_mx7z886u_3l",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
