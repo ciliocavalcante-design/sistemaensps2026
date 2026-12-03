@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7z5pxi_2e",
+            "id": "evt_mx7z61fr_2m",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2492,8 +2492,8 @@
         ],
         "2027-10-27": [
           {
-            "id": "evt_2027_be60243e17960073",
-            "text": "Aulas Complementares EF II",
+            "id": "evt_mx7z61fp_2l",
+            "text": "Avaliação SAS Sistemática",
             "color": "green",
             "customColor": null
           }
@@ -2696,7 +2696,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7z5pxi_2f",
+            "id": "evt_mx7z61fr_2n",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2720,9 +2720,17 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7z5pxi_2g",
+            "id": "evt_mx7z61fr_2o",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-10-20": [
+          {
+            "id": "evt_mx7z5r5x_2h",
+            "text": "Aulas Complementares EF II",
+            "color": "green",
             "customColor": null
           }
         ]
