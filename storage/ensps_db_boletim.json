@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7zcze8_67",
+            "id": "evt_mx7zd234_6b",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2640,7 +2640,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7zcze8_68",
+            "id": "evt_mx7zd234_6c",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2664,7 +2664,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7zcze8_69",
+            "id": "evt_mx7zd234_6d",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2732,18 +2732,18 @@
             "customColor": null
           }
         ],
-        "2027-11-18": [
-          {
-            "id": "evt_mx7zcqrj_5y",
-            "text": "Av. Bimestral EF II - Mat/Hist (4ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-11-17": [
           {
             "id": "evt_mx7zcs25_62",
             "text": "Av. Bimestral EF II - Redação/Gram/Filo (4ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-11-19": [
+          {
+            "id": "evt_mx7zd231_6a",
+            "text": "Av. Bimestral EF II - Mat/Hist (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
