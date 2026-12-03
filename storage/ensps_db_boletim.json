@@ -2312,15 +2312,15 @@
         ],
         "2027-06-23": [
           {
-            "id": "evt_2027_ba2bda1f509bcfd4",
+            "id": "evt_mx7y7koe_s",
             "text": "Infantil/Fund. I: Entrega de Provas e boletins da 2ª Etapa.",
             "color": "green",
             "customColor": null
           },
           {
-            "id": "evt_2027_7503f8f3e7946b66",
+            "id": "evt_mx7y7koe_t",
             "text": "Final 2ª Etapa / Entrega de Provas e Boletins — Infantil/Fund. I; EF II/EM proposto",
-            "color": "yellow",
+            "color": "green",
             "customColor": null
           }
         ],
