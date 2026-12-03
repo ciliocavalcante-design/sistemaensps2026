@@ -2028,7 +2028,7 @@
             "customColor": null
           },
           {
-            "id": "evt_mx7ze0yi_6y",
+            "id": "evt_mx7ze4jw_76",
             "text": "Dia Não Letivo",
             "color": "non-school-day",
             "customColor": null
@@ -2560,22 +2560,6 @@
             "customColor": null
           }
         ],
-        "2027-12-06": [
-          {
-            "id": "evt_provas2027_2924bd502a579ebc",
-            "text": "Avaliações de Recuperação Anual — Ensino Médio",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-12-08": [
-          {
-            "id": "evt_provas2027_7fefb20440fac1d6",
-            "text": "Avaliações de Recuperação Anual — Fundamental II",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-12-25": [
           {
             "id": "evt_mndgx4s8_73",
@@ -2618,7 +2602,7 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_mx7ze0yi_6z",
+            "id": "evt_mx7ze4jw_77",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
             "customColor": null
@@ -2642,7 +2626,7 @@
         ],
         "2027-10-11": [
           {
-            "id": "evt_mx7ze0yi_70",
+            "id": "evt_mx7ze4jw_78",
             "text": "Feriado: Dia do Professor",
             "color": "holiday",
             "customColor": null
@@ -2737,6 +2721,22 @@
             "id": "evt_mx7ze0yg_6x",
             "text": "Resultados da Recuperação — EF II/EM",
             "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-12-16": [
+          {
+            "id": "evt_mx7ze1xn_71",
+            "text": "Avaliações de Recuperação Anual — Fundamental II",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-12-14": [
+          {
+            "id": "evt_mx7ze4ju_75",
+            "text": "Avaliações de Recuperação Anual — Ensino Médio",
+            "color": "green",
             "customColor": null
           }
         ]
