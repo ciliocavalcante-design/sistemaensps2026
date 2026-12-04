@@ -1504,14 +1504,6 @@
             "customColor": null
           }
         ],
-        "2027-01-08": [
-          {
-            "id": "evt_mx7yqygb_z",
-            "text": "Infantil/Fund. I: Entrega do planejamento das aulas de adaptação da Ed. Inf. por parte da coordenação.",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-01-11": [
           {
             "id": "evt_legacy_157",
@@ -2732,6 +2724,14 @@
           {
             "id": "evt_mx7zghc3_93",
             "text": "Avaliações de Recuperação Anual — Ensino Médio",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-01-07": [
+          {
+            "id": "evt_mx8v2wrx_w",
+            "text": "Infantil/Fund. I: Entrega do planejamento das aulas de adaptação da Ed. Inf. por parte da coordenação.",
             "color": "green",
             "customColor": null
           }
