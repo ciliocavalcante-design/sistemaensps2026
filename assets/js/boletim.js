@@ -96,7 +96,7 @@
         let currentInlineEditDate = null;
         let currentDragSourceDate = null;
         let sessionFooterLogo = null;
-        const defaultLogoUrl = 'https://i.imgur.com/2s3Fj7j.png'; // URL da logo padrão
+        const defaultLogoUrl = new URL('assets/img/ensps-logo.png', document.baseURI).href;
 
         function isInlineLogoDataUrl(value) {
             return typeof value === 'string' && INLINE_IMAGE_PREFIX.test(value);
@@ -2671,11 +2671,29 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
         }
 
         /* ---------- Botão de Gerar PDF (impressão) ---------- */
-        printPdfBtn.addEventListener('click', () => {
+        printPdfBtn.addEventListener('click', async () => {
             const printWindow = window.open('', '_blank');
             if (!printWindow) {
                 alert('Permita a abertura da janela de impressão para gerar o boletim.');
                 return;
+            }
+            let printLogoUrl = sessionFooterLogo;
+            if (!printLogoUrl) {
+                try {
+                    const logoResponse = await fetch(defaultLogoUrl);
+                    if (!logoResponse.ok) throw new Error('Logo indisponivel');
+                    const logoBlob = await logoResponse.blob();
+                    printLogoUrl = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.onerror = reject;
+                        reader.readAsDataURL(logoBlob);
+                    });
+                } catch (error) {
+                    printWindow.close();
+                    alert('Nao foi possivel carregar a logo para impressao. Recarregue o boletim e tente novamente.');
+                    return;
+                }
             }
             const printPalette = getPrintPalette(printColorIntensity);
             const printContent = document.createElement('div');
@@ -2852,14 +2870,8 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                 const footerImg = document.createElement('img');
                 footerImg.id = 'printFooterLogo';
                 footerImg.alt = 'Logo do Rodapé';
-                const savedLogo = sessionFooterLogo || getPersistentFooterLogoValue(calendarDb?.ui?.footerLogo) || getPersistentFooterLogoValue(localStorage.getItem('footerLogo'));
-                if (savedLogo) {
-                    footerImg.src = savedLogo;
-                    footerImg.style.display = 'inline-block';
-                } else {
-                    footerImg.src = defaultLogoUrl; // Usa a logo padrão se nenhuma foi salva
-                    footerImg.style.display = 'inline-block';
-                }
+                footerImg.src = printLogoUrl;
+                footerImg.style.display = 'inline-block';
                 footerPrint.appendChild(footerImg);
                 monthContainer.appendChild(footerPrint); // Adiciona o footer ao container do mês
                 printContent.appendChild(monthContainer);
