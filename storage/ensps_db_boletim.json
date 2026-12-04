@@ -1538,14 +1538,8 @@
         ],
         "2027-01-14": [
           {
-            "id": "evt_mx7yqj76_x",
+            "id": "evt_mx8v2c8y_r",
             "text": "Semana de Formação/Entrega de Planos e Roteiros do 1º Bimestre",
-            "color": "green",
-            "customColor": null
-          },
-          {
-            "id": "evt_mx7yqj76_y",
-            "text": "Infantil/Fund. I: Adaptação da Ed. Infantil sem/com pais.",
             "color": "green",
             "customColor": null
           }
@@ -2765,7 +2759,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 7,
+        "currentMonth": 0,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
