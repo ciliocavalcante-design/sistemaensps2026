@@ -2673,22 +2673,66 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
         }
 
         /* ---------- Botão de Gerar PDF (impressão) ---------- */
-        printPdfBtn.addEventListener('click', async () => {
+        printPdfBtn.addEventListener('click', () => {
             const printWindow = window.open('', '_blank');
             if (!printWindow) {
                 alert('Permita a abertura da janela de impressão para gerar o boletim.');
                 return;
             }
-            let printStyles;
-            try {
-                const response = await fetch(new URL('assets/css/boletim-print.css?v=20261204-v1', window.location.href));
-                if (!response.ok) throw new Error('Estilos de impressão indisponíveis');
-                printStyles = await response.text();
-            } catch (error) {
-                printWindow.close();
-                alert('Não foi possível preparar a impressão. Recarregue o boletim e tente novamente.');
-                return;
-            }
+            // Mantem a impressao independente de requisicoes extras ou do endereco do iframe.
+            const printStyles = `
+@page { size: A4 portrait; margin: 8mm; }
+* { box-sizing: border-box; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; background: white; color: #152334; }
+body { font-family: Georgia, 'Times New Roman', serif; }
+.print-area { width: 194mm; padding: 0; margin: 0 auto; }
+.print-month-container {
+    --agenda-font: 11.5pt;
+    width: 100%; margin: 0; padding: 0;
+    break-after: page; page-break-after: always;
+    break-inside: avoid; page-break-inside: avoid;
+}
+.print-month-container:last-child { break-after: auto; page-break-after: auto; }
+.month-header-print {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin: 0 0 3mm; padding: 2mm 0 2.5mm; border-bottom: 1.5pt solid #173b5b;
+}
+.month-title-print { margin: 0; font-size: 23pt; line-height: 1.1; color: #173b5b; }
+.school-days-counter-print { color: #173b5b; font-size: 10pt; font-weight: bold; }
+.month { width: 100%; margin: 0 0 4mm; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+.days-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1mm; }
+.day-name {
+    margin: 0; padding: 1.2mm 0; border: 0; text-align: center;
+    font-size: 8.5pt; font-weight: bold; color: #173b5b;
+}
+.day {
+    height: 12mm; min-height: 0; min-width: 0; padding: 0.6mm 1.5mm;
+    display: flex; flex-direction: row; justify-content: space-between; align-items: center;
+    border-radius: 1mm; box-shadow: none; overflow: visible; cursor: default;
+}
+.day-number { margin: 0; font-size: 12pt; line-height: 1; }
+.event-text { width: auto; margin: 0; padding: 0; font-size: 6.5pt; line-height: 1; color: #32485c; white-space: nowrap; }
+.empty-day { background: white; border: 0; }
+.non-school-day { opacity: 0.65; }
+.month-info { width: 100%; margin: 0; padding: 0; border: 0; box-shadow: none; min-height: 0; }
+.month-info h4, .additional-notes-print h4 {
+    font-size: 10pt; margin: 0 0 2mm; padding: 0 0 1mm; border-bottom: 0.5pt solid #bbc6d0;
+    text-transform: uppercase; letter-spacing: 0.05em; color: #173b5b;
+}
+.month-event-list-print { columns: 2; column-gap: 6mm; list-style: none; padding: 0; margin: 0; }
+.month-event-list-print li {
+    font-size: var(--agenda-font); line-height: 1.25; margin: 0 0 1.8mm;
+    padding: 0; color: #152334; break-inside: avoid; overflow-wrap: break-word;
+}
+.additional-notes-print { margin: 3mm 0 0; padding: 0; border: 0; font-size: var(--agenda-font); line-height: 1.25; color: #33465b; }
+.additional-notes-print p { margin: 0; }
+.print-footer {
+    margin: 3mm 0 0; padding: 1.5mm 0 0; border-top: 0.5pt solid #bbc6d0;
+    display: flex; justify-content: space-between; align-items: center; background: white;
+}
+.print-footer p { font-size: 8pt; color: #526173; margin: 0; }
+.print-footer img { height: 8mm; width: auto; max-width: 25mm; object-fit: contain; margin: 0; }
+`;
             const printPalette = getPrintPalette(printColorIntensity);
             const printContent = document.createElement('div');
             printContent.classList.add('print-area');
