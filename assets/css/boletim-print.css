@@ -1,5 +1,5 @@
 @page { size: A4 portrait; margin: 8mm; }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 html, body { margin: 0; padding: 0; background: white; color: #152334; }
 body { font-family: Georgia, 'Times New Roman', serif; }
 .print-area { width: 194mm; padding: 0; margin: 0 auto; }
