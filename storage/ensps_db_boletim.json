@@ -2741,12 +2741,12 @@
         "boldEventText": false,
         "startDateContagem": "2027-01-19",
         "endDateContagem": "2027-11-25",
-        "currentTheme": "light"
+        "currentTheme": "dark"
       }
     }
   ],
   "ui": {
     "footerLogo": null,
-    "currentTheme": "light"
+    "currentTheme": "dark"
   }
 }
