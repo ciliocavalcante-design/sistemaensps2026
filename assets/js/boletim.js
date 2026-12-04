@@ -2679,60 +2679,6 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                 alert('Permita a abertura da janela de impressão para gerar o boletim.');
                 return;
             }
-            // Mantem a impressao independente de requisicoes extras ou do endereco do iframe.
-            const printStyles = `
-@page { size: A4 portrait; margin: 8mm; }
-* { box-sizing: border-box; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-html, body { margin: 0; padding: 0; background: white; color: #152334; }
-body { font-family: Georgia, 'Times New Roman', serif; }
-.print-area { width: 194mm; padding: 0; margin: 0 auto; }
-.print-month-container {
-    --agenda-font: 11.5pt;
-    width: 100%; margin: 0; padding: 0;
-    break-after: page; page-break-after: always;
-    break-inside: avoid; page-break-inside: avoid;
-}
-.print-month-container:last-child { break-after: auto; page-break-after: auto; }
-.month-header-print {
-    display: flex; align-items: baseline; justify-content: space-between;
-    margin: 0 0 3mm; padding: 2mm 0 2.5mm; border-bottom: 1.5pt solid #173b5b;
-}
-.month-title-print { margin: 0; font-size: 23pt; line-height: 1.1; color: #173b5b; }
-.school-days-counter-print { color: #173b5b; font-size: 10pt; font-weight: bold; }
-.month { width: 100%; margin: 0 0 4mm; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
-.days-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1mm; }
-.day-name {
-    margin: 0; padding: 1.2mm 0; border: 0; text-align: center;
-    font-size: 8.5pt; font-weight: bold; color: #173b5b;
-}
-.day {
-    height: 12mm; min-height: 0; min-width: 0; padding: 0.6mm 1.5mm;
-    display: flex; flex-direction: row; justify-content: space-between; align-items: center;
-    border-radius: 1mm; box-shadow: none; overflow: visible; cursor: default;
-}
-.day-number { margin: 0; font-size: 12pt; line-height: 1; }
-.event-text { width: auto; margin: 0; padding: 0; font-size: 6.5pt; line-height: 1; color: #32485c; white-space: nowrap; }
-.empty-day { background: white; border: 0; }
-.non-school-day { opacity: 0.65; }
-.month-info { width: 100%; margin: 0; padding: 0; border: 0; box-shadow: none; min-height: 0; }
-.month-info h4, .additional-notes-print h4 {
-    font-size: 10pt; margin: 0 0 2mm; padding: 0 0 1mm; border-bottom: 0.5pt solid #bbc6d0;
-    text-transform: uppercase; letter-spacing: 0.05em; color: #173b5b;
-}
-.month-event-list-print { columns: 2; column-gap: 6mm; list-style: none; padding: 0; margin: 0; }
-.month-event-list-print li {
-    font-size: var(--agenda-font); line-height: 1.25; margin: 0 0 1.8mm;
-    padding: 0; color: #152334; break-inside: avoid; overflow-wrap: break-word;
-}
-.additional-notes-print { margin: 3mm 0 0; padding: 0; border: 0; font-size: var(--agenda-font); line-height: 1.25; color: #33465b; }
-.additional-notes-print p { margin: 0; }
-.print-footer {
-    margin: 3mm 0 0; padding: 1.5mm 0 0; border-top: 0.5pt solid #bbc6d0;
-    display: flex; justify-content: space-between; align-items: center; background: white;
-}
-.print-footer p { font-size: 8pt; color: #526173; margin: 0; }
-.print-footer img { height: 8mm; width: auto; max-width: 25mm; object-fit: contain; margin: 0; }
-`;
             const printPalette = getPrintPalette(printColorIntensity);
             const printContent = document.createElement('div');
             printContent.classList.add('print-area');
@@ -2802,8 +2748,8 @@ body { font-family: Georgia, 'Times New Roman', serif; }
                     // Filtra os eventos para a impressão: remove "Dia Não Letivo" do texto a ser exibido
                     // e separa os outros eventos.
                     const eventsForDisplay = dayEvents.filter(event => event.text !== nonSchoolDayCheckbox.value);
+                    // Preserva a posicao dos dias nao letivos na grade.
 
-                    // Todo dia ocupa sua posição na grade, inclusive durante as férias.
 
                     eventsForDisplay.forEach(eventObj => {
                         if (eventObj.color === 'holiday') {
@@ -2852,7 +2798,7 @@ body { font-family: Georgia, 'Times New Roman', serif; }
                     if (displayEventText.length > 0) {
                         const eventTextSpan = document.createElement('span');
                         eventTextSpan.classList.add('event-text');
-                        eventTextSpan.textContent = `${eventsForDisplay.length} ${eventsForDisplay.length === 1 ? 'evento' : 'eventos'}`;
+                        eventTextSpan.textContent = displayEventText.join(', ');
                         eventTextSpan.style.fontWeight = boldEventText ? '700' : '500';
                         dayDiv.appendChild(eventTextSpan);
                     }
@@ -2880,9 +2826,7 @@ body { font-family: Georgia, 'Times New Roman', serif; }
                                 li.classList.add('month-event-item-print'); // Nova classe para itens de impressão
                                 // Garante que "Feriado: " apareça apenas uma vez e capitalizado
                                 const eventText = eventObj.text.replace(/Feriado:?\s*/i, '').trim();
-                                const dateLabel = document.createElement('strong');
-                                dateLabel.textContent = `${formattedDate}: `;
-                                li.append(dateLabel, document.createTextNode(`${eventObj.color === 'holiday' ? 'Feriado: ' : ''}${eventText}`));
+                                li.textContent = `${formattedDate}: ${eventObj.color === 'holiday' ? 'Feriado: ' : ''}${eventText}`;
                                 monthEventListPrint.appendChild(li);
                             });
                         }
@@ -2905,7 +2849,7 @@ body { font-family: Georgia, 'Times New Roman', serif; }
                 const footerPrint = document.createElement('div');
                 footerPrint.classList.add('print-footer');
                 const footerP = document.createElement('p');
-                footerP.textContent = `ENSPS · Boletim Informativo · ${year}`;
+                footerP.textContent = getCalendarLabel(getActiveCalendar());
                 footerPrint.appendChild(footerP);
                 const footerImg = document.createElement('img');
                 footerImg.id = 'printFooterLogo';
@@ -2932,7 +2876,199 @@ body { font-family: Georgia, 'Times New Roman', serif; }
                     <meta charset="UTF-8">
                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
                     <title>Boletim Informativo ENSPS - Impressão</title>
-                    <style>${printStyles}</style>
+                    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+                    <style>
+                        /* Inclui todos os estilos relevantes para impressão */
+
+                        /* Estilos específicos para a área de impressão */
+                        body {
+                            margin: 0;
+                            padding: 0;
+                            font-family: 'Roboto', sans-serif;
+                            color: #000;
+                            background-color: #fff;
+                        }
+                        .print-area {
+                            width: 100%;
+                            margin: 0;
+                            padding: 0;
+                        }
+                        /* Oculta o título principal na impressão */
+                        .main-title {
+                            display: none;
+                        }
+                        .print-month-container {
+                            page-break-after: always;
+                            break-after: page;
+                            margin: 15mm 15mm 0 15mm; /* Margens: top 15mm, laterais 15mm, bottom 0 */
+                            box-sizing: border-box;
+                            width: auto;
+                            position: relative;
+                            display: block;
+                        }
+                        .print-month-container:last-child {
+                            page-break-after: auto !important;
+                            break-after: auto !important;
+                        }
+                        .month-header-print {
+                            display: flex;
+                            justify-content: space-between;
+                            align-items: baseline;
+                            margin: 10mm 0 10mm 0;
+                        }
+                        .month-title-print {
+                            color: #003366;
+                            font-size: 1.8em;
+                            font-weight: bold;
+                            margin: 0;
+                        }
+                        .school-days-counter-print {
+                            font-size: 1.2em;
+                            color: #555;
+                            font-weight: normal;
+                        }
+                        .month {
+                            box-shadow: none;
+                            border: 1px solid #ccc;
+                            border-radius: 0;
+                            padding: 10px;
+                            width: 100%;
+                            margin-bottom: 10mm;
+                        }
+                        .days-grid {
+                            display: grid;
+                            grid-template-columns: repeat(7, 1fr);
+                            gap: 5px;
+                        }
+                        .day-name {
+                            font-weight: 700;
+                            text-align: center;
+                            color: #333;
+                            padding-bottom: 5px;
+                            border-bottom: 1px solid #ccc;
+                            margin-bottom: 2px;
+                            font-size: 0.82em;
+                        }
+                        .day {
+                            background-color: #f1f3f5;
+                            border: 1px solid #d7dde3;
+                            border-radius: 8px;
+                            padding: 10px;
+                            text-align: center;
+                            cursor: pointer;
+                            min-height: 100px;
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: flex-start;
+                            align-items: center;
+                            font-size: 0.9em;
+                            position: relative;
+                            transition: all 0.2s ease-in-out;
+                            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+                            overflow: hidden;
+                            -webkit-print-color-adjust: exact !important;
+                            print-color-adjust: exact !important;
+                        }
+                        .day-number {
+                            font-weight: 700;
+                            font-size: 1.1em; /* Aumenta a fonte do número do dia */
+                            margin-bottom: 3px;
+                            color: #000;
+                        }
+                        .event-text {
+                            font-size: 0.75em;
+                            line-height: 1.2;
+                            margin-top: 3px;
+                            color: #555;
+                            word-break: break-word;
+                            text-align: center;
+                            width: 100%;
+                            padding: 0 2px;
+                            box-sizing: border-box;
+                            white-space: normal;
+                            font-weight: ${boldEventText ? '700' : '500'} !important;
+                        }
+                        .empty-day {
+                            background-color: #f1f3f5;
+                            border: 1px dashed #dfe3e8;
+                        }
+                        /* Cores dos dias para impressão */
+                        .day.has-event.event-color-green { border-color: #28a745; }
+                        .day.has-event.event-color-pink { border-color: #e83e8c; }
+                        .day.has-event.event-color-yellow { border-color: #ffc107; }
+                        .day.has-event.event-color-blue { border-color: #007bff; }
+                        .day.has-event.event-color-purple { border-color: #6f42c1; }
+                        .day.has-event.event-color-orange { border-color: #fd7e14; }
+                        .holiday { border-color: #dc3545; color: #a00; }
+                        .holiday .day-number, .holiday .event-text { color: #a00; }
+                        .non-school-day { border-color: #6c757d; color: #444; }
+                        .non-school-day .day-number, .non-school-day .event-text { color: #444; }
+                        .weekend { background-color: #f0f0f0; color: #666; }
+                        .weekend .day-number, .weekend .event-text { color: #666; }
+                        /* NOVO: Estilo para o dia não letivo na impressão - apenas remove o texto, não o dia */
+                        .month-info {
+                            box-shadow: none;
+                            border: 1px solid #ccc;
+                            border-radius: 0;
+                            padding: 10px;
+                            width: 100%;
+                            margin-top: 0;
+                            min-height: auto;
+                            flex-grow: 1;
+                        }
+                        .month-info h4 {
+                            color: #000;
+                            border-bottom: 1px solid #ccc;
+                            padding-bottom: 5px;
+                            margin-bottom: 10px;
+                            font-size: 1.2em;
+                        }
+                        .month-event-list-print {
+                            list-style: none;
+                            padding: 0;
+                            margin: 0;
+                        }
+                        .month-event-list-print li {
+                            margin-bottom: 5px;
+                            color: #333;
+                            font-size: 0.9em;
+                        }
+                        .additional-notes-print {
+                            margin-top: 10mm;
+                            padding-top: 5mm;
+                            border-top: 1px solid #ccc;
+                            font-size: 0.9em;
+                            color: #333;
+                        }
+                        .additional-notes-print h4 {
+                            color: #000;
+                            font-size: 1.1em;
+                            margin-bottom: 5px;
+                        }
+                        .print-footer {
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            padding: 10px 0;
+                            background-color: #fff;
+                            color: #000;
+                            border-top: 1px solid #ccc;
+                            margin-top: 10mm;
+                            width: 100%;
+                            box-sizing: border-box;
+                            page-break-inside: avoid;
+                        }
+                        .print-footer img {
+                            display: inline-block !important;
+                            max-height: 60px;
+                            margin: 0 10px;
+                        }
+                        .print-footer p {
+                            color: #000;
+                            font-size: 1em;
+                            margin: 0;
+                        }
+                    </style>
                 </head>
                 <body>
                     ${printContent.innerHTML}
@@ -2940,14 +3076,6 @@ body { font-family: Georgia, 'Times New Roman', serif; }
                         window.addEventListener('load', async () => {
                             await document.fonts.ready;
                             await Promise.all(Array.from(document.images, img => img.decode().catch(() => {})));
-                            const sheetHeight = 280 * 96 / 25.4;
-                            for (const month of document.querySelectorAll('.print-month-container')) {
-                                let size = 11.5;
-                                while (month.getBoundingClientRect().height > sheetHeight && size > 9.5) {
-                                    size -= 0.25;
-                                    month.style.setProperty('--agenda-font', size + 'pt');
-                                }
-                            }
                             window.focus();
                             window.print();
                         });
