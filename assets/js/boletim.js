@@ -1268,11 +1268,9 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
         }
 
         function applyPrintCellStyle(cell, bgColor, borderColor, filled = true) {
-            cell.style.backgroundColor = filled ? bgColor : '#ffffff';
+            cell.style.backgroundColor = '#ffffff';
             cell.style.borderColor = borderColor;
-            cell.style.boxShadow = filled
-                ? `inset 0 0 0 999px ${bgColor}, 0 2px 5px rgba(0, 0, 0, 0.05)`
-                : '0 2px 5px rgba(0, 0, 0, 0.05)';
+            cell.style.boxShadow = 'none';
             cell.style.webkitPrintColorAdjust = 'exact';
             cell.style.printColorAdjust = 'exact';
         }
@@ -3068,6 +3066,40 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                             font-size: 1em;
                             margin: 0;
                         }
+                        @page { size: A4 portrait; margin: 8mm; }
+                        * { box-sizing: border-box; }
+                        html, body { width: 100%; }
+                        .print-area { width: 194mm; margin: 0 auto; }
+                        .print-month-container {
+                            width: 100%; margin: 0; padding: 0;
+                            break-after: page; page-break-after: always;
+                        }
+                        .print-month-container:last-child { break-after: auto; page-break-after: auto; }
+                        .month-header-print { margin: 0 0 3mm; padding: 1mm 0 2mm; border-bottom: 1px solid #aab9c9; }
+                        .month-title-print { font-size: 19pt; }
+                        .school-days-counter-print { font-size: 10pt; }
+                        .month { border: 0; padding: 0; margin: 0 0 3mm; }
+                        .days-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1.1mm; }
+                        .day-name { font-size: 8pt; padding: 0.7mm 0; margin: 0; }
+                        .day {
+                            height: 22.5mm; min-height: 0; min-width: 0;
+                            padding: 1mm 1.2mm; border-radius: 1.5mm;
+                            background: #fff !important; box-shadow: none !important;
+                        }
+                        .empty-day { border-color: transparent; background: #fff !important; }
+                        .day-number { font-size: 10pt; margin-bottom: 1mm; }
+                        .event-text {
+                            font-size: 7.1pt; line-height: 1.1; margin-top: 0;
+                            padding: 0 0.3mm; overflow-wrap: anywhere;
+                        }
+                        .month-info { border: 0; border-top: 1px solid #bdc9d4; padding: 2mm 0 0; }
+                        .month-info h4 { font-size: 9pt; margin: 0 0 1.5mm; padding-bottom: 1mm; }
+                        .month-event-list-print li { font-size: 8pt; line-height: 1.2; margin-bottom: 0.8mm; }
+                        .additional-notes-print { margin-top: 3mm; padding-top: 2mm; font-size: 8pt; }
+                        .additional-notes-print h4 { font-size: 9pt; margin-bottom: 1mm; }
+                        .print-footer { margin-top: 3mm; padding: 1mm 0 0; }
+                        .print-footer p { font-size: 8pt; }
+                        .print-footer img { max-height: 9mm; max-width: 20mm; width: auto; height: auto; object-fit: contain; }
                     </style>
                 </head>
                 <body>
@@ -3076,6 +3108,15 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                         window.addEventListener('load', async () => {
                             await document.fonts.ready;
                             await Promise.all(Array.from(document.images, img => img.decode().catch(() => {})));
+                            document.querySelectorAll('.day .event-text').forEach(text => {
+                                const cell = text.closest('.day');
+                                const available = cell.clientHeight - text.offsetTop + cell.offsetTop - 4;
+                                let size = 7.1;
+                                while (text.scrollHeight > available && size > 5) {
+                                    size -= 0.2;
+                                    text.style.fontSize = size + 'pt';
+                                }
+                            });
                             window.focus();
                             window.print();
                         });
