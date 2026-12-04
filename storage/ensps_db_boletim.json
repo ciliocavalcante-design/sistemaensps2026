@@ -1712,12 +1712,6 @@
         ],
         "2027-03-25": [
           {
-            "id": "evt_mv0y343j_6s",
-            "text": "Apresentação da Semana da Poesia",
-            "color": "purple",
-            "customColor": null
-          },
-          {
             "id": "evt_2027_cedf3ef95c999412",
             "text": "Feriado: Data Magna do Ceará",
             "color": "holiday",
