@@ -79,7 +79,9 @@
       });
       return;
     }
-    frame.srcdoc = decodificarHtmlIntegrado(BOLETIM_INFORMATIVO_HTML_BASE64);
+    // Carregar o HTML real, evitando que uma cópia embutida fique desatualizada.
+    frame.removeAttribute('srcdoc');
+    frame.src = `boletim.html?v=20261204-design2-integrado${force ? `&reload=${Date.now()}` : ''}`;
     boletimIntegradoInicializado = true;
   }
 
