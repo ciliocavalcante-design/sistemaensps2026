@@ -2567,6 +2567,18 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
             }
         });
 
+        function isVacationDate(dateKey) {
+            // O retorno encerra as ferias inclusive quando cai no meio de julho.
+            let onVacation = false;
+            for (const key of Object.keys(events).sort()) {
+                if (key > dateKey) break;
+                const texts = (events[key] || []).map(event => event.text);
+                if (texts.some(text => /in[ií]cio.*f[eé]rias/i.test(text))) onVacation = true;
+                if (texts.some(text => /(?:in[ií]cio|retorno).*aulas.*(?:2[º°o]|segundo).*semestre|fim.*f[eé]rias/i.test(text))) onVacation = false;
+            }
+            return onVacation;
+        }
+
         /* ---------- Contador de Dias Letivos do Mês ---------- */
         function calculateSchoolDays(targetYear, targetMonthIndex) {
             if (!startDateContagem || !endDateContagem) {
@@ -2596,15 +2608,11 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                         event.text !== topicFinal4Etapa.value &&
                         event.text !== nonSchoolDayCheckbox.value
                     );
-                    const isJuly = (monthIndex === 6);
-
-                    if (isExplicitlyNonSchoolDay || hasHolidayEvent || isSunday) {
+                    if (isExplicitlyNonSchoolDay || hasHolidayEvent || isSunday || isVacationDate(dateKey)) {
                         // Não conta
                     } else if (isSaturday) {
                         if (hasCustomEvent) schoolDays++;
-                    } else if (!isJuly) {
-                        schoolDays++;
-                    } else if (hasCustomEvent) {
+                    } else {
                         schoolDays++;
                     }
                 }
@@ -2646,15 +2654,11 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                     event.text !== topicFinal4Etapa.value &&
                     event.text !== nonSchoolDayCheckbox.value
                 );
-                const isJuly = (monthIndex === 6);
-
-                if (isExplicitlyNonSchoolDay || hasHolidayEvent || isSunday) {
+                if (isExplicitlyNonSchoolDay || hasHolidayEvent || isSunday || isVacationDate(dateKey)) {
                     // Não conta
                 } else if (isSaturday) {
                     if (hasCustomEvent) totalSchoolDays++;
-                } else if (!isJuly) {
-                    totalSchoolDays++;
-                } else if (hasCustomEvent) {
+                } else {
                     totalSchoolDays++;
                 }
                 currentDate.setDate(currentDate.getDate() + 1); // Avança para o próximo dia
@@ -2669,7 +2673,22 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
         }
 
         /* ---------- Botão de Gerar PDF (impressão) ---------- */
-        printPdfBtn.addEventListener('click', () => {
+        printPdfBtn.addEventListener('click', async () => {
+            const printWindow = window.open('', '_blank');
+            if (!printWindow) {
+                alert('Permita a abertura da janela de impressão para gerar o boletim.');
+                return;
+            }
+            let printStyles;
+            try {
+                const response = await fetch(new URL('assets/css/boletim-print.css?v=20261204-v1', window.location.href));
+                if (!response.ok) throw new Error('Estilos de impressão indisponíveis');
+                printStyles = await response.text();
+            } catch (error) {
+                printWindow.close();
+                alert('Não foi possível preparar a impressão. Recarregue o boletim e tente novamente.');
+                return;
+            }
             const printPalette = getPrintPalette(printColorIntensity);
             const printContent = document.createElement('div');
             printContent.classList.add('print-area');
@@ -2740,11 +2759,7 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                     // e separa os outros eventos.
                     const eventsForDisplay = dayEvents.filter(event => event.text !== nonSchoolDayCheckbox.value);
 
-                    if (isNonSchoolDay && eventsForDisplay.length === 0) {
-                        // Se o dia é APENAS "Dia Não Letivo", não adiciona o dia ao grid de impressão.
-                        // Isso faz com que ele não apareça.
-                        continue; // Pula para o próximo dia do loop
-                    }
+                    // Todo dia ocupa sua posição na grade, inclusive durante as férias.
 
                     eventsForDisplay.forEach(eventObj => {
                         if (eventObj.color === 'holiday') {
@@ -2793,7 +2808,7 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                     if (displayEventText.length > 0) {
                         const eventTextSpan = document.createElement('span');
                         eventTextSpan.classList.add('event-text');
-                        eventTextSpan.textContent = displayEventText.join(', ');
+                        eventTextSpan.textContent = `${eventsForDisplay.length} ${eventsForDisplay.length === 1 ? 'evento' : 'eventos'}`;
                         eventTextSpan.style.fontWeight = boldEventText ? '700' : '500';
                         dayDiv.appendChild(eventTextSpan);
                     }
@@ -2821,7 +2836,9 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                                 li.classList.add('month-event-item-print'); // Nova classe para itens de impressão
                                 // Garante que "Feriado: " apareça apenas uma vez e capitalizado
                                 const eventText = eventObj.text.replace(/Feriado:?\s*/i, '').trim();
-                                li.textContent = `${formattedDate}: ${eventObj.color === 'holiday' ? 'Feriado: ' : ''}${eventText}`;
+                                const dateLabel = document.createElement('strong');
+                                dateLabel.textContent = `${formattedDate}: `;
+                                li.append(dateLabel, document.createTextNode(`${eventObj.color === 'holiday' ? 'Feriado: ' : ''}${eventText}`));
                                 monthEventListPrint.appendChild(li);
                             });
                         }
@@ -2844,7 +2861,7 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                 const footerPrint = document.createElement('div');
                 footerPrint.classList.add('print-footer');
                 const footerP = document.createElement('p');
-                footerP.textContent = getCalendarLabel(getActiveCalendar());
+                footerP.textContent = `ENSPS · Boletim Informativo · ${year}`;
                 footerPrint.appendChild(footerP);
                 const footerImg = document.createElement('img');
                 footerImg.id = 'printFooterLogo';
@@ -2864,7 +2881,6 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
 			
 
             // Abre uma nova janela para impressão
-            const printWindow = window.open('', '_blank');
             printWindow.document.write(`
                 <!DOCTYPE html>
                 <html lang="pt-BR">
@@ -2872,31 +2888,30 @@ Os eventos não-feriado do mês de destino serão substituídos.`)) {
                     <meta charset="UTF-8">
                     <meta name="viewport" content="width=device-width, initial-scale=1.0">
                     <title>Boletim Informativo ENSPS - Impressão</title>
-                    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-                    <link href="${new URL('assets/css/boletim-print.css?v=20260503-print-v1', document.baseURI).href}" rel="stylesheet">
+                    <style>${printStyles}</style>
                 </head>
                 <body>
                     ${printContent.innerHTML}
+                    <script>
+                        window.addEventListener('load', async () => {
+                            await document.fonts.ready;
+                            await Promise.all(Array.from(document.images, img => img.decode().catch(() => {})));
+                            const sheetHeight = 280 * 96 / 25.4;
+                            for (const month of document.querySelectorAll('.print-month-container')) {
+                                let size = 11.5;
+                                while (month.getBoundingClientRect().height > sheetHeight && size > 9.5) {
+                                    size -= 0.25;
+                                    month.style.setProperty('--agenda-font', size + 'pt');
+                                }
+                            }
+                            window.focus();
+                            window.print();
+                        });
+                    </script>
                 </body>
                 </html>
             `);
             printWindow.document.close();
-            printWindow.focus();
-            // O CSS de impressão agora é externo: espera carregar antes de abrir o diálogo de impressão.
-            const printLink = printWindow.document.querySelector('link[href*="boletim-print.css"]');
-            let printStarted = false;
-            const startPrint = () => {
-                if (printStarted) return;
-                printStarted = true;
-                printWindow.print();
-            };
-            if (printLink && !printLink.sheet) {
-                printLink.addEventListener('load', startPrint);
-                printLink.addEventListener('error', startPrint);
-                setTimeout(startPrint, 3000);
-            } else {
-                startPrint();
-            }
             // printWindow.close(); // Pode fechar a janela após a impressão, se desejar
         });
 
