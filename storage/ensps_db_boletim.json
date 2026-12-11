@@ -1702,14 +1702,6 @@
             "customColor": null
           }
         ],
-        "2027-03-29": [
-          {
-            "id": "evt_mxiz3llp_20",
-            "text": "Av. Bimestral 3º Ano- 1º Dia (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-04-03": [
           {
             "id": "evt_2027_be6d4dcf8cef2480",
@@ -2729,6 +2721,14 @@
             "id": "evt_mxiz1uga_1s",
             "text": "Reunião de Formatura Online 9º EF/3º EM",
             "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-03-30": [
+          {
+            "id": "evt_mxiz3thw_21",
+            "text": "Av. Bimestral 3º Ano- 1º Dia (1ª Etapa)",
+            "color": "green",
             "customColor": null
           }
         ]
