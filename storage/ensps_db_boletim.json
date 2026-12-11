@@ -2967,7 +2967,7 @@
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
-        "printBorderOnly": false,
+        "printBorderOnly": true,
         "boldEventText": false,
         "startDateContagem": "2027-01-19",
         "endDateContagem": "2027-11-25",
