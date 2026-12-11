@@ -1840,14 +1840,8 @@
         ],
         "2027-06-21": [
           {
-            "id": "evt_mx7yb7ka_r",
+            "id": "evt_mxj05gz6_3s",
             "text": "2ª Chamada EF II/EM (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          },
-          {
-            "id": "evt_mx7yb7ka_s",
-            "text": "Av. Bimestral EM - 2º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
