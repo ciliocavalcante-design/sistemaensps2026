@@ -2777,6 +2777,14 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-03-08": [
+          {
+            "id": "evt_mxj0gqx7_4n",
+            "text": "Av. Bim de Redação nas aulas da semana (1ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -2795,7 +2803,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 4,
+        "currentMonth": 2,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
