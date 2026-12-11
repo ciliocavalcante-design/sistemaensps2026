@@ -1846,14 +1846,6 @@
             "customColor": null
           }
         ],
-        "2027-06-09": [
-          {
-            "id": "evt_provas2027_3b1a4412e20a0e86",
-            "text": "Av. Bimestral EF II - Geo/Ing (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-06-12": [
           {
             "id": "evt_2027_c66a52679eb4d416",
@@ -2728,6 +2720,14 @@
           {
             "id": "evt_mxizqhqr_2l",
             "text": "Av. Bimestral EF II - Cie/Parad (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-17": [
+          {
+            "id": "evt_mxizqkwa_2m",
+            "text": "Av. Bimestral EF II - Geo/Ing (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
