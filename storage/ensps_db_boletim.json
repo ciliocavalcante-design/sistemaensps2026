@@ -2614,14 +2614,6 @@
             "customColor": null
           }
         ],
-        "2027-03-30": [
-          {
-            "id": "evt_mxiz3thw_21",
-            "text": "Av. Bimestral 3º Ano- 1º Dia (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-05-07": [
           {
             "id": "evt_mxizkvz1_2g",
@@ -2785,6 +2777,14 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-03-18": [
+          {
+            "id": "evt_mxj0l9e4_4s",
+            "text": "Av. Bimestral 3º Ano- 1º Dia (1ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -2803,7 +2803,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 1,
+        "currentMonth": 2,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
