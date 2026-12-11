@@ -1622,14 +1622,6 @@
             "customColor": null
           }
         ],
-        "2027-02-22": [
-          {
-            "id": "evt_mxiy7vfn_12",
-            "text": "Av. Parcial 3º Ano - 1º Dia (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-02-24": [
           {
             "id": "evt_mxiy4ll1_10",
@@ -2712,6 +2704,14 @@
           {
             "id": "evt_mx7zghc3_93",
             "text": "Avaliações de Recuperação Anual — Ensino Médio",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-02-23": [
+          {
+            "id": "evt_mxiy811g_13",
+            "text": "Av. Parcial 3º Ano - 1º Dia (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
