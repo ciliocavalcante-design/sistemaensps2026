@@ -2684,14 +2684,6 @@
             "customColor": null
           }
         ],
-        "2027-05-26": [
-          {
-            "id": "evt_mxizs1fn_2q",
-            "text": "Av. Parcial EF II - Cie/Parad (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-05-19": [
           {
             "id": "evt_mxizp571_2j",
@@ -2739,6 +2731,14 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-05-20": [
+          {
+            "id": "evt_mxizs8dt_2s",
+            "text": "Av. Parcial EF II - Cie/Parad (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -2757,7 +2757,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 5,
+        "currentMonth": 4,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
