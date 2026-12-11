@@ -1862,14 +1862,6 @@
             "customColor": null
           }
         ],
-        "2027-05-28": [
-          {
-            "id": "evt_mxizkuiq_2f",
-            "text": "Gincana ENSPS - Tudo Junto e Misturado 2027",
-            "color": "purple",
-            "customColor": null
-          }
-        ],
         "2027-06-02": [
           {
             "id": "evt_provas2027_b8542a4ec1c11edf",
@@ -2736,7 +2728,7 @@
           {
             "id": "evt_mxizkvz1_2g",
             "text": "Gincana ENSPS - Tudo Junto e Misturado 2027",
-            "color": "green",
+            "color": "purple",
             "customColor": null
           }
         ]
