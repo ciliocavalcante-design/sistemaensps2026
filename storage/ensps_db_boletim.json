@@ -1720,8 +1720,8 @@
         ],
         "2027-04-07": [
           {
-            "id": "evt_mxiz4hk4_23",
-            "text": "Av. Bim - EF Gram/Filo - EM Ling (1ª Etapa)",
+            "id": "evt_mxiz51rt_25",
+            "text": "Av. Bim - EF Cie/Pard/Bio/Fis - EM Mat (1ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2749,7 +2749,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 2,
+        "currentMonth": 3,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
