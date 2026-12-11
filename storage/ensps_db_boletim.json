@@ -1830,22 +1830,6 @@
             "customColor": null
           }
         ],
-        "2027-05-12": [
-          {
-            "id": "evt_provas2027_c1b011307bf59f50",
-            "text": "Av. Parcial EF II - Geo/Ing (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-05-19": [
-          {
-            "id": "evt_provas2027_8da4111a64a43db3",
-            "text": "Av. Parcial EF II - Cie/Parad (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-05-27": [
           {
             "id": "evt_mndgx4s8_78",
@@ -2728,6 +2712,22 @@
           {
             "id": "evt_mxizp2ft_2h",
             "text": "Av. Bimestral EF II - Redação/Gram/Filo (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-26": [
+          {
+            "id": "evt_mxizp3r6_2i",
+            "text": "Av. Parcial EF II - Cie/Parad (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-19": [
+          {
+            "id": "evt_mxizp571_2j",
+            "text": "Av. Parcial EF II - Geo/Ing (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
