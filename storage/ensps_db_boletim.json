@@ -1718,14 +1718,6 @@
             "customColor": null
           }
         ],
-        "2027-03-31": [
-          {
-            "id": "evt_provas2027_d6ff3a94b4180c09",
-            "text": "Av. Bimestral EF II - Geo/Ing (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-04-03": [
           {
             "id": "evt_2027_be6d4dcf8cef2480",
@@ -2715,6 +2707,14 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-03-24": [
+          {
+            "id": "evt_mxiyilmv_1j",
+            "text": "Av. Bimestral EF II - Geo/Ing (1ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -2733,7 +2733,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 2,
+        "currentMonth": 3,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
