@@ -11246,8 +11246,8 @@
       "descricao": "O(A) estudante manifestou comportamento inadequado de falta de respeito com colegas e/ou equipe escolar, contrariando os princípios de convivência harmônica e respeito mútuo incentivados pela escola.\nO(A) estudante manteve conversas em volume elevado, interrompendo atividades e atrapalhando o andamento da aula, mesmo após ser alertado(a).",
       "responsavel": "",
       "usaLinhasAssinatura": true,
-      "pendenciaAssinatura": true,
-      "assinaturaRecebidaEm": ""
+      "pendenciaAssinatura": false,
+      "assinaturaRecebidaEm": "2026-12-11T11:57:20.726Z"
     }
   ],
   "comunicadosProfessores": [
