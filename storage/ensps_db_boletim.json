@@ -2757,6 +2757,14 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-06-11": [
+          {
+            "id": "evt_mxj05m4z_3v",
+            "text": "Av. Bimestral EM - 2º Dia (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
