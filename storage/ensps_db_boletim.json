@@ -2769,6 +2769,14 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-05-05": [
+          {
+            "id": "evt_mxj0cvlw_4k",
+            "text": "Aulas complementares",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -2787,7 +2795,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 3,
+        "currentMonth": 4,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
