@@ -1744,8 +1744,8 @@
         ],
         "2027-04-12": [
           {
-            "id": "evt_mxizgmqt_2b",
-            "text": "Início 2ª Etapa — EF II/EM | Entrega do regulamento da gincana",
+            "id": "evt_mxj0n3kb_4w",
+            "text": "Início 2ª Etapa — EF II/EM - Entrega do regulamento da gincana",
             "color": "yellow",
             "customColor": null
           }
@@ -2804,7 +2804,7 @@
       "comunicados": [],
       "settings": {
         "currentMonth": 3,
-        "currentSelectedEventColor": "green",
+        "currentSelectedEventColor": "yellow",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
