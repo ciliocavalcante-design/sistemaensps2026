@@ -2694,7 +2694,7 @@
         ],
         "2027-03-31": [
           {
-            "id": "evt_mxiz388v_1x",
+            "id": "evt_mxiz4lkx_24",
             "text": "Av. Bim - EF Geo/Ing/Qui - EM Cie (1ª Etapa)",
             "color": "green",
             "customColor": null
@@ -2749,7 +2749,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 3,
+        "currentMonth": 2,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
