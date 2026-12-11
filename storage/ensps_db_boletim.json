@@ -2123,7 +2123,7 @@
         "2027-07-28": [
           {
             "id": "evt_provas2027_8c4a9b49c72d8655",
-            "text": "Av. Parcial EF II - Redação (3ª Etapa)",
+            "text": "Av. Parcial EF II/EM - Redação (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2131,7 +2131,7 @@
         "2027-08-04": [
           {
             "id": "evt_provas2027_31844649ba11bf4c",
-            "text": "Av. Parcial EF II - Gram/Filo (3ª Etapa)",
+            "text": "Av. Parcial - EF Gram/Filo - EM Ling (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2155,7 +2155,7 @@
         "2027-08-16": [
           {
             "id": "evt_provas2027_9543a678dd593f01",
-            "text": "Av. Parcial EM - 1º Dia (3ª Etapa)",
+            "text": "Av. Parcial 3º Ano - 1º Dia (3ª Etapa) - IV SAS ENEM",
             "color": "green",
             "customColor": null
           }
@@ -2163,7 +2163,7 @@
         "2027-08-23": [
           {
             "id": "evt_provas2027_0334eea639f5e133",
-            "text": "Av. Parcial EM - 2º Dia (3ª Etapa)",
+            "text": "Av. Parcial 3º Ano - 2º Dia (3ª Etapa) - IV SAS ENEM",
             "color": "green",
             "customColor": null
           }
@@ -2171,7 +2171,7 @@
         "2027-09-01": [
           {
             "id": "evt_provas2027_6fa4ac77b1b0929b",
-            "text": "Av. Bimestral EF II - Redação/Gram/Filo (3ª Etapa)",
+            "text": "Av. Bimestral EF II - Red/Gram/Filo (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2219,7 +2219,13 @@
         "2027-09-20": [
           {
             "id": "evt_provas2027_51d5efa06c4ffe37",
-            "text": "Av. Bimestral EM - 1º Dia (3ª Etapa)",
+            "text": "Av. Bimestral EM (1º e 2º Ano) - 1º Dia (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_provas2027_sas_v_d2",
+            "text": "Av. Bim 3º Ano - 2º Dia (3ª Etapa) - V SAS ENEM",
             "color": "green",
             "customColor": null
           }
@@ -2303,7 +2309,7 @@
         "2027-10-27": [
           {
             "id": "evt_mx7z61fp_2l",
-            "text": "Avaliação SAS Sistemática",
+            "text": "II Av. SAS Sistemática (6º EF ao 2º EM)",
             "color": "pink",
             "customColor": null
           }
@@ -2365,7 +2371,7 @@
           },
           {
             "id": "evt_mx7zcze4_66",
-            "text": "Av. Bimestral EF II - Geo/Ing (4ª Etapa)",
+            "text": "Av. Bimestral EF II - Geo/Ing/Sim Cie 9º (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2389,7 +2395,7 @@
         "2027-08-27": [
           {
             "id": "evt_mx7yzi1q_18",
-            "text": "Av. Parcial EF II - Cie/Parad (3ª Etapa)",
+            "text": "Av. Parcial - EF Cie/Parad/Bio/Fis - EM Mat (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2397,7 +2403,7 @@
         "2027-08-25": [
           {
             "id": "evt_mx7yzjl4_1a",
-            "text": "Av. Parcial EF II - Geo/Ing (3ª Etapa)",
+            "text": "Av. Parcial - EF Geo/Ing/Quim - EM Cie (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2405,7 +2411,7 @@
         "2027-08-18": [
           {
             "id": "evt_mx7yzlha_1c",
-            "text": "Av. Parcial EF II - Mat/Hist (3ª Etapa)",
+            "text": "Av. Parcial - EF Mat/Hist - EM Hum (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2429,7 +2435,7 @@
         "2027-09-24": [
           {
             "id": "evt_mx7z37c4_1u",
-            "text": "Av. Bimestral EM - 2º Dia (3ª Etapa)",
+            "text": "Av. Bimestral EM (1º e 2º Ano) - 2º Dia (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2461,7 +2467,7 @@
         "2027-11-23": [
           {
             "id": "evt_mx7z9fju_3z",
-            "text": "Av. Bimestral EF II - Cie/Parad (4ª Etapa)",
+            "text": "Av. Bimestral EF II - Cie/Parad/Sim Mat 9º (4ª Etapa)",
             "color": "green",
             "customColor": null
           },
@@ -2513,7 +2519,7 @@
         "2027-11-19": [
           {
             "id": "evt_mx7zd231_6a",
-            "text": "Av. Bimestral EF II - Mat/Hist (4ª Etapa)",
+            "text": "Av. Bimestral EF II - Mat/Hist/Sim Hum 9º (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2521,7 +2527,7 @@
         "2027-11-18": [
           {
             "id": "evt_mx7zd322_6e",
-            "text": "Av. Bimestral EF II - Redação/Gram/Filo (4ª Etapa)",
+            "text": "Av. Bimestral EF II - Red/Gram/Filo /Sim Ling 9º (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2782,6 +2788,30 @@
           {
             "id": "evt_mxj0t79k_57",
             "text": "Av. Bim 3º Ano - 2º Dia (2ª Etapa) - III SAS ENEM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-13": [
+          {
+            "id": "evt_provas2027_sas_v_d1",
+            "text": "Av. Bim 3º Ano - 1º Dia (3ª Etapa) - V SAS ENEM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-10-18": [
+          {
+            "id": "evt_provas2027_sas_vi_d1",
+            "text": "Av. Parcial 3º Ano - 1º Dia (4ª Etapa) - VI SAS ENEM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-10-25": [
+          {
+            "id": "evt_provas2027_sas_vi_d2",
+            "text": "Av. Parcial 3º Ano - 2º Dia (4ª Etapa) - VI SAS ENEM",
             "color": "green",
             "customColor": null
           }
