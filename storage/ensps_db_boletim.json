@@ -2652,17 +2652,23 @@
             "text": "Av. Bimestral EF II - Cie/Parad (2ª Etapa)",
             "color": "green",
             "customColor": null
+          },
+          {
+            "id": "evt_mxj05qcz_3x",
+            "text": "Av. Bimestral EM - 2º Dia (2ª Etapa)",
+            "color": "green",
+            "customColor": null
           }
         ],
         "2027-06-17": [
           {
-            "id": "evt_mxizqkwa_2m",
-            "text": "Av. Bimestral EF II - Geo/Ing (2ª Etapa)",
+            "id": "evt_mxj05yxp_3y",
+            "text": "Av. Bimestral EF II - Geo/Ing/Quim (2ª Etapa)",
             "color": "green",
             "customColor": null
           },
           {
-            "id": "evt_mxj05p9d_3w",
+            "id": "evt_mxj05yxp_3z",
             "text": "Av. Bimestral EM - 1º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
@@ -2752,14 +2758,6 @@
           {
             "id": "evt_mxj05049_3r",
             "text": "Av. Bimestral EF II - Red/Gram/Filo (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-06-11": [
-          {
-            "id": "evt_mxj05m4z_3v",
-            "text": "Av. Bimestral EM - 2º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
