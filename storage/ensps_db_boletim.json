@@ -2660,6 +2660,12 @@
             "text": "Av. Bimestral EF II - Geo/Ing (2ª Etapa)",
             "color": "green",
             "customColor": null
+          },
+          {
+            "id": "evt_mxj05p9d_3w",
+            "text": "Av. Bimestral EM - 1º Dia (2ª Etapa)",
+            "color": "green",
+            "customColor": null
           }
         ],
         "2027-06-16": [
@@ -2746,14 +2752,6 @@
           {
             "id": "evt_mxj05049_3r",
             "text": "Av. Bimestral EF II - Red/Gram/Filo (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-06-10": [
-          {
-            "id": "evt_mxj05jbr_3u",
-            "text": "Av. Bimestral EM - 1º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
