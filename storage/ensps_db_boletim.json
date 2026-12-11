@@ -2734,8 +2734,8 @@
         ],
         "2027-05-12": [
           {
-            "id": "evt_mxizu6se_36",
-            "text": "Av. Parcial EF II - Gram/Filo (2ª Etapa)",
+            "id": "evt_mxj01wx7_3i",
+            "text": "Av. Parcial - EF Gram/Filo - EM Ling (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2773,7 +2773,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 1,
+        "currentMonth": 4,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
