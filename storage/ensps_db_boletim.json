@@ -2739,6 +2739,14 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-06-02": [
+          {
+            "id": "evt_mxizsdr8_2v",
+            "text": "Av. Parcial EF II - Geo/Ing (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -2757,7 +2765,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 4,
+        "currentMonth": 5,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
