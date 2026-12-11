@@ -2756,7 +2756,15 @@
         ],
         "2027-04-14": [
           {
-            "id": "evt_mxj0cqzt_4h",
+            "id": "evt_mxj0cs37_4i",
+            "text": "Aulas complementares",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-04-28": [
+          {
+            "id": "evt_mxj0csyv_4j",
             "text": "Aulas complementares",
             "color": "green",
             "customColor": null
