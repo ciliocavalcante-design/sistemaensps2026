@@ -2755,6 +2755,14 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-06-15": [
+          {
+            "id": "evt_mxj05049_3r",
+            "text": "Av. Bimestral EF II - Red/Gram/Filo (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
