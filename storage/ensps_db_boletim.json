@@ -2648,13 +2648,13 @@
         ],
         "2027-06-18": [
           {
-            "id": "evt_mxj07bz2_46",
-            "text": "Av. Bimestral EF II - Cie/Parad (2ª Etapa)",
+            "id": "evt_mxj07o9x_48",
+            "text": "Av. Bimestral EF II - Cie/Parad/Sim Mat 9º (2ª Etapa)",
             "color": "green",
             "customColor": null
           },
           {
-            "id": "evt_mxj07bz2_47",
+            "id": "evt_mxj07o9x_49",
             "text": "Av. Bimestral EM - 2º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
