@@ -1870,14 +1870,6 @@
             "customColor": null
           }
         ],
-        "2027-06-16": [
-          {
-            "id": "evt_provas2027_23783506647f462f",
-            "text": "Av. Bimestral EF II - Cie/Parad (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-06-19": [
           {
             "id": "evt_2027_5fc7ed0adfe9ddd0",
@@ -2728,6 +2720,14 @@
           {
             "id": "evt_mxizp6m8_2k",
             "text": "Av. Parcial EF II - Mat/Hist (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-18": [
+          {
+            "id": "evt_mxizqhqr_2l",
+            "text": "Av. Bimestral EF II - Cie/Parad (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
