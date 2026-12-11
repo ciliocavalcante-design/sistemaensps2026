@@ -2576,7 +2576,7 @@
         ],
         "2027-03-17": [
           {
-            "id": "evt_mxj0gtgg_4o",
+            "id": "evt_mxj0klay_4r",
             "text": "Av. Bim - EF Mat/Hist - EM Hum (1ª Etapa)",
             "color": "green",
             "customColor": null
@@ -2803,7 +2803,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 3,
+        "currentMonth": 2,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
