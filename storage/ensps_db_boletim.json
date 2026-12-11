@@ -2244,12 +2244,6 @@
             "text": "XXXII Olimpíada de Matemática \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
-          },
-          {
-            "id": "evt_2027_bf145a0863bbd495",
-            "text": "Feira Científico-Cultural \"sábado letivo\"",
-            "color": "yellow",
-            "customColor": null
           }
         ],
         "2027-10-02": [
@@ -2421,14 +2415,6 @@
             "id": "evt_mx7zhh1d_9z",
             "text": "Feriado: Dia do Estudante",
             "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2027-09-28": [
-          {
-            "id": "evt_mx7z34m1_1r",
-            "text": "Aula Normal (Manhã) / Organização dos Estandes (Tarde)",
-            "color": "green",
             "customColor": null
           }
         ],
@@ -2656,38 +2642,6 @@
             "customColor": null
           }
         ],
-        "2027-06-09": [
-          {
-            "id": "evt_mxj0tber_58",
-            "text": "Av. Parcial - EF Cie/Parad/Bio/Fis - EM Mat (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-06-02": [
-          {
-            "id": "evt_mxj03zaz_3o",
-            "text": "Av. Parcial - EF Geo/Ing/Quim - EM Cie (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-05-26": [
-          {
-            "id": "evt_mxj0upue_5b",
-            "text": "Av. Parcial - EF Mat/Hist - EM Ling (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-05-12": [
-          {
-            "id": "evt_mxj01wx7_3i",
-            "text": "Av. Parcial - EF Gram/Filo - EM Ling (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-05-19": [
           {
             "id": "evt_mxizzj6a_3f",
@@ -2815,6 +2769,182 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-05-24": [
+          {
+            "id": "evt_mxj01wx7_3i",
+            "text": "Av. Parcial - EF Gram/Filo - EM Ling (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-25": [
+          {
+            "id": "evt_mxj0upue_5b",
+            "text": "Av. Parcial - EF Mat/Hist - EM Ling (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-26": [
+          {
+            "id": "evt_mxj03zaz_3o",
+            "text": "Av. Parcial - EF Geo/Ing/Quim - EM Cie (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-28": [
+          {
+            "id": "evt_mxj0tber_58",
+            "text": "Av. Parcial - EF Cie/Parad/Bio/Fis - EM Mat (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-12": [
+          {
+            "id": "evt_2027_complementares_20270512",
+            "text": "Aulas complementares",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-02": [
+          {
+            "id": "evt_2027_complementares_20270602",
+            "text": "Aulas complementares",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-09": [
+          {
+            "id": "evt_2027_complementares_20270609",
+            "text": "Aulas complementares",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-01-08": [
+          {
+            "id": "evt_2027_resultado_rec_final",
+            "text": "Resultado da Recuperação Final",
+            "color": "yellow",
+            "customColor": null
+          }
+        ],
+        "2027-09-28": [
+          {
+            "id": "evt_mx7z34m1_1r",
+            "text": "Aula Normal (Manhã) / Organização dos Estandes (Tarde)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-29": [
+          {
+            "id": "evt_2027_feira_0929",
+            "text": "Organização dos estandes (manhã) / Início dos trabalhos da Feira Científica (tarde)",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-09-30": [
+          {
+            "id": "evt_2027_feira_0930",
+            "text": "Feira Científica (manhã e tarde)",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-10-01": [
+          {
+            "id": "evt_2027_feira_1001",
+            "text": "Aula normal / Feira: apresentações culturais (noite)",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-11-05": [
+          {
+            "id": "evt_2027_alegria_1105",
+            "text": "Alegria ENSPS",
+            "color": "purple",
+            "customColor": null
+          }
+        ],
+        "2027-12-01": [
+          {
+            "id": "evt_2027_aula_rec_01",
+            "text": "Aula de Recuperação",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-12-02": [
+          {
+            "id": "evt_2027_aula_rec_02",
+            "text": "Aula de Recuperação",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-12-03": [
+          {
+            "id": "evt_2027_aula_rec_03",
+            "text": "Aula de Recuperação",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-12-06": [
+          {
+            "id": "evt_2027_aula_rec_06",
+            "text": "Aula de Recuperação",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-12-07": [
+          {
+            "id": "evt_2027_aula_rec_07",
+            "text": "Aula de Recuperação",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-12-08": [
+          {
+            "id": "evt_2027_aula_rec_08",
+            "text": "Aula de Recuperação",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-12-09": [
+          {
+            "id": "evt_2027_aula_rec_09",
+            "text": "Aula de Recuperação",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-12-10": [
+          {
+            "id": "evt_2027_aula_rec_10",
+            "text": "Aula de Recuperação",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-12-13": [
+          {
+            "id": "evt_2027_aula_rec_13",
+            "text": "Aula de Recuperação",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -2822,14 +2952,14 @@
         "2027-03": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nA apresentação da Semana da Poesia em 25/03 coincide com a Data Magna; revisar esse evento.",
         "2027-01": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nAdaptação da Educação Infantil: 14 e 15/01. Entrega do planejamento: 08/01.",
         "2027-04": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-05": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-06": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nQuadrilha em 19/06, sábado letivo. Férias de 24/06 a 25/07; retorno em 26/07.",
+        "2027-05": "Avaliações parciais EF II/EM concentradas nos dias 24, 25, 26 e 28/05. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
+        "2027-06": "Aulas complementares em 02 e 09/06. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nQuadrilha em 19/06, sábado letivo. Férias de 24/06 a 25/07; retorno em 26/07.",
         "2027-07": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
         "2027-08": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
         "2027-09": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
         "2027-10": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
         "2027-11": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nEnsino Médio: 1º dia em 08/11 e 2º dia em 22/11, devido ao feriado de 15/11. Segunda chamada em 25/11.",
-        "2027-12": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nRecuperação anual: Ensino Médio em 06/12 e Fundamental II em 08/12. Resultados em 09/12."
+        "2027-12": "Aulas de recuperação nos dias 01, 02, 03, 06, 07, 08, 09, 10 e 13/12. Avaliações de recuperação: Ensino Médio em 14 e 15/12; Fundamental II em 16/12. Resultados em 17/12."
       },
       "comunicados": [],
       "settings": {
