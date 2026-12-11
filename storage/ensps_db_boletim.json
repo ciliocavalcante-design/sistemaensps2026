@@ -1760,7 +1760,7 @@
         ],
         "2027-04-14": [
           {
-            "id": "evt_mxizgcrm_2a",
+            "id": "evt_mxizgt5w_2c",
             "text": "Av. Parcial EF II - Redação (2ª Etapa)",
             "color": "green",
             "customColor": null
@@ -2750,7 +2750,7 @@
       "comunicados": [],
       "settings": {
         "currentMonth": 3,
-        "currentSelectedEventColor": "green",
+        "currentSelectedEventColor": "yellow",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
