@@ -1814,14 +1814,6 @@
             "customColor": null
           }
         ],
-        "2027-05-10": [
-          {
-            "id": "evt_provas2027_84b608a5c1bf0f01",
-            "text": "Av. Parcial EM - 2º Dia (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-05-27": [
           {
             "id": "evt_mndgx4s8_78",
@@ -2736,6 +2728,14 @@
           {
             "id": "evt_mxizt5vf_2y",
             "text": "Av. Parcial EF II - Mat/Hist (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-14": [
+          {
+            "id": "evt_mxiztbey_2z",
+            "text": "Av. Parcial EM - 2º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
