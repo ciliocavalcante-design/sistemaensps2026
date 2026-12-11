@@ -2747,6 +2747,14 @@
             "color": "pink",
             "customColor": null
           }
+        ],
+        "2027-05-10": [
+          {
+            "id": "evt_mxizvubp_39",
+            "text": "Av. Parcial (durante a aula) - Redação (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
