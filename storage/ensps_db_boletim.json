@@ -2684,14 +2684,6 @@
             "customColor": null
           }
         ],
-        "2027-05-19": [
-          {
-            "id": "evt_mxizp571_2j",
-            "text": "Av. Parcial EF II - Geo/Ing (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-05-12": [
           {
             "id": "evt_mxizp6m8_2k",
@@ -2736,6 +2728,14 @@
           {
             "id": "evt_mxizs8dt_2s",
             "text": "Av. Parcial EF II - Cie/Parad (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-26": [
+          {
+            "id": "evt_mxizsav1_2u",
+            "text": "Av. Parcial EF II - Geo/Ing (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
