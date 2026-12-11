@@ -1584,7 +1584,7 @@
         ],
         "2027-02-03": [
           {
-            "id": "evt_mxiyg9bq_19",
+            "id": "evt_mxj01spr_3h",
             "text": "Av. Parcial - EF Gram/Filo - EM Ling (1ª Etapa)",
             "color": "green",
             "customColor": null
@@ -2773,7 +2773,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 2,
+        "currentMonth": 1,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
