@@ -2734,8 +2734,8 @@
         ],
         "2027-02-11": [
           {
-            "id": "evt_mxiz1gsq_1r",
-            "text": "Reunião de Formatura Online 1º EF/9º EF/3º EM",
+            "id": "evt_mxiz1uga_1s",
+            "text": "Reunião de Formatura Online 9º EF/3º EM",
             "color": "yellow",
             "customColor": null
           }
@@ -2757,7 +2757,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 2,
+        "currentMonth": 1,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
