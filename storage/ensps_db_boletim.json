@@ -2740,7 +2740,7 @@
         ],
         "2027-05-17": [
           {
-            "id": "evt_mxj0a422_4g",
+            "id": "evt_mxj0gfcq_4m",
             "text": "Av. Parcial de Redação nas aulas da semana (2ª Etapa)",
             "color": "green",
             "customColor": null
@@ -2795,7 +2795,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 3,
+        "currentMonth": 4,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
