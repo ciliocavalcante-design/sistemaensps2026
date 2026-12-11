@@ -1569,7 +1569,7 @@
         "2027-01-23": [
           {
             "id": "evt_mx8v4mpw_11",
-            "text": "Boas-vindas ao aluno (Sábado letivo)",
+            "text": "Boas-vindas ao aluno \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
@@ -1705,7 +1705,7 @@
         "2027-04-03": [
           {
             "id": "evt_mxj0mqf5_4u",
-            "text": "Projeto Leitura e Arte (Sábado letivo)",
+            "text": "Projeto Leitura e Arte \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
@@ -1737,7 +1737,7 @@
         "2027-04-10": [
           {
             "id": "evt_mxj0mv1m_4v",
-            "text": "Festa da Páscoa (Sábado letivo)",
+            "text": "Festa da Páscoa \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
@@ -1777,7 +1777,7 @@
         "2027-05-08": [
           {
             "id": "evt_mxj00aq7_3g",
-            "text": "Infantil/Fund. I: Festa para as mães (Sábado letivo)",
+            "text": "Infantil/Fund. I: Festa para as mães \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
@@ -1793,7 +1793,7 @@
         "2027-06-05": [
           {
             "id": "evt_mxj0r41v_52",
-            "text": "1º Simulado (Sábado letivo)",
+            "text": "1º Simulado \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
@@ -1801,7 +1801,7 @@
         "2027-06-12": [
           {
             "id": "evt_mxj0r6qq_53",
-            "text": "Encerramento do Projeto Rainha/Rei do Milho (Sábado letivo)",
+            "text": "Encerramento do Projeto Rainha/Rei do Milho \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
@@ -1809,7 +1809,7 @@
         "2027-06-19": [
           {
             "id": "evt_2027_5fc7ed0adfe9ddd0",
-            "text": "Quadrilha junina — Infantil/Fund. I (sábado letivo)",
+            "text": "Quadrilha junina — Infantil/Fund. I \"sábado letivo\"",
             "color": "purple",
             "customColor": null
           }
@@ -2139,7 +2139,7 @@
         "2027-08-14": [
           {
             "id": "evt_2027_9b83c4e53008d6a0",
-            "text": "Comemoração do Dia do Estudante — registro letivo (Sábado letivo)",
+            "text": "Comemoração do Dia do Estudante \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
@@ -2211,7 +2211,7 @@
         "2027-09-18": [
           {
             "id": "evt_2027_5563539a1428fb6f",
-            "text": "XXXII Olimpíada de Português — registro letivo (Sábado letivo)",
+            "text": "XXXII Olimpíada de Português \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
@@ -2241,13 +2241,13 @@
         "2027-09-25": [
           {
             "id": "evt_2027_f3eb1fb58df682aa",
-            "text": "XXXII Olimpíada de Matemática — registro letivo (Sábado letivo)",
+            "text": "XXXII Olimpíada de Matemática \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           },
           {
             "id": "evt_2027_bf145a0863bbd495",
-            "text": "Feira Científico-Cultural — registro letivo (Sábado letivo)",
+            "text": "Feira Científico-Cultural \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
@@ -2317,7 +2317,7 @@
         "2027-10-30": [
           {
             "id": "evt_mx7z7jdz_31",
-            "text": "Premiação Anual — registro letivo (Sábado letivo)",
+            "text": "Premiação Anual \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
@@ -2333,7 +2333,7 @@
         "2027-11-06": [
           {
             "id": "evt_mx7z886t_3i",
-            "text": "2º Simulado — registro letivo (Sábado letivo)",
+            "text": "2º Simulado \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
@@ -2341,7 +2341,7 @@
         "2027-11-13": [
           {
             "id": "evt_mx7zdlkk_6q",
-            "text": "Noite de Autógrafos — registro letivo (Sábado letivo)",
+            "text": "Noite de Autógrafos \"sábado letivo\"",
             "color": "yellow",
             "customColor": null
           }
