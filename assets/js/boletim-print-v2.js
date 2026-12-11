@@ -60,6 +60,18 @@
         return /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(value || '') ? value : fallback;
     }
 
+    // Referências alfabéticas: A, B, ..., Z, AA, AB, ... (reiniciadas a cada mês).
+    function agendaLetter(index) {
+        let n = index + 1;
+        let label = '';
+        while (n > 0) {
+            n--;
+            label = String.fromCharCode(65 + n % 26) + label;
+            n = Math.floor(n / 26);
+        }
+        return label;
+    }
+
     // Agrupa ocorrências idênticas em dias consecutivos; a agenda exibe o texto integral.
     function collectMonth(year, monthIndex) {
         const entries = [], byDay = new Map(), latest = new Map(), nonSchool = new Set();
@@ -78,7 +90,7 @@
                 seen.add(key);
                 let entry = latest.get(key);
                 if (!entry || entry.end !== day - 1) {
-                    entry = { id: String(entries.length + 1).padStart(2, '0'), label, color, custom, start: day, end: day };
+                    entry = { id: agendaLetter(entries.length), label, color, custom, start: day, end: day };
                     entries.push(entry);
                     latest.set(key, entry);
                 } else { entry.end = day; }
@@ -145,7 +157,7 @@
             }
         }
         page.append(table);
-        page.append(el(doc, 'p', 'key', 'Os números coloridos identificam as atividades na agenda abaixo. Dias não letivos são indicados na grade.'));
+        page.append(el(doc, 'p', 'key', 'As letras coloridas identificam as atividades na agenda abaixo. Dias não letivos são indicados na grade.'));
         page.append(el(doc, 'h2', '', 'Agenda do mês'));
         if (entries.length) {
             const list = el(doc, 'div', 'entries');
