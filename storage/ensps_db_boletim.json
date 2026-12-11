@@ -1864,7 +1864,7 @@
         ],
         "2027-05-28": [
           {
-            "id": "evt_2027_1234aba9d9560d38",
+            "id": "evt_mxizkuiq_2f",
             "text": "Gincana ENSPS - Tudo Junto e Misturado 2027",
             "color": "purple",
             "customColor": null
@@ -2749,7 +2749,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 3,
+        "currentMonth": 4,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
