@@ -2753,6 +2753,14 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-04-14": [
+          {
+            "id": "evt_mxj0cqzt_4h",
+            "text": "Aulas complementares",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
