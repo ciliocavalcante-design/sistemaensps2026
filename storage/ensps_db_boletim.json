@@ -2731,6 +2731,14 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-06-09": [
+          {
+            "id": "evt_mxizs3tn_2r",
+            "text": "Av. Parcial EF II - Cie/Parad (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -2749,7 +2757,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 4,
+        "currentMonth": 5,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
