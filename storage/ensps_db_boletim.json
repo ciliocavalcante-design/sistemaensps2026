@@ -1822,14 +1822,6 @@
             "customColor": null
           }
         ],
-        "2027-06-14": [
-          {
-            "id": "evt_provas2027_e36673cec417c3a0",
-            "text": "Av. Bimestral EM - 1º Dia (2ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-06-19": [
           {
             "id": "evt_2027_5fc7ed0adfe9ddd0",
@@ -2754,6 +2746,14 @@
           {
             "id": "evt_mxj05049_3r",
             "text": "Av. Bimestral EF II - Red/Gram/Filo (2ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-10": [
+          {
+            "id": "evt_mxj05jbr_3u",
+            "text": "Av. Bimestral EM - 1º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
