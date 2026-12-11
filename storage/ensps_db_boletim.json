@@ -1686,14 +1686,6 @@
             "customColor": null
           }
         ],
-        "2027-03-17": [
-          {
-            "id": "evt_mxiyi0q3_1g",
-            "text": "Av. Bim - EF Mat/Hist - EM Hum(1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-03-19": [
           {
             "id": "evt_2027_60e1bf281a25a628",
@@ -2712,6 +2704,14 @@
           {
             "id": "evt_mxiy811g_13",
             "text": "Av. Parcial 3º Ano - 1º Dia (1ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-03-24": [
+          {
+            "id": "evt_mxiyibps_1h",
+            "text": "Av. Bim - EF Mat/Hist - EM Hum(1ª Etapa)",
             "color": "green",
             "customColor": null
           }
