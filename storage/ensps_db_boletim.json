@@ -2718,7 +2718,15 @@
         ],
         "2027-03-23": [
           {
-            "id": "evt_mxiz0iaz_1m",
+            "id": "evt_mxiz0j43_1n",
+            "text": "Apresentação Semana de Artes",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-03-24": [
+          {
+            "id": "evt_mxiz0kdt_1o",
             "text": "Apresentação Semana de Artes",
             "color": "green",
             "customColor": null
