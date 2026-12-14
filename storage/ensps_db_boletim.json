@@ -2164,6 +2164,12 @@
             "text": "Av. Bimestral EF II - Mat/Hist (3ª Etapa)",
             "color": "green",
             "customColor": null
+          },
+          {
+            "id": "evt_2027_2em_bim3_1",
+            "text": "Av. Bimestral 2º Ano - 1º Dia (3ª Etapa) (Simulado)",
+            "color": "green",
+            "customColor": null
           }
         ],
         "2027-09-12": [
@@ -2178,6 +2184,12 @@
           {
             "id": "evt_provas2027_e2ccc9eacb7865d2",
             "text": "Av. Bimestral EF II - Geo/Ing (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_2em_bim3_2",
+            "text": "Av. Bimestral 2º Ano - 2º Dia (3ª Etapa) (Simulado)",
             "color": "green",
             "customColor": null
           }
@@ -2327,7 +2339,7 @@
         "2027-11-22": [
           {
             "id": "evt_provas2027_d728cfcd62f45c81",
-            "text": "Simulado 1º e 2º EM / Av. Bim 3º EM - 1º Dia (4ª Etapa)",
+            "text": "Av. Bimestral 1º e 2º Ano - 1º Dia (4ª Etapa) (Simulado) / Av. Bim 3º EM - 1º Dia (4ª Etapa)",
             "color": "green",
             "customColor": null
           },
@@ -2368,6 +2380,12 @@
             "text": "Av. Parcial - EF Geo/Ing/Quim - 1º EM Cie (3ª Etapa)",
             "color": "green",
             "customColor": null
+          },
+          {
+            "id": "evt_2027_2em_par3_2",
+            "text": "Av. Parcial 2º Ano - 2º Dia (3ª Etapa) (Simulado)",
+            "color": "green",
+            "customColor": null
           }
         ],
         "2027-08-18": [
@@ -2403,7 +2421,7 @@
           },
           {
             "id": "evt_mxn7z9l7_v",
-            "text": "Av. Parcial 3º Ano - 2º Dia (4ª Etapa) - VI SAS ENEM / Simulado 2º EM",
+            "text": "Av. Parcial 3º Ano - 2º Dia (4ª Etapa) - VI SAS ENEM",
             "color": "green",
             "customColor": null
           }
@@ -2425,7 +2443,7 @@
           },
           {
             "id": "evt_mx7zd7l3_6m",
-            "text": "Simulado 1º e 2º EM / Av. Bim 3º EM - 2º Dia (4ª Etapa)",
+            "text": "Av. Bimestral 1º e 2º Ano - 2º Dia (4ª Etapa) (Simulado) / Av. Bim 3º EM - 2º Dia (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2881,7 +2899,7 @@
         "2027-08-23": [
           {
             "id": "evt_provas2027_0334eea639f5e133",
-            "text": "Av. Parcial 3º Ano - 2º Dia (3ª Etapa) - IV SAS ENEM / Simulado 2º EM",
+            "text": "Av. Parcial 3º Ano - 2º Dia (3ª Etapa) - IV SAS ENEM",
             "color": "green",
             "customColor": null
           }
@@ -2889,7 +2907,7 @@
         "2027-09-10": [
           {
             "id": "evt_provas2027_sas_v_d1",
-            "text": "Av. Bim 3º Ano - 1º Dia (3ª Etapa) - V SAS ENEM / Simulado 2º EM",
+            "text": "Av. Bim 3º Ano - 1º Dia (3ª Etapa) - V SAS ENEM",
             "color": "green",
             "customColor": null
           }
@@ -2897,7 +2915,7 @@
         "2027-09-16": [
           {
             "id": "evt_provas2027_sas_v_d2",
-            "text": "Av. Bim 3º Ano - 2º Dia (3ª Etapa) - V SAS ENEM / Simulado 2º EM",
+            "text": "Av. Bim 3º Ano - 2º Dia (3ª Etapa) - V SAS ENEM",
             "color": "green",
             "customColor": null
           }
@@ -2905,7 +2923,7 @@
         "2027-10-14": [
           {
             "id": "evt_provas2027_sas_vi_d1",
-            "text": "Av. Parcial 3º Ano - 1º Dia (4ª Etapa) - VI SAS ENEM / Simulado 2º EM",
+            "text": "Av. Parcial 3º Ano - 1º Dia (4ª Etapa) - VI SAS ENEM",
             "color": "green",
             "customColor": null
           }
@@ -2921,7 +2939,7 @@
         "2027-08-12": [
           {
             "id": "evt_provas2027_9543a678dd593f01",
-            "text": "Av. Parcial 3º Ano - 1º Dia (3ª Etapa) - IV SAS ENEM / Simulado 2º EM",
+            "text": "Av. Parcial 3º Ano - 1º Dia (3ª Etapa) - IV SAS ENEM",
             "color": "green",
             "customColor": null
           }
@@ -2938,6 +2956,12 @@
           {
             "id": "evt_provas2027_31844649ba11bf4c",
             "text": "Av. Parcial - EF Gram/Filo - 1º EM Ling (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_2027_2em_par3_1",
+            "text": "Av. Parcial 2º Ano - 1º Dia (3ª Etapa) (Simulado)",
             "color": "green",
             "customColor": null
           }
@@ -3061,10 +3085,10 @@
         "2027-05": "Avaliações parciais EF II/EM concentradas nos dias 24, 25, 26 e 28/05. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nII SAS ENEM: 10 e 14/05.",
         "2027-06": "Aulas complementares em 02 e 09/06. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nQuadrilha em 19/06 (Registrar como Letivo). Férias de 24/06 a 25/07; retorno em 26/07.\nIII SAS ENEM: 02 e 11/06. Simulados bimestrais do 1º e 2º EM: 17 e 18/06.",
         "2027-07": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-08": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: simulados junto às avaliações do 3º EM (12 e 23/08); UECE em 26/08 como recuperação paralela do 3º EM.",
-        "2027-09": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: simulados nas mesmas datas do 3º EM (10 e 16/09).",
-        "2027-10": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: simulados nas mesmas datas do 3º EM (14 e 20/10).",
-        "2027-11": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nSimulados finais do 1º e 2º EM e bimestrais do 3º EM: 22 e 23/11. Segunda chamada: 24 e 25/11.",
+        "2027-08": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: avaliações parciais no formato de simulado, em 11 e 25/08 (quartas-feiras, aplicação durante a manhã). 3º EM: IV SAS ENEM em 12 e 23/08; UECE em 26/08 como recuperação paralela.",
+        "2027-09": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: avaliações bimestrais no formato de simulado, em 08 e 15/09 (quartas-feiras, aplicação durante a manhã). 3º EM: V SAS ENEM em 10 e 16/09. A nota da parcial da 4ª etapa do 6º EF ao 2º EM será atribuída pela Feira Científica.",
+        "2027-10": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nDo 6º EF ao 2º EM, a nota da parcial da 4ª etapa será atribuída pela Feira Científica, sem prova parcial. 3º EM: VI SAS ENEM em 14 e 20/10.",
+        "2027-11": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nAvaliações bimestrais finais do 1º e 2º EM (simulados) e do 3º EM: 22 e 23/11. Segunda chamada: 24 e 25/11.",
         "2027-12": "Aulas de recuperação nos dias 01, 02, 03, 06, 07, 08, 09, 10 e 13/12. Avaliações de recuperação: Ensino Médio em 14 e 15/12; Fundamental II em 16/12. Resultados em 17/12.",
         "2028-01": "Programação inicial de 2028, baseada em janeiro de 2027. Entrega de planos e roteiros do 1º bimestre em 13/01. Adaptação da Educação Infantil em 14/01. Início das aulas em 18/01."
       },
