@@ -3020,14 +3020,6 @@
             "customColor": null
           }
         ],
-        "2028-01-22": [
-          {
-            "id": "evt_2028_jan_22_1",
-            "text": "Boas-vindas ao aluno (Registrar como Letivo)",
-            "color": "yellow",
-            "customColor": null
-          }
-        ],
         "2028-01-03": [
           {
             "id": "evt_2028_jan_03_1",
@@ -3079,7 +3071,7 @@
       "comunicados": [],
       "settings": {
         "currentMonth": 12,
-        "currentSelectedEventColor": "green",
+        "currentSelectedEventColor": "yellow",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
         "printBorderOnly": false,
