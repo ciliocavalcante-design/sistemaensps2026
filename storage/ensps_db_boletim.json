@@ -2126,22 +2126,6 @@
             "customColor": null
           }
         ],
-        "2027-07-28": [
-          {
-            "id": "evt_provas2027_8c4a9b49c72d8655",
-            "text": "Av. Parcial EF II/1º EM - Redação (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-08-04": [
-          {
-            "id": "evt_provas2027_31844649ba11bf4c",
-            "text": "Av. Parcial - EF Gram/Filo - 1º EM Ling (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-08-14": [
           {
             "id": "evt_2027_9b83c4e53008d6a0",
@@ -2391,14 +2375,6 @@
             "id": "evt_mx7yzlha_1c",
             "text": "Av. Parcial - EF Mat/Hist - 1º EM Hum (3ª Etapa)",
             "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-08-11": [
-          {
-            "id": "evt_mx7zhh1d_9z",
-            "text": "Feriado: Dia do Estudante",
-            "color": "holiday",
             "customColor": null
           }
         ],
@@ -2902,14 +2878,6 @@
             "customColor": null
           }
         ],
-        "2027-08-13": [
-          {
-            "id": "evt_provas2027_9543a678dd593f01",
-            "text": "Av. Parcial 3º Ano - 1º Dia (3ª Etapa) - IV SAS ENEM / Simulado 2º EM",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-08-23": [
           {
             "id": "evt_provas2027_0334eea639f5e133",
@@ -2949,6 +2917,46 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-08-12": [
+          {
+            "id": "evt_provas2027_9543a678dd593f01",
+            "text": "Av. Parcial 3º Ano - 1º Dia (3ª Etapa) - IV SAS ENEM / Simulado 2º EM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-13": [
+          {
+            "id": "evt_mx7zhh1d_9z",
+            "text": "Feriado: Dia do Estudante",
+            "color": "holiday",
+            "customColor": null
+          }
+        ],
+        "2027-08-11": [
+          {
+            "id": "evt_provas2027_31844649ba11bf4c",
+            "text": "Av. Parcial - EF Gram/Filo - 1º EM Ling (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-04": [
+          {
+            "id": "evt_provas2027_8c4a9b49c72d8655",
+            "text": "Av. Parcial EF II/1º EM - Redação (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-07-28": [
+          {
+            "id": "evt_2027_complementares_0728",
+            "text": "Aulas complementares",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -2959,7 +2967,7 @@
         "2027-05": "Avaliações parciais EF II/EM concentradas nos dias 24, 25, 26 e 28/05. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nII SAS ENEM: 10 e 14/05.",
         "2027-06": "Aulas complementares em 02 e 09/06. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nQuadrilha em 19/06 (Registrar como Letivo). Férias de 24/06 a 25/07; retorno em 26/07.\nIII SAS ENEM: 02 e 11/06. Simulados bimestrais do 1º e 2º EM: 17 e 18/06.",
         "2027-07": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-08": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: simulados junto às avaliações do 3º EM (13 e 23/08); UECE em 26/08 como recuperação paralela do 3º EM.",
+        "2027-08": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: simulados junto às avaliações do 3º EM (12 e 23/08); UECE em 26/08 como recuperação paralela do 3º EM.",
         "2027-09": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: simulados nas mesmas datas do 3º EM (10 e 16/09).",
         "2027-10": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: simulados nas mesmas datas do 3º EM (14 e 20/10).",
         "2027-11": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nSimulados finais do 1º e 2º EM e bimestrais do 3º EM: 22 e 23/11. Segunda chamada: 24 e 25/11.",
