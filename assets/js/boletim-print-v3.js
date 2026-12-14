@@ -29,12 +29,18 @@
         .cell-inner { height: 20mm; padding: 1.1mm 1.4mm; overflow: hidden; }
         tr.sparse .cell-inner { height: 10mm; }
         td.weekend .daynum { color: #657181; }
-        .daynum { font-weight: bold; font-size: 12pt; line-height: 1.1; display: block; margin-bottom: .7mm; }
-        .markers { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .6mm; }
+        .day-head { display: flex; align-items: flex-start; gap: 1.2mm; margin-bottom: .7mm; min-height: 4.5mm; }
+        .daynum { font-weight: bold; font-size: 12pt; line-height: 1.1; flex: 0 0 auto; }
+        .markers { display: flex; flex-wrap: wrap; align-items: center; gap: .55mm; min-width: 0; }
+        .day-head .marker { font-size: 8pt; padding: .18mm .65mm; min-width: 3.9mm; }
         .marker { display: inline-block; min-width: 4mm; text-align: center; border: 1px solid; border-left-width: .8mm; border-radius: 1mm; padding: .25mm .8mm; font-size: 8.5pt; line-height: 1.15; font-weight: bold; color: #172b40; white-space: nowrap; }
-        body.flags-live .marker { color: #fff !important; background-color: var(--flag-color) !important; border-color: var(--flag-color) !important; border-left-width: 1px; }
+        body.flags-live .marker { color: #fff !important; background-color: var(--flag-color) !important; border-color: var(--flag-color) !important; border-left-width: 1px; text-shadow: 0 .4px .7px rgba(0,0,0,.5); }
+        body.flags-live .marker.flag-light { -webkit-text-stroke: .3px #26313b; paint-order: stroke fill; text-shadow: -.45px 0 #26313b, .45px 0 #26313b, 0 -.45px #26313b, 0 .45px #26313b; }
         .off { display: block; font-size: 8pt; color: #475569; margin: .4mm 0; }
-        .short { display: block; font-size: 8pt; margin-top: .6mm; line-height: 1.12; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .cell-events { display: flex; flex-direction: column; gap: .55mm; font-size: 8.2pt; line-height: 1.12; min-width: 0; }
+        .short { min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+        .cell-events.multiple .short { -webkit-line-clamp: 2; }
+        .cell-events.multiple .short + .short { border-top: 1px solid #e2e7ec; padding-top: .4mm; }
         .key { margin: 1.2mm 0 2mm; color: #45586b; font-size: 8pt; }
         h2 { font-size: 11pt; color: #163c65; border-bottom: 1px solid #a8b8c7; padding-bottom: .8mm; margin: 2mm 0 1.3mm; break-after: avoid; }
         .entries { columns: 2; column-gap: 4mm; }
@@ -108,14 +114,18 @@
         return { entries, byDay, nonSchool };
     }
 
-    // Ajusta somente cores claras para garantir contraste de texto branco (WCAG AA).
-    function vividFlagColor(hex) {
-        const valid = safeColor(hex, '#315e87').slice(1);
-        const full = valid.length === 3 ? valid.split('').map(c => c + c).join('') : valid;
-        let rgb = [0, 2, 4].map(i => parseInt(full.slice(i, i + 2), 16));
-        const luminance = values => values.map(v => { const x = v / 255; return x <= .04045 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }).reduce((sum, v, i) => sum + v * [.2126, .7152, .0722][i], 0);
-        while (1.05 / (luminance(rgb) + .05) < 4.5) rgb = rgb.map(v => Math.floor(v * .94));
-        return '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('');
+    // Usa a cor real do evento, sem misturar com branco ou escurecer a tonalidade.
+    const vividColors = {
+        green: '#19A84B', pink: '#EA3185', yellow: '#FFD000',
+        blue: '#087CFF', purple: '#7439CB', orange: '#FF7900',
+        holiday: '#E62C40', nonSchool: '#6C757D'
+    };
+    function lightFlag(hex) {
+        const clean = safeColor(hex, '#315e87').slice(1);
+        const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+        const rgb = [0,2,4].map(i => parseInt(full.slice(i,i+2),16)/255);
+        const lum = rgb.map(v => v <= .04045 ? v/12.92 : Math.pow((v+.055)/1.055,2.4)).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+        return 1.05/(lum+.05) < 4.5;
     }
 
     function marker(doc, entry, palette) {
@@ -123,7 +133,9 @@
         const colors = entry.color === 'custom'
             ? { border: entry.custom, bg: mixHexWithWhite(entry.custom, printColorIntensity) }
             : (Object.prototype.hasOwnProperty.call(palette, entry.color) ? palette[entry.color] : palette.green);
-        node.style.setProperty('--flag-color', vividFlagColor(colors.border));
+        const vivid = entry.color === 'custom' ? entry.custom : (Object.prototype.hasOwnProperty.call(vividColors, entry.color) ? vividColors[entry.color] : colors.border);
+        node.style.setProperty('--flag-color', vivid);
+        if (lightFlag(vivid)) node.classList.add('flag-light');
         node.style.borderColor = colors.border;
         node.style.backgroundColor = printBorderOnly ? '#ffffff' : colors.bg;
         return node;
@@ -163,19 +175,32 @@
             cell.append(inner);
             if (day < 1 || day > last) { cell.className = 'empty'; continue; }
             if (slot % 7 === 0 || slot % 7 === 6) cell.classList.add('weekend');
-            inner.append(el(doc, 'span', 'daynum', day));
+            const dayHead = el(doc, 'div', 'day-head');
+            dayHead.append(el(doc, 'span', 'daynum', day));
             const refs = byDay.get(day) || [];
             if (refs.some(e => e.color === 'holiday')) cell.style.borderBottom = '1mm solid #b52636';
-            if (nonSchool.has(day)) inner.append(el(doc, 'span', 'off', 'Não letivo'));
             if (refs.length) {
                 const markers = el(doc, 'div', 'markers');
                 for (const entry of refs) markers.append(marker(doc, entry, palette));
-                inner.append(markers);
-                if (!nonSchool.has(day) && refs.length === 1 && refs[0].label.length <= 36) {
-                    const short = el(doc, 'span', 'short', refs[0].label);
+                dayHead.append(markers);
+            }
+            inner.append(dayHead);
+            if (nonSchool.has(day)) inner.append(el(doc, 'span', 'off', 'Não letivo'));
+            if (refs.length) {
+                const texts = el(doc, 'div', refs.length > 1 ? 'cell-events multiple' : 'cell-events');
+                for (const entry of refs) {
+                    // Mostra texto mesmo em eventos extensos; a agenda conserva o texto original integral.
+                    const compact = entry.label
+                        .replace(/\s*\([1-4]ª Etapa\)/gi, '')
+                        .replace(/\(Registrar como Letivo\)/gi, '(Letivo)')
+                        .replace(/Avaliaç(ão|ões)/gi, 'Av.')
+                        .replace(/Bimestral/gi, 'Bim.');
+                    const short = el(doc, 'span', 'short', compact);
+                    short.title = entry.label;
                     if (boldEventText) short.style.fontWeight = 'bold';
-                    inner.append(short);
+                    texts.append(short);
                 }
+                inner.append(texts);
             }
         }
         // Só reduz a última semana se tiver até dois dias reais e nenhuma atividade.
@@ -206,13 +231,38 @@
         const notes = String(monthNotes[monthKey] || '');
         if (notes.trim()) page.append(el(doc, 'h2', '', 'Observações'), el(doc, 'p', 'notes', notes));
         const footer = el(doc, 'footer', 'foot');
-        footer.append(el(doc, 'span', '', 'Escola Nossa Senhora do Perpétuo Socorro'), el(doc, 'span', '', 'Mês ' + (index + 1) + ' de ' + total));
+        footer.append(el(doc, 'span', '', 'Escola Nossa Senhora do Perpétuo Socorro'));
         page.append(footer);
         return sheet;
     }
 
     // Mede cada folha na largura real do papel, reduzindo proporcionalmente apenas se necessário.
     // O limite de 278mm deixa folga para arredondamento do navegador na área útil A4 de 281mm.
+    function fitCellTexts(doc) {
+        doc.querySelectorAll('.cell-inner').forEach(cell => {
+            const text = cell.querySelector('.cell-events');
+            if (!text) return;
+            const style = doc.defaultView.getComputedStyle(cell);
+            // Mede a caixa em coordenadas do próprio elemento, antes do zoom da folha.
+            const available = cell.getBoundingClientRect().bottom - parseFloat(style.paddingBottom || 0) - text.getBoundingClientRect().top;
+            const room = Math.max(0, available);
+            let size = 8.2;
+            text.style.fontSize = size + 'pt';
+            const shorts = Array.from(text.querySelectorAll('.short'));
+            const clamp = shorts.length === 1 ? 5 : 2;
+            shorts.forEach(node => node.style.webkitLineClamp = String(clamp));
+            while ((text.getBoundingClientRect().height > room + .5 || shorts.some(node => node.scrollHeight > node.clientHeight + 1)) && size > 7.1) {
+                size -= .2;
+                text.style.fontSize = size + 'pt';
+            }
+            let lines = clamp;
+            while (text.getBoundingClientRect().height > room + .5 && lines > 1) {
+                lines--;
+                shorts.forEach(node => node.style.webkitLineClamp = String(lines));
+            }
+        });
+    }
+
     function fitSheets(doc, warning) {
         const gauge = el(doc, 'div');
         gauge.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;width:1px;height:278mm;';
@@ -220,8 +270,9 @@
         const limit = gauge.getBoundingClientRect().height;
         gauge.remove();
         let dense = 0;
+        doc.querySelectorAll('.sheet-content').forEach(content => { content.style.zoom = '1'; });
+        fitCellTexts(doc);
         doc.querySelectorAll('.sheet-content').forEach(content => {
-            content.style.zoom = '1';
             const natural = content.getBoundingClientRect().height;
             const factor = natural > limit ? Math.min(1, (limit - 2) / natural) : 1;
             if (factor < .85) dense++;
