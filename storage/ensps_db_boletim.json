@@ -3028,14 +3028,6 @@
             "customColor": null
           }
         ],
-        "2028-01-26": [
-          {
-            "id": "evt_2028_jan_26_1",
-            "text": "Av. Parcial EF II/EM - Redação (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2028-01-03": [
           {
             "id": "evt_2028_jan_03_1",
@@ -3086,7 +3078,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 9,
+        "currentMonth": 12,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
