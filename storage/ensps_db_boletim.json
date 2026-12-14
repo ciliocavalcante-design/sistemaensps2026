@@ -2145,7 +2145,7 @@
         "2027-09-01": [
           {
             "id": "evt_provas2027_6fa4ac77b1b0929b",
-            "text": "Av. Bimestral EF II - Red/Gram/Filo (3ª Etapa)",
+            "text": "Av. Bimestral - EF Red/Gram/Filo - 1º EM Ling (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2161,7 +2161,7 @@
         "2027-09-08": [
           {
             "id": "evt_provas2027_64a70ea042bf07ef",
-            "text": "Av. Bimestral EF II - Mat/Hist (3ª Etapa)",
+            "text": "Av. Bimestral - EF Mat/Hist - 1º EM Hum (3ª Etapa)",
             "color": "green",
             "customColor": null
           },
@@ -2183,7 +2183,7 @@
         "2027-09-15": [
           {
             "id": "evt_provas2027_e2ccc9eacb7865d2",
-            "text": "Av. Bimestral EF II - Geo/Ing (3ª Etapa)",
+            "text": "Av. Bimestral - EF Geo/Ing - 1º EM Cie (3ª Etapa)",
             "color": "green",
             "customColor": null
           },
@@ -2202,18 +2202,10 @@
             "customColor": null
           }
         ],
-        "2027-09-20": [
-          {
-            "id": "evt_provas2027_51d5efa06c4ffe37",
-            "text": "Av. Bimestral 1º Ano EM - 1º Dia (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-09-22": [
           {
             "id": "evt_provas2027_b30706e5f4fb8842",
-            "text": "Av. Bimestral EF II - Cie/Parad (3ª Etapa)",
+            "text": "Av. Bimestral - EF Cie/Parad - 1º EM Mat (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2366,40 +2358,16 @@
             "customColor": null
           }
         ],
-        "2027-08-27": [
+        "2027-08-25": [
           {
             "id": "evt_mx7yzi1q_18",
             "text": "Av. Parcial - EF Cie/Parad/Bio/Fis - 1º EM Mat (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-08-25": [
-          {
-            "id": "evt_mx7yzjl4_1a",
-            "text": "Av. Parcial - EF Geo/Ing/Quim - 1º EM Cie (3ª Etapa)",
             "color": "green",
             "customColor": null
           },
           {
             "id": "evt_2027_2em_par3_2",
             "text": "Av. Parcial 2º Ano - 2º Dia (3ª Etapa) (Simulado)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-08-18": [
-          {
-            "id": "evt_mx7yzlha_1c",
-            "text": "Av. Parcial - EF Mat/Hist - 1º EM Hum (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-09-24": [
-          {
-            "id": "evt_mx7z37c4_1u",
-            "text": "Av. Bimestral 1º Ano EM - 2º Dia (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2954,30 +2922,14 @@
         ],
         "2027-08-11": [
           {
-            "id": "evt_provas2027_31844649ba11bf4c",
-            "text": "Av. Parcial - EF Gram/Filo - 1º EM Ling (3ª Etapa)",
+            "id": "evt_mx7yzlha_1c",
+            "text": "Av. Parcial - EF Mat/Hist - 1º EM Hum (3ª Etapa)",
             "color": "green",
             "customColor": null
           },
           {
             "id": "evt_2027_2em_par3_1",
             "text": "Av. Parcial 2º Ano - 1º Dia (3ª Etapa) (Simulado)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-08-04": [
-          {
-            "id": "evt_provas2027_8c4a9b49c72d8655",
-            "text": "Av. Parcial EF II/1º EM - Redação (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-07-28": [
-          {
-            "id": "evt_2027_complementares_0728",
-            "text": "Aulas complementares",
             "color": "green",
             "customColor": null
           }
@@ -3075,6 +3027,30 @@
             "color": "yellow",
             "customColor": null
           }
+        ],
+        "2027-07-28": [
+          {
+            "id": "evt_provas2027_8c4a9b49c72d8655",
+            "text": "Av. Parcial EF II/1º EM - Redação (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-04": [
+          {
+            "id": "evt_provas2027_31844649ba11bf4c",
+            "text": "Av. Parcial - EF Gram/Filo - 1º EM Ling (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-18": [
+          {
+            "id": "evt_mx7yzjl4_1a",
+            "text": "Av. Parcial - EF Geo/Ing/Quim - 1º EM Cie (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -3084,9 +3060,9 @@
         "2027-04": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
         "2027-05": "Avaliações parciais EF II/EM concentradas nos dias 24, 25, 26 e 28/05. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nII SAS ENEM: 10 e 14/05.",
         "2027-06": "Aulas complementares em 02 e 09/06. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nQuadrilha em 19/06 (Registrar como Letivo). Férias de 24/06 a 25/07; retorno em 26/07.\nIII SAS ENEM: 02 e 11/06. Simulados bimestrais do 1º e 2º EM: 17 e 18/06.",
-        "2027-07": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-08": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: avaliações parciais no formato de simulado, em 11 e 25/08 (quartas-feiras, aplicação durante a manhã). 3º EM: IV SAS ENEM em 12 e 23/08; UECE em 26/08 como recuperação paralela.",
-        "2027-09": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: avaliações bimestrais no formato de simulado, em 08 e 15/09 (quartas-feiras, aplicação durante a manhã). 3º EM: V SAS ENEM em 10 e 16/09. A nota da parcial da 4ª etapa do 6º EF ao 2º EM será atribuída pela Feira Científica.",
+        "2027-07": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n28/07: avaliação parcial de Redação do EF II e 1º EM (3ª etapa).",
+        "2027-08": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: avaliações parciais no formato de simulado, em 11 e 25/08 (quartas-feiras, aplicação durante a manhã). 3º EM: IV SAS ENEM em 12 e 23/08; UECE em 26/08 como recuperação paralela.\nEF II e 1º EM: avaliações parciais em 04, 11, 18 e 25/08 (quartas-feiras).",
+        "2027-09": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: avaliações bimestrais no formato de simulado, em 08 e 15/09 (quartas-feiras, aplicação durante a manhã). 3º EM: V SAS ENEM em 10 e 16/09. A nota da parcial da 4ª etapa do 6º EF ao 2º EM será atribuída pela Feira Científica.\nEF II e 1º EM: avaliações bimestrais em 01, 08, 15 e 22/09 (quartas-feiras).",
         "2027-10": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nDo 6º EF ao 2º EM, a nota da parcial da 4ª etapa será atribuída pela Feira Científica, sem prova parcial. 3º EM: VI SAS ENEM em 14 e 20/10.",
         "2027-11": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nAvaliações bimestrais finais do 1º e 2º EM (simulados) e do 3º EM: 22 e 23/11. Segunda chamada: 24 e 25/11.",
         "2027-12": "Aulas de recuperação nos dias 01, 02, 03, 06, 07, 08, 09, 10 e 13/12. Avaliações de recuperação: Ensino Médio em 14 e 15/12; Fundamental II em 16/12. Resultados em 17/12.",
