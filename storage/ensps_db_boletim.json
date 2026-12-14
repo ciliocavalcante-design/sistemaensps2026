@@ -1569,7 +1569,7 @@
         "2027-01-23": [
           {
             "id": "evt_mx8v4mpw_11",
-            "text": "Boas-vindas ao aluno \"sábado letivo\"",
+            "text": "Boas-vindas ao aluno (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -1668,6 +1668,12 @@
             "text": "Av. Bim - EF Gram/Filo - EM Ling (1ª Etapa)",
             "color": "green",
             "customColor": null
+          },
+          {
+            "id": "evt_mxj0l9e4_4s",
+            "text": "Av. Bim 3º Ano - 1º Dia (1ª Etapa) - I SAS ENEM",
+            "color": "green",
+            "customColor": null
           }
         ],
         "2027-03-15": [
@@ -1705,7 +1711,7 @@
         "2027-04-03": [
           {
             "id": "evt_mxj0mqf5_4u",
-            "text": "Projeto Leitura e Arte \"sábado letivo\"",
+            "text": "Projeto Leitura e Arte (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -1737,7 +1743,7 @@
         "2027-04-10": [
           {
             "id": "evt_mxj0mv1m_4v",
-            "text": "Festa da Páscoa \"sábado letivo\"",
+            "text": "Festa da Páscoa (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -1777,7 +1783,7 @@
         "2027-05-08": [
           {
             "id": "evt_mxj00aq7_3g",
-            "text": "Infantil/Fund. I: Festa para as mães \"sábado letivo\"",
+            "text": "Infantil/Fund. I: Festa para as mães (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -1793,7 +1799,7 @@
         "2027-06-05": [
           {
             "id": "evt_mxj0r41v_52",
-            "text": "1º Simulado \"sábado letivo\"",
+            "text": "1º Simulado (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -1801,7 +1807,7 @@
         "2027-06-12": [
           {
             "id": "evt_mxj0r6qq_53",
-            "text": "Encerramento do Projeto Rainha/Rei do Milho \"sábado letivo\"",
+            "text": "Encerramento do Projeto Rainha/Rei do Milho (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -1809,7 +1815,7 @@
         "2027-06-19": [
           {
             "id": "evt_2027_5fc7ed0adfe9ddd0",
-            "text": "Quadrilha junina — Infantil/Fund. I \"sábado letivo\"",
+            "text": "Quadrilha junina — Infantil/Fund. I (Registrar como Letivo)",
             "color": "purple",
             "customColor": null
           }
@@ -2123,7 +2129,7 @@
         "2027-07-28": [
           {
             "id": "evt_provas2027_8c4a9b49c72d8655",
-            "text": "Av. Parcial EF II/EM - Redação (3ª Etapa)",
+            "text": "Av. Parcial EF II/1º EM - Redação (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2131,7 +2137,7 @@
         "2027-08-04": [
           {
             "id": "evt_provas2027_31844649ba11bf4c",
-            "text": "Av. Parcial - EF Gram/Filo - EM Ling (3ª Etapa)",
+            "text": "Av. Parcial - EF Gram/Filo - 1º EM Ling (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2139,7 +2145,7 @@
         "2027-08-14": [
           {
             "id": "evt_2027_9b83c4e53008d6a0",
-            "text": "Comemoração do Dia do Estudante \"sábado letivo\"",
+            "text": "Comemoração do Dia do Estudante (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -2149,22 +2155,6 @@
             "id": "evt_2027_2146297122b0f5ac",
             "text": "Feriado: Nossa Senhora da Assunção",
             "color": "holiday",
-            "customColor": null
-          }
-        ],
-        "2027-08-16": [
-          {
-            "id": "evt_provas2027_9543a678dd593f01",
-            "text": "Av. Parcial 3º Ano - 1º Dia (3ª Etapa) - IV SAS ENEM",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-08-23": [
-          {
-            "id": "evt_provas2027_0334eea639f5e133",
-            "text": "Av. Parcial 3º Ano - 2º Dia (3ª Etapa) - IV SAS ENEM",
-            "color": "green",
             "customColor": null
           }
         ],
@@ -2211,7 +2201,7 @@
         "2027-09-18": [
           {
             "id": "evt_2027_5563539a1428fb6f",
-            "text": "XXXII Olimpíada de Português \"sábado letivo\"",
+            "text": "XXXII Olimpíada de Português (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -2219,13 +2209,7 @@
         "2027-09-20": [
           {
             "id": "evt_provas2027_51d5efa06c4ffe37",
-            "text": "Av. Bimestral EM (1º e 2º Ano) - 1º Dia (3ª Etapa)",
-            "color": "green",
-            "customColor": null
-          },
-          {
-            "id": "evt_provas2027_sas_v_d2",
-            "text": "Av. Bim 3º Ano - 2º Dia (3ª Etapa) - V SAS ENEM",
+            "text": "Av. Bimestral 1º Ano EM - 1º Dia (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2241,7 +2225,7 @@
         "2027-09-25": [
           {
             "id": "evt_2027_f3eb1fb58df682aa",
-            "text": "XXXII Olimpíada de Matemática \"sábado letivo\"",
+            "text": "XXXII Olimpíada de Matemática (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -2303,7 +2287,7 @@
         "2027-10-27": [
           {
             "id": "evt_mx7z61fp_2l",
-            "text": "II Av. SAS Sistemática (6º EF ao 2º EM)",
+            "text": "II Av. SAS Sistemática (6º EF ao 1º EM)",
             "color": "pink",
             "customColor": null
           }
@@ -2311,7 +2295,7 @@
         "2027-10-30": [
           {
             "id": "evt_mx7z7jdz_31",
-            "text": "Premiação Anual \"sábado letivo\"",
+            "text": "Premiação Anual (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -2327,7 +2311,7 @@
         "2027-11-06": [
           {
             "id": "evt_mx7z886t_3i",
-            "text": "2º Simulado \"sábado letivo\"",
+            "text": "2º Simulado (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -2335,7 +2319,7 @@
         "2027-11-13": [
           {
             "id": "evt_mx7zdlkk_6q",
-            "text": "Noite de Autógrafos \"sábado letivo\"",
+            "text": "Noite de Autógrafos (Registrar como Letivo)",
             "color": "yellow",
             "customColor": null
           }
@@ -2359,7 +2343,7 @@
         "2027-11-22": [
           {
             "id": "evt_provas2027_d728cfcd62f45c81",
-            "text": "Av. Bimestral EM - 2º Dia (4ª Etapa)",
+            "text": "Simulado 1º e 2º EM / Av. Bim 3º EM - 1º Dia (4ª Etapa)",
             "color": "green",
             "customColor": null
           },
@@ -2389,7 +2373,7 @@
         "2027-08-27": [
           {
             "id": "evt_mx7yzi1q_18",
-            "text": "Av. Parcial - EF Cie/Parad/Bio/Fis - EM Mat (3ª Etapa)",
+            "text": "Av. Parcial - EF Cie/Parad/Bio/Fis - 1º EM Mat (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2397,7 +2381,7 @@
         "2027-08-25": [
           {
             "id": "evt_mx7yzjl4_1a",
-            "text": "Av. Parcial - EF Geo/Ing/Quim - EM Cie (3ª Etapa)",
+            "text": "Av. Parcial - EF Geo/Ing/Quim - 1º EM Cie (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2405,7 +2389,7 @@
         "2027-08-18": [
           {
             "id": "evt_mx7yzlha_1c",
-            "text": "Av. Parcial - EF Mat/Hist - EM Hum (3ª Etapa)",
+            "text": "Av. Parcial - EF Mat/Hist - 1º EM Hum (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2421,7 +2405,7 @@
         "2027-09-24": [
           {
             "id": "evt_mx7z37c4_1u",
-            "text": "Av. Bimestral EM (1º e 2º Ano) - 2º Dia (3ª Etapa)",
+            "text": "Av. Bimestral 1º Ano EM - 2º Dia (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2438,6 +2422,12 @@
           {
             "id": "evt_mx7z5r5x_2h",
             "text": "Aulas Complementares EF II",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_provas2027_sas_vi_d2",
+            "text": "Av. Parcial 3º Ano - 2º Dia (4ª Etapa) - VI SAS ENEM / Simulado 2º EM",
             "color": "green",
             "customColor": null
           }
@@ -2459,7 +2449,7 @@
           },
           {
             "id": "evt_mx7zd7l3_6m",
-            "text": "Av. Bimestral EM - 1º Dia (4ª Etapa)",
+            "text": "Simulado 1º e 2º EM / Av. Bim 3º EM - 2º Dia (4ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2615,7 +2605,7 @@
           },
           {
             "id": "evt_mxj07y61_4c",
-            "text": "Av. Bimestral EM - 2º Dia (2ª Etapa)",
+            "text": "Simulado 1º e 2º Ano EM - 2º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2629,7 +2619,7 @@
           },
           {
             "id": "evt_mxj0786z_45",
-            "text": "Av. Bimestral EM - 1º Dia (2ª Etapa)",
+            "text": "Simulado 1º e 2º Ano EM - 1º Dia (2ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -2698,78 +2688,6 @@
             "customColor": null
           }
         ],
-        "2027-03-18": [
-          {
-            "id": "evt_mxj0l9e4_4s",
-            "text": "Av. Bimestral 3º Ano- 1º Dia (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-03-22": [
-          {
-            "id": "evt_mxj0lm0z_4t",
-            "text": "Av. Bimestral 3º Ano - 2º Dia (1ª Etapa)",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-05-14": [
-          {
-            "id": "evt_mxj0va64_5d",
-            "text": "Av. Parcial 3º Ano - 1º Dia (2ª Etapa) - II SAS ENEM",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-05-20": [
-          {
-            "id": "evt_mxj0v5rq_5c",
-            "text": "Av. Parcial 3º Ano - 2º Dia (2ª Etapa) - II SAS ENEM",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-06-08": [
-          {
-            "id": "evt_mxj0tgqh_59",
-            "text": "Av. Bim 3º Ano - 1º Dia (2ª Etapa) - III SAS ENEM",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-06-14": [
-          {
-            "id": "evt_mxj0t79k_57",
-            "text": "Av. Bim 3º Ano - 2º Dia (2ª Etapa) - III SAS ENEM",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-09-13": [
-          {
-            "id": "evt_provas2027_sas_v_d1",
-            "text": "Av. Bim 3º Ano - 1º Dia (3ª Etapa) - V SAS ENEM",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-10-18": [
-          {
-            "id": "evt_provas2027_sas_vi_d1",
-            "text": "Av. Parcial 3º Ano - 1º Dia (4ª Etapa) - VI SAS ENEM",
-            "color": "green",
-            "customColor": null
-          }
-        ],
-        "2027-10-25": [
-          {
-            "id": "evt_provas2027_sas_vi_d2",
-            "text": "Av. Parcial 3º Ano - 2º Dia (4ª Etapa) - VI SAS ENEM",
-            "color": "green",
-            "customColor": null
-          }
-        ],
         "2027-05-24": [
           {
             "id": "evt_mxj01wx7_3i",
@@ -2814,6 +2732,12 @@
           {
             "id": "evt_2027_complementares_20270602",
             "text": "Aulas complementares",
+            "color": "green",
+            "customColor": null
+          },
+          {
+            "id": "evt_mxj0tgqh_59",
+            "text": "Av. Bim 3º Ano - 1º Dia (2ª Etapa) - III SAS ENEM",
             "color": "green",
             "customColor": null
           }
@@ -2945,20 +2869,100 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-03-18": [
+          {
+            "id": "evt_mxj0lm0z_4t",
+            "text": "Av. Bim 3º Ano - 2º Dia (1ª Etapa) - I SAS ENEM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-10": [
+          {
+            "id": "evt_mxj0va64_5d",
+            "text": "Av. Parcial 3º Ano - 1º Dia (2ª Etapa) - II SAS ENEM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-05-14": [
+          {
+            "id": "evt_mxj0v5rq_5c",
+            "text": "Av. Parcial 3º Ano - 2º Dia (2ª Etapa) - II SAS ENEM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-06-11": [
+          {
+            "id": "evt_mxj0t79k_57",
+            "text": "Av. Bim 3º Ano - 2º Dia (2ª Etapa) - III SAS ENEM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-13": [
+          {
+            "id": "evt_provas2027_9543a678dd593f01",
+            "text": "Av. Parcial 3º Ano - 1º Dia (3ª Etapa) - IV SAS ENEM / Simulado 2º EM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-23": [
+          {
+            "id": "evt_provas2027_0334eea639f5e133",
+            "text": "Av. Parcial 3º Ano - 2º Dia (3ª Etapa) - IV SAS ENEM / Simulado 2º EM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-10": [
+          {
+            "id": "evt_provas2027_sas_v_d1",
+            "text": "Av. Bim 3º Ano - 1º Dia (3ª Etapa) - V SAS ENEM / Simulado 2º EM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-09-16": [
+          {
+            "id": "evt_provas2027_sas_v_d2",
+            "text": "Av. Bim 3º Ano - 2º Dia (3ª Etapa) - V SAS ENEM / Simulado 2º EM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-10-14": [
+          {
+            "id": "evt_provas2027_sas_vi_d1",
+            "text": "Av. Parcial 3º Ano - 1º Dia (4ª Etapa) - VI SAS ENEM / Simulado 2º EM",
+            "color": "green",
+            "customColor": null
+          }
+        ],
+        "2027-08-26": [
+          {
+            "id": "evt_2027_uece_rec_paralela",
+            "text": "Simulado UECE - Recuperação Paralela (3º EM)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
-        "2027-02": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-03": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nA apresentação da Semana da Poesia em 25/03 coincide com a Data Magna; revisar esse evento.",
-        "2027-01": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nAdaptação da Educação Infantil: 14 e 15/01. Entrega do planejamento: 08/01.",
-        "2027-04": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-05": "Avaliações parciais EF II/EM concentradas nos dias 24, 25, 26 e 28/05. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-06": "Aulas complementares em 02 e 09/06. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nQuadrilha em 19/06, sábado letivo. Férias de 24/06 a 25/07; retorno em 26/07.",
-        "2027-07": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-08": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-09": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-10": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
-        "2027-11": "Avaliações do Fundamental II às quartas-feiras. Avaliações do Ensino Médio às segundas-feiras. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nEnsino Médio: 1º dia em 08/11 e 2º dia em 22/11, devido ao feriado de 15/11. Segunda chamada em 25/11.",
+        "2027-02": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
+        "2027-03": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nA apresentação da Semana da Poesia em 25/03 coincide com a Data Magna; revisar esse evento.\nI SAS ENEM: 10 e 18/03.",
+        "2027-01": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nAdaptação da Educação Infantil: 14 e 15/01. Entrega do planejamento: 08/01.",
+        "2027-04": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
+        "2027-05": "Avaliações parciais EF II/EM concentradas nos dias 24, 25, 26 e 28/05. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nII SAS ENEM: 10 e 14/05.",
+        "2027-06": "Aulas complementares em 02 e 09/06. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nQuadrilha em 19/06 (Registrar como Letivo). Férias de 24/06 a 25/07; retorno em 26/07.\nIII SAS ENEM: 02 e 11/06. Simulados bimestrais do 1º e 2º EM: 17 e 18/06.",
+        "2027-07": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.",
+        "2027-08": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: simulados junto às avaliações do 3º EM (13 e 23/08); UECE em 26/08 como recuperação paralela do 3º EM.",
+        "2027-09": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: simulados nas mesmas datas do 3º EM (10 e 16/09).",
+        "2027-10": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\n2º EM: simulados nas mesmas datas do 3º EM (14 e 20/10).",
+        "2027-11": "Avaliações conforme datas do calendário. Nas bimestrais do Fundamental II, Redação, Gramática e Filosofia estão agrupadas.\nSimulados finais do 1º e 2º EM e bimestrais do 3º EM: 22 e 23/11. Segunda chamada: 24 e 25/11.",
         "2027-12": "Aulas de recuperação nos dias 01, 02, 03, 06, 07, 08, 09, 10 e 13/12. Avaliações de recuperação: Ensino Médio em 14 e 15/12; Fundamental II em 16/12. Resultados em 17/12."
       },
       "comunicados": [],
