@@ -2145,7 +2145,7 @@
         "2027-09-01": [
           {
             "id": "evt_provas2027_6fa4ac77b1b0929b",
-            "text": "Av. Bimestral - EF Red/Gram/Filo - 1º EM Ling (3ª Etapa)",
+            "text": "Av. Bimestral - EF Gram/Filo - 1º EM Ling (3ª Etapa)",
             "color": "green",
             "customColor": null
           }
@@ -3057,6 +3057,14 @@
             "color": "green",
             "customColor": null
           }
+        ],
+        "2027-08-30": [
+          {
+            "id": "evt_2027_redacao_bim3_0830",
+            "text": "Av. Bim de Redação nas aulas da semana (3ª Etapa)",
+            "color": "green",
+            "customColor": null
+          }
         ]
       },
       "monthNotes": {
@@ -3067,8 +3075,8 @@
         "2027-05": "Avaliações parciais EF II/EM concentradas nos dias 24, 25, 26 e 28/05.\nII SAS ENEM: 10 e 14/05.\nApresentações culturais da Gincana Tudo Junto e Misturado no dia 07/05, às 18h30.\nAs avaliações parciais de Redação ocorrerão na semana de 17/05, no horário da aula da respectiva disciplina.",
         "2027-06": "Aulas complementares em 02 e 09/06.\nQuadrilha em 19/06 (Registrar como Letivo). Férias de 24/06 a 25/07; retorno em 26/07.\nIII SAS ENEM: 09 e 11/06. Simulados bimestrais do 1º e 2º EM: 17 e 18/06.\nRegistrar como letivo até o dia 22/06, inclusive.\nEm razão da Copa do Mundo Feminina, as férias coletivas foram antecipadas em uma semana.",
         "2027-07": "Avaliações conforme datas do calendário.\n28/07: avaliação parcial de Redação do EF II e 1º EM (3ª etapa).\nRetorno às aulas em 26/07, com início do 2º semestre e da 3ª etapa.\nA partir do 2º semestre, as avaliações do 2º ano do Ensino Médio passam a ser realizadas no formato de simulados estilo ENEM.",
-        "2027-08": "Avaliações conforme datas do calendário.\n2º EM: avaliações parciais no formato de simulado, em 18 e 25/08 (quartas-feiras, aplicação durante a manhã). 3º EM: IV SAS ENEM em 19 e 23/08; UECE em 27/08 como recuperação paralela.\nEF II e 1º EM: avaliações parciais em 04, 11, 18 e 25/08 (quartas-feiras).",
-        "2027-09": "Avaliações conforme datas do calendário.\n2º EM: avaliações bimestrais no formato de simulado, em 15 e 22/09 (quartas-feiras, aplicação durante a manhã). 3º EM: V SAS ENEM em 10 e 16/09. A nota da parcial da 4ª etapa do 6º EF ao 2º EM será atribuída pela Feira Científica.\nEF II e 1º EM: avaliações bimestrais em 01, 08, 15 e 22/09 (quartas-feiras).",
+        "2027-08": "Avaliações conforme datas do calendário.\n2º EM: avaliações parciais no formato de simulado, em 18 e 25/08 (quartas-feiras, aplicação durante a manhã). 3º EM: IV SAS ENEM em 19 e 23/08; UECE em 27/08 como recuperação paralela.\nEF II e 1º EM: avaliações parciais em 04, 11, 18 e 25/08 (quartas-feiras).\nAs avaliações bimestrais de Redação ocorrerão na semana de 30/08 a 03/09, no horário da aula da respectiva disciplina.",
+        "2027-09": "Avaliações conforme datas do calendário.\n2º EM: avaliações bimestrais no formato de simulado, em 15 e 22/09 (quartas-feiras, aplicação durante a manhã). 3º EM: V SAS ENEM em 10 e 16/09. A nota da parcial da 4ª etapa do 6º EF ao 2º EM será atribuída pela Feira Científica.\nEF II e 1º EM: avaliações bimestrais em 01, 08, 15 e 22/09 (quartas-feiras).\nAs avaliações bimestrais de Redação ocorrerão na semana de 30/08 a 03/09, no horário da aula da respectiva disciplina.",
         "2027-10": "Avaliações conforme datas do calendário.\nDo 6º EF ao 2º EM, a nota da parcial da 4ª etapa será atribuída pela Feira Científica, sem prova parcial. 3º EM: VI SAS ENEM em 14 e 20/10.",
         "2027-11": "Avaliações conforme datas do calendário.\nAvaliações bimestrais finais do 1º e 2º EM (simulados) e do 3º EM: 22 e 23/11. Segunda chamada: 24 e 25/11.\nRegistrar como letivo até o dia 25/11, inclusive.",
         "2027-12": "Aulas de recuperação nos dias 01, 02, 03, 06, 07, 08, 09, 10 e 13/12. Avaliações de recuperação: Ensino Médio em 14 e 15/12; Fundamental II em 16/12. Resultados em 17/12.",
