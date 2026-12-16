@@ -7,20 +7,21 @@
 
 /* Refinamento visual do piloto */
 body{background:#f3f6fa}header{padding:16px max(20px,calc((100vw - 1160px)/2))}header h1{margin:5px 0;font-size:clamp(22px,3vw,28px)}main{max-width:1160px;gap:12px;padding:18px}.panel{padding:14px 18px;border-radius:12px;box-shadow:none}.note{font-size:13px;padding:9px 12px;background:#fff9ec}.sticky{border:1px solid #d2e0ee;box-shadow:0 4px 12px #12345612}.status{font-size:13px}.grid{gap:16px}.grid textarea{min-height:64px}h2{font-size:19px}#list{gap:7px}#list details{padding:0 14px 12px;border-radius:10px;box-shadow:none;overflow:hidden;transition:border-color .15s,box-shadow .15s}#list details:not([open]){padding-bottom:0}#list details[open]{border:1px solid #78a9df;box-shadow:0 0 0 2px #dceafa,0 4px 14px #163e6810;background:#fff}#list summary{display:flex;align-items:center;gap:12px;list-style:none;padding:12px 14px;margin:0 -14px;color:#163e68;font-weight:500;min-height:48px}#list summary::-webkit-details-marker{display:none}#list summary::after{content:"+";color:#557a9e;font-weight:700;font-size:20px;line-height:1;margin-left:auto}#list details[open] summary{background:#e9f2fc;border-bottom:1px solid #c6dbef;margin-bottom:10px}#list details[open] summary::after{content:"−"}#list summary:focus-visible{outline:2px solid #175da5;outline-offset:-3px}#list summary:hover{background:#f0f6fc}.day-date{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;color:#102c50}.day-info{color:#51667d;font-size:13px}.day-amount{font-size:12px;background:#edf3fa;padding:4px 8px;border-radius:6px;white-space:nowrap;margin-left:auto}.field-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}.field-grid label{min-width:0}.field-grid label[data-field="notes"]{grid-column:1/-1}.field-grid textarea{display:block;margin-top:5px;min-height:65px}.field-grid label[data-field="classe"] textarea,.field-grid label[data-field="casa"] textarea{min-height:90px}.material-picker{background:#f5f8fc;border:1px solid #e0e8f1;border-radius:9px;margin-top:12px;padding:10px 12px}.material-picker label{margin:0}.material-picker select{margin-top:5px}.material-picker .actions{margin-top:8px}.material-picker button{font-size:13px;padding:8px 11px}footer{font-size:12px}.agenda{font-size:14px}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #3481ce;outline-offset:2px}@media(max-width:640px){main{padding:10px;gap:10px}.panel{padding:12px}.field-grid{grid-template-columns:1fr}.day-info{font-size:12px}.day-amount{display:none}#list summary{gap:8px}.day-date{font-size:13px}.sticky{position:static}.sticky button{font-size:13px;padding:9px 10px}}
- .lesson-controls{margin-top:10px;border-top:1px solid #d7e2ee;padding-top:8px}.lesson-controls details{padding:0 10px 10px!important;background:#f8fafc;border:1px solid #d7e2ee!important;box-shadow:none!important}.lesson-controls details:not([open]){padding-bottom:0!important}.lesson-controls summary{margin:0 -10px!important;font-size:13px!important;padding:10px!important;min-height:36px!important}.lesson-controls .muted{font-size:12px}.lesson-controls [hidden]{display:none!important}#progressText{gap:6px}#progressText .pill{font-size:12px}#pendingList:empty{display:none}#undoMove{font-size:12px}</style></head><body>
+ .lesson-controls{margin-top:10px;border-top:1px solid #d7e2ee;padding-top:8px}.lesson-controls details{padding:0 10px 10px!important;background:#f8fafc;border:1px solid #d7e2ee!important;box-shadow:none!important}.lesson-controls details:not([open]){padding-bottom:0!important}.lesson-controls summary{margin:0 -10px!important;font-size:13px!important;padding:10px!important;min-height:36px!important}.lesson-controls .muted{font-size:12px}.lesson-controls [hidden]{display:none!important}#progressText{gap:6px}#progressText .pill{font-size:12px}#pendingList:empty{display:none}#undoMove{font-size:12px}.sync-settings{box-shadow:none;border:0;padding:0}.sync-settings summary{font-size:14px}.sync-settings .pill{margin-left:8px}.sync-settings p{font-size:13px}.sync-settings button{font-size:13px}.sync-settings[open] summary{margin-bottom:8px}.sync-settings #syncStatus{margin-bottom:0}</style></head><body>
 <header><a href="/">← Sistema ENSPS</a><h1>Planejamentos · Professores</h1><div>ENSPS 2027 · Área de teste</div></header>
 <main>
-<div class="note"><strong>Modo de teste · Salvamento local.</strong> Sem sincronização. Não informe matrículas reais ou dados pessoais.</div>
+<div class="note"><strong>Modo de teste.</strong> Use apenas dados fictícios. A confirmação de gravação no servidor aparece separadamente da cópia local.</div>
 <section class="panel"><div class="row"><div class="grow"><h2>Matemática · 6º ano</h2><p>1ª etapa · 19/01 a 09/04/2027 · 5 tempos semanais</p><small>Professor de demonstração · Horário 2027</small></div><span class="pill">Planejamento sugerido</span></div>
 
 <div class="grid"><div><label for="parcial">Roteiro da parcial (17/02)</label><textarea id="parcial"></textarea></div><div><label for="bimestral">Roteiro da bimestral (17/03)</label><textarea id="bimestral"></textarea></div></div>
 <small>Roteiros sugeridos · envio das avaliações com 14 dias de antecedência.</small></section>
+<section class="panel" id="syncPanel"><details class="sync-settings"><summary>Sincronização com o servidor <span id="syncBadge" class="pill">Não conectado</span></summary><p class="muted">Conexão de teste da coordenação. A chave é usada somente nesta sessão; não informe a senha geral do sistema.</p><div class="row"><div class="grow"><label for="syncToken">Chave de teste do servidor</label><input id="syncToken" type="password" autocomplete="off" placeholder="Chave configurada no Cloudflare"></div><button id="syncConnect" class="secondary">Conectar</button><button id="syncDisconnect" class="secondary" disabled>Desconectar</button></div><div class="row actions"><button id="syncLoad" class="secondary" disabled>Carregar versão do servidor</button><button id="syncSend" class="secondary" disabled>Enviar cópia local</button><button id="syncBackup" class="secondary" disabled>Baixar cópia anterior</button></div><p id="syncStatus" class="muted" role="status" aria-live="polite">O planejamento continua disponível localmente.</p></details></section>
 <section class="panel sticky"><div class="row"><button id="save">Salvar planejamento e agenda</button><button id="pdf" class="secondary">Exportar PDF</button><button id="backup" class="secondary">Baixar cópia de segurança</button><span id="status" class="status" role="status" aria-live="polite"></span></div></section>
 <section class="panel"><div class="row"><label style="display:flex;align-items:center;gap:8px;margin:0;font-size:14px"><input id="intense" type="checkbox" checked style="width:auto;accent-color:#175da5"> Mais exercícios (Livro SAS, AS e Eureka)</label><span class="pill">Proporcional aos tempos de aula</span></div><small>Recalcula apenas sugestões não editadas. O conteúdo continua após as avaliações.</small></section>
 <section class="panel"><div class="row"><h2 class="grow">Encontros da etapa</h2><span id="count" class="pill"></span></div><label for="search">Buscar data ou conteúdo</label><input id="search" placeholder="Ex.: 25/01, revisão, numeração"><div class="row actions"><button id="open" class="secondary">Abrir todos</button><button id="close" class="secondary">Recolher todos</button></div></section>
 <section class="panel" id="progressPanel"><div class="row"><h2 class="grow">Acompanhamento da etapa</h2><button class="secondary" id="undoMove" disabled>Desfazer último remanejamento</button></div><div id="progressText" class="row"></div><div id="pendingList"></div></section>
 <div id="list"></div>
-<section class="panel"><h2>Agenda simplificada</h2><label for="agendaDate">Data do encontro</label><select id="agendaDate"></select><p class="agenda" id="agendaText"></p><div class="row"><button id="copy">Copiar agenda</button><button id="saveAgenda" class="secondary">Salvar agenda e planejamento</button></div><small>Prévia local · integração com a Agenda Escolar pendente.</small></section>
+<section class="panel"><h2>Agenda simplificada</h2><label for="agendaDate">Data do encontro</label><select id="agendaDate"></select><p class="agenda" id="agendaText"></p><div class="row"><button id="copy">Copiar agenda</button><button id="saveAgenda" class="secondary">Salvar agenda e planejamento</button></div><small>Prévia do planejamento · integração com a Agenda Escolar pendente.</small></section>
 </main><footer>ENSPS 2027 · Piloto de interface · Nenhum dado pessoal cadastrado</footer>
 <script>
 "use strict";
@@ -192,7 +193,77 @@ $("intense").addEventListener("change",()=>{
  render();$("search").dispatchEvent(new Event("input"));change();
 });
 $("parcial").addEventListener("input",()=>{data.parcial=$("parcial").value;change()});$("bimestral").addEventListener("input",()=>{data.bimestral=$("bimestral").value;change()});
-$("agendaDate").addEventListener("change",refreshAgenda);$("save").onclick=save;$("saveAgenda").onclick=save;
+$("agendaDate").addEventListener("change",refreshAgenda);
+const API="/api/planejamento-2027",SYNC_META=KEY+"-sync-meta",OUTBOX=KEY+"-sync-outbox",PREVIOUS=KEY+"-pre-sync-backup";
+let token="",serverVersion=null,remoteReady=false,busy=false;
+const syncText=(message,error=false)=>{$("syncStatus").textContent=message;$("syncStatus").classList.toggle("error",error)};
+function getStored(key){const raw=localStorage.getItem(key);return raw?JSON.parse(raw):null}
+function storeChecked(key,value){const raw=JSON.stringify(value);localStorage.setItem(key,raw);if(localStorage.getItem(key)!==raw)throw Error("Não foi possível confirmar a gravação local.")}
+function currentPayload(){const p=clone(data);delete p.version;delete p.updated;return p}
+function syncControls(){
+ const connected=!!token;
+ $("syncBadge").textContent=busy?"Conectando / enviando…":connected?(remoteReady?"Conectado · v"+serverVersion:"Revisão necessária"):"Não conectado";
+ $("syncConnect").disabled=busy;$("syncDisconnect").disabled=busy||!connected;
+ $("syncLoad").disabled=busy||!connected||!serverVersion;
+ $("syncSend").disabled=busy||!connected||!remoteReady;
+ try{$("syncBackup").disabled=!localStorage.getItem(PREVIOUS)}catch{$("syncBackup").disabled=true}
+}
+async function api(method="GET",body){
+ const response=await fetch(API,{method,cache:"no-store",credentials:"omit",headers:{"Authorization":"Bearer "+token,...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{})});
+ let out;try{out=await response.json()}catch{throw Error("API ainda não publicada ou indisponível.")}
+ if(!response.ok||!out.ok){const error=new Error(out.error==="SERVER_NOT_CONFIGURED"?"Banco ou chave ainda não configurados no Cloudflare.":out.error==="UNAUTHORIZED"?"Chave de teste inválida.":out.error==="VERSION_CONFLICT"?"Outra sessão gravou uma versão mais recente.":out.error==="DATABASE_UNAVAILABLE"?"Banco indisponível ou esquema ainda não aplicado.":"Servidor recusou a operação: "+(out.error||response.status));error.code=out.error;error.currentVersion=out.currentVersion;throw error}
+ return out
+}
+async function connectServer(){
+ if(busy)return;const entered=$("syncToken").value.trim();if(entered.length<32){syncText("Informe a chave de teste configurada no Cloudflare.",true);return}
+ token=entered;$("syncToken").value="";remoteReady=false;busy=true;syncControls();
+ try{const out=await api();serverVersion=out.version;const meta=getStored(SYNC_META),queued=getStored(OUTBOX);
+ remoteReady=serverVersion===0||meta?.version===serverVersion||!!queued;
+ syncText(queued?"Existe um envio pendente. Use Enviar cópia local para retomar sem duplicar.":remoteReady?"Servidor conectado. A próxima gravação poderá sincronizar.":"Existe uma versão no servidor. Carregue-a antes de enviar, preservando uma cópia do trabalho local.");
+ }catch(e){token="";serverVersion=null;syncText(e.message,true)}finally{busy=false;syncControls()}
+}
+function disconnectServer(){token="";serverVersion=null;remoteReady=false;$("syncToken").value="";syncText("Desconectado. O planejamento e a fila local foram preservados.");syncControls()}
+async function loadServer(){
+ if(busy||!token)return;
+ if(!window.confirm("Carregar o planejamento do servidor? Uma cópia do planejamento atual será preservada neste navegador antes da substituição."))return;
+ busy=true;syncControls();const old=clone(data),oldDirty=dirty;
+ try{
+  const out=await api();
+  if(!out.plan||!Number.isSafeInteger(out.version)||out.version<1||!Array.isArray(out.plan.rows)||out.plan.rows.length!==old.rows.length||out.plan.rows.some((row,i)=>row.id!==old.rows[i].id))throw Error("Versão remota incompatível com este piloto.");
+  storeChecked(PREVIOUS,{plan:old,outbox:getStored(OUTBOX),savedAt:new Date().toISOString()});
+  data={...clone(out.plan),version:baseVersion,updated:old.updated};
+  dirty=true;if(!save()){data=old;dirty=oldDirty;throw Error("A versão remota não substituiu a cópia local: falha de salvamento.")}
+  // Only after local persistence; the previous copy includes any old outbox.
+  storeChecked(SYNC_META,{version:out.version});localStorage.removeItem(OUTBOX);serverVersion=out.version;remoteReady=true;render();
+  syncText("Versão "+out.version+" carregada e salva neste navegador. Cópia anterior preservada.");
+ }catch(e){remoteReady=false;syncText(e.message,true)}finally{busy=false;syncControls()}
+}
+async function sendServer(){
+ if(busy||!token||!remoteReady)return;
+ // Never send a draft that could not first be safely saved locally.
+ if(!save()){syncText("Envio suspenso: a cópia local não foi confirmada.",true);return}
+ busy=true;syncControls();
+ const payload=currentPayload();
+ try{
+  let queued=getStored(OUTBOX);
+  // Replay an unconfirmed operation before submitting a new snapshot.
+  for(let attempts=0;attempts<2;attempts++){
+   if(!queued){queued={expectedVersion:serverVersion,operationId:crypto.randomUUID(),plan:payload};storeChecked(OUTBOX,queued)}
+   const result=await api("PUT",queued);
+   if(!Number.isSafeInteger(result.version)||result.version!==queued.expectedVersion+1)throw Error("Confirmação do servidor inconsistente.");
+   serverVersion=result.version;storeChecked(SYNC_META,{version:serverVersion});localStorage.removeItem(OUTBOX);
+   if(eq(queued.plan,payload)){syncText("Salvo no servidor · versão "+serverVersion+(dirty||!eq(payload,currentPayload())?" · há novas alterações locais.":""));break}
+   queued=null;
+  }
+ }catch(e){
+  if(["VERSION_CONFLICT","OPERATION_MISMATCH"].includes(e.code)){remoteReady=false;if(Number.isSafeInteger(e.currentVersion))serverVersion=e.currentVersion;syncText("Conflito de versões. Sua cópia e a fila foram preservadas. Carregue a versão do servidor após revisar o backup.",true)}
+  else syncText("Cópia local salva. Envio não confirmado; tente novamente. "+e.message,true)
+ }finally{busy=false;syncControls()}
+}
+function saveAndSync(){if(token&&remoteReady&&!busy)return sendServer();const ok=save();if(ok&&token&&!remoteReady)syncText("Salvo localmente. Resolva a versão remota antes de sincronizar.",true);return ok}
+$("syncConnect").onclick=connectServer;$("syncDisconnect").onclick=disconnectServer;$("syncLoad").onclick=loadServer;$("syncSend").onclick=sendServer;
+$("syncBackup").onclick=()=>{try{const p=getStored(PREVIOUS);if(!p)return;const url=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:"application/json"}));const a=el("a");a.href=url;a.download="ENSPS_2027_copia_anterior_sincronizacao.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}catch(e){syncText(e.message,true)}};
+$("save").onclick=saveAndSync;$("saveAgenda").onclick=saveAndSync;syncControls();
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("agendaText").textContent);status("Agenda copiada")}catch{status("Não foi possível copiar automaticamente; selecione o texto da agenda.",true)}};
 $("search").oninput=()=>{const q=$("search").value.toLocaleLowerCase("pt-BR");for(const d of $("list").children){const r=data.rows.find(r=>r.id===d.dataset.id);d.hidden=!(br(r.date)+" "+r.content+" "+r.type).toLocaleLowerCase("pt-BR").includes(q)}};
 $("open").onclick=()=>{for(const d of $("list").children)if(!d.hidden)d.open=true};$("close").onclick=()=>{for(const d of $("list").children)d.open=false};
