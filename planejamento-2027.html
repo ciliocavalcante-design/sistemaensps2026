@@ -7,7 +7,7 @@
 
 /* Refinamento visual do piloto */
 body{background:#f3f6fa}header{padding:16px max(20px,calc((100vw - 1160px)/2))}header h1{margin:5px 0;font-size:clamp(22px,3vw,28px)}main{max-width:1160px;gap:12px;padding:18px}.panel{padding:14px 18px;border-radius:12px;box-shadow:none}.note{font-size:13px;padding:9px 12px;background:#fff9ec}.sticky{border:1px solid #d2e0ee;box-shadow:0 4px 12px #12345612}.status{font-size:13px}.grid{gap:16px}.grid textarea{min-height:64px}h2{font-size:19px}#list{gap:7px}#list details{padding:0 14px 12px;border-radius:10px;box-shadow:none;overflow:hidden;transition:border-color .15s,box-shadow .15s}#list details:not([open]){padding-bottom:0}#list details[open]{border:1px solid #78a9df;box-shadow:0 0 0 2px #dceafa,0 4px 14px #163e6810;background:#fff}#list summary{display:flex;align-items:center;gap:12px;list-style:none;padding:12px 14px;margin:0 -14px;color:#163e68;font-weight:500;min-height:48px}#list summary::-webkit-details-marker{display:none}#list summary::after{content:"+";color:#557a9e;font-weight:700;font-size:20px;line-height:1;margin-left:auto}#list details[open] summary{background:#e9f2fc;border-bottom:1px solid #c6dbef;margin-bottom:10px}#list details[open] summary::after{content:"−"}#list summary:focus-visible{outline:2px solid #175da5;outline-offset:-3px}#list summary:hover{background:#f0f6fc}.day-date{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;color:#102c50}.day-info{color:#51667d;font-size:13px}.day-amount{font-size:12px;background:#edf3fa;padding:4px 8px;border-radius:6px;white-space:nowrap;margin-left:auto}.field-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}.field-grid label{min-width:0}.field-grid label[data-field="notes"]{grid-column:1/-1}.field-grid textarea{display:block;margin-top:5px;min-height:65px}.field-grid label[data-field="classe"] textarea,.field-grid label[data-field="casa"] textarea{min-height:90px}.material-picker{background:#f5f8fc;border:1px solid #e0e8f1;border-radius:9px;margin-top:12px;padding:10px 12px}.material-picker label{margin:0}.material-picker select{margin-top:5px}.material-picker .actions{margin-top:8px}.material-picker button{font-size:13px;padding:8px 11px}footer{font-size:12px}.agenda{font-size:14px}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #3481ce;outline-offset:2px}@media(max-width:640px){main{padding:10px;gap:10px}.panel{padding:12px}.field-grid{grid-template-columns:1fr}.day-info{font-size:12px}.day-amount{display:none}#list summary{gap:8px}.day-date{font-size:13px}.sticky{position:static}.sticky button{font-size:13px;padding:9px 10px}}
-</style></head><body>
+ .lesson-controls{margin-top:10px;border-top:1px solid #d7e2ee;padding-top:8px}.lesson-controls details{padding:0 10px 10px!important;background:#f8fafc;border:1px solid #d7e2ee!important;box-shadow:none!important}.lesson-controls details:not([open]){padding-bottom:0!important}.lesson-controls summary{margin:0 -10px!important;font-size:13px!important;padding:10px!important;min-height:36px!important}.lesson-controls .muted{font-size:12px}.lesson-controls [hidden]{display:none!important}#progressText{gap:6px}#progressText .pill{font-size:12px}#pendingList:empty{display:none}#undoMove{font-size:12px}</style></head><body>
 <header><a href="/">← Sistema ENSPS</a><h1>Planejamentos · Professores</h1><div>ENSPS 2027 · Área de teste</div></header>
 <main>
 <div class="note"><strong>Modo de teste · Salvamento local.</strong> Sem sincronização. Não informe matrículas reais ou dados pessoais.</div>
@@ -18,6 +18,7 @@ body{background:#f3f6fa}header{padding:16px max(20px,calc((100vw - 1160px)/2))}h
 <section class="panel sticky"><div class="row"><button id="save">Salvar planejamento e agenda</button><button id="pdf" class="secondary">Exportar PDF</button><button id="backup" class="secondary">Baixar cópia de segurança</button><span id="status" class="status" role="status" aria-live="polite"></span></div></section>
 <section class="panel"><div class="row"><label style="display:flex;align-items:center;gap:8px;margin:0;font-size:14px"><input id="intense" type="checkbox" checked style="width:auto;accent-color:#175da5"> Mais exercícios (Livro SAS, AS e Eureka)</label><span class="pill">Proporcional aos tempos de aula</span></div><small>Recalcula apenas sugestões não editadas. O conteúdo continua após as avaliações.</small></section>
 <section class="panel"><div class="row"><h2 class="grow">Encontros da etapa</h2><span id="count" class="pill"></span></div><label for="search">Buscar data ou conteúdo</label><input id="search" placeholder="Ex.: 25/01, revisão, numeração"><div class="row actions"><button id="open" class="secondary">Abrir todos</button><button id="close" class="secondary">Recolher todos</button></div></section>
+<section class="panel" id="progressPanel"><div class="row"><h2 class="grow">Acompanhamento da etapa</h2><button class="secondary" id="undoMove" disabled>Desfazer último remanejamento</button></div><div id="progressText" class="row"></div><div id="pendingList"></div></section>
 <div id="list"></div>
 <section class="panel"><h2>Agenda simplificada</h2><label for="agendaDate">Data do encontro</label><select id="agendaDate"></select><p class="agenda" id="agendaText"></p><div class="row"><button id="copy">Copiar agenda</button><button id="saveAgenda" class="secondary">Salvar agenda e planejamento</button></div><small>Prévia local · integração com a Agenda Escolar pendente.</small></section>
 </main><footer>ENSPS 2027 · Piloto de interface · Nenhum dado pessoal cadastrado</footer>
@@ -102,14 +103,74 @@ try{
   baseVersion=old.version;
  }else status("Proposta inicial, ainda não salva");
 }catch(e){blocked=true;status("Não foi possível recuperar a cópia local. Não será sobrescrita.",true)}
-function agenda(r){return "Disciplina: Matemática\nConteúdo: "+r.content+"\nClasse: "+r.classe+"\nCasa: "+r.casa}
-function refreshAgenda(){const r=data.rows.find(r=>r.id===$("agendaDate").value);$("agendaText").textContent=r?agenda(r):""}
+const situations={prevista:"Prevista",realizada:"Realizada",revisao:"Revisão adicional",falta:"Professor ausente",cancelada:"Não realizada",substituicao:"Substituição",parcial:"Conteúdo parcial"};
+const modes={normal:"Agenda normal",atividade:"Somente atividade orientada",pendente:"Agenda pendente"};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const validTarget=(r,source)=>r.id!==source&&r.n>0&&r.type==="Conteúdo"&&(!r.situation||["prevista","parcial"].includes(r.situation));
+function pendingOf(plan){return plan.pending||[]}
+function opSnapshot(plan,ids){return {rows:plan.rows.filter(r=>ids.includes(r.id)).map(clone),pending:clone(pendingOf(plan))}}
+function recordOp(plan,before,ids){plan.undoMove={before,after:opSnapshot(plan,ids),ids};}
+function appendPayload(target,payload,source){for(const k of ["content","method","classe","casa"]){const value=payload[k];if(value)target[k]=[target[k],"Remanejado de "+br(source)+": "+value].filter(Boolean).join("\n")}target.notes=[target.notes,"Conteúdo integrado de "+br(source)+"; conferir carga e roteiro."].filter(Boolean).join("\n");target.manual=true}
+function applyLesson(plan,id,situation,mode,destination,remaining){
+ const r=plan.rows.find(x=>x.id===id);
+ if(!r||r.n<=0||!situations[situation]||!modes[mode])throw Error("Encontro indisponível.");
+ const target=destination&&!["keep","pending"].includes(destination)?plan.rows.find(x=>x.id===destination):null;
+ if(destination&&!["keep","pending"].includes(destination)&&(!target||!validTarget(target,id)))throw Error("Selecione uma aula de conteúdo disponível.");
+ if(r.situation&&r.situation!=="prevista"&&destination!=="keep")throw Error("Aula já tratada. Desfaça o remanejamento anterior ou use os conteúdos pendentes.");
+ if(situation==="parcial"&&destination!=="keep"&&!remaining.trim())throw Error("Descreva a parte que ainda falta.");
+ const ids=target?[id,target.id]:[id],before=opSnapshot(plan,ids);
+ const original=clone(r);r.situation=situation;r.agendaMode=mode;r.manual=true;
+ if(destination!=="keep"){
+  const payload=situation==="parcial"?{content:remaining.trim(),method:"",classe:"",casa:""}:Object.fromEntries(["content","method","classe","casa"].map(k=>[k,original[k]]));
+  if(!payload.content?.trim())throw Error("Não há conteúdo para remanejar.");
+  if(target)appendPayload(target,payload,id);
+  else {plan.pending=[...pendingOf(plan),{id:id+"-"+Date.now(),source:id,payload}]}
+  if(situation!=="parcial"){
+   r.content=situation==="revisao"?"Revisão dos conteúdos ministrados":situations[situation];
+   r.method=situation==="revisao"?"Resolução orientada e revisão de dificuldades.":"";
+   r.classe=mode==="atividade"?original.classe:"";
+   r.casa=mode==="atividade"?original.casa:"";
+  }
+  r.notes=[r.notes,(situation==="parcial"?"Parte pendente: "+remaining.trim()+". ":"")+(target?"Remanejado para "+br(target.date):"Conteúdo guardado como pendente")].filter(Boolean).join("\n");
+ }
+ recordOp(plan,before,ids);
+}
+function resolvePending(plan,pid,targetId){
+ const p=pendingOf(plan).find(x=>x.id===pid),target=plan.rows.find(x=>x.id===targetId);
+ if(!p||!target||!validTarget(target,p.source))throw Error("Selecione uma aula disponível.");
+ const ids=[targetId],before=opSnapshot(plan,ids);appendPayload(target,p.payload,p.source);plan.pending=pendingOf(plan).filter(x=>x.id!==pid);recordOp(plan,before,ids)
+}
+function undoLast(plan){const u=plan.undoMove;if(!u)return false;if(!eq(opSnapshot(plan,u.ids),u.after))throw Error("As aulas envolvidas foram editadas depois do remanejamento. Desfazer apagaria essas edições.");for(const old of u.before.rows){const i=plan.rows.findIndex(r=>r.id===old.id);plan.rows[i]=clone(old)}plan.pending=clone(u.before.pending);delete plan.undoMove;return true}
+function agenda(r){if(r.agendaMode==="pendente")return "Agenda pendente — não disponibilizada.";return "Disciplina: Matemática\nConteúdo: "+(r.agendaMode==="atividade"?"Atividade orientada":r.content)+"\nClasse: "+r.classe+"\nCasa: "+r.casa}
+function refreshAgenda(){const r=data.rows.find(r=>r.id===$("agendaDate").value);$("agendaText").textContent=r?agenda(r):"";$("copy").disabled=!r||r.agendaMode==="pendente"}
 function change(){dirty=true;status("Alterações ainda não salvas");refreshAgenda()}
 function save(){try{if(blocked)throw Error("Cópia local indisponível");const current=read();if((current?.version||0)!==baseVersion)throw Error("Outra aba salvou uma versão mais recente. Baixe sua cópia antes de recarregar.");const next={...data,version:baseVersion+1,updated:new Date().toISOString()};localStorage.setItem(KEY,JSON.stringify(next));const verify=read();if(verify?.version!==next.version)throw Error("Falha na verificação");data.version=next.version;data.updated=next.updated;baseVersion=next.version;dirty=false;status("Salvo neste navegador às "+new Date().toLocaleTimeString("pt-BR"));return true}catch(e){status("Não salvo: "+e.message,true);return false}}
 function el(tag,txt){const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;return x}
 function btn(txt,fn){const x=el("button",txt);x.type="button";x.className="secondary";x.addEventListener("click",fn);return x}
+function rerenderAt(id){render();const item=[...$("list").children].find(x=>x.dataset.id===id);if(item)item.open=true;$("agendaDate").value=id;refreshAgenda();$("search").dispatchEvent(new Event("input"));change()}
+function choice(entries,selected){const sel=el("select");for(const [value,label] of entries){const o=el("option",label);o.value=value;sel.append(o)}sel.value=selected;return sel}
+function labeled(label,control){const l=el("label",label);l.append(control);return l}
+function renderProgress(){
+ const root=$("progressText");root.replaceChildren();
+ const eligible=data.rows.filter(r=>r.n>0);
+ for(const [label,value] of [["Encontros previstos",eligible.length],["Realizados",eligible.filter(r=>r.situation==="realizada").length],["Aulas alteradas",eligible.filter(r=>r.situation&&!["prevista","realizada"].includes(r.situation)).length],["Conteúdos pendentes",pendingOf(data).length],["Agendas pendentes",data.rows.filter(r=>r.agendaMode==="pendente").length]]){const x=el("span",label+": "+value);x.className="pill";root.append(x)}
+ $("undoMove").disabled=!data.undoMove;
+ const list=$("pendingList");list.replaceChildren();
+ for(const p of pendingOf(data)){const box=el("div");box.className="material-picker";box.append(el("strong","Pendente de "+br(p.source)),el("p",p.payload.content));const targets=data.rows.filter(r=>validTarget(r,p.source));const sel=choice([["","Escolher encontro"],...targets.map(r=>[r.id,br(r.date)+" · "+r.content.slice(0,65)])],"");box.append(labeled("Integrar conteúdo a",sel),btn("Remanejar",()=>{try{if(!sel.value)throw Error("Escolha um encontro.");if(!window.confirm("Integrar o conteúdo pendente à aula de "+br(sel.value)+" sem apagar o plano existente?"))return;resolvePending(data,p.id,sel.value);rerenderAt(sel.value)}catch(e){status(e.message,true)}}));list.append(box)}
+}
+function lessonControls(r){
+ const wrap=el("div");wrap.className="lesson-controls";const title=el("summary","Gerenciar aula e remanejamentos");const inner=el("details");inner.append(title);
+ const grid=el("div");grid.className="field-grid";
+ const sit=choice(Object.entries(situations),r.situation||"prevista"),mode=choice(Object.entries(modes),r.agendaMode||"normal"),dest=choice([["keep","Manter conteúdo na data"],["pending","Guardar como pendente"],...data.rows.filter(t=>validTarget(t,r.id)).map(t=>[t.id,br(t.date)+" · "+(t.date<r.date?"Anterior":"Seguinte")+" · "+t.content.slice(0,55)])],"keep");
+ const remainder=el("textarea");remainder.placeholder="Descreva apenas o trecho não concluído";const rl=labeled("Conteúdo restante",remainder);rl.hidden=true;
+ grid.append(labeled("Situação da aula",sit),labeled("Publicação da agenda",mode),labeled("Destino do conteúdo",dest),rl);
+ const preview=el("p");preview.className="muted";function refresh(){rl.hidden=sit.value!=="parcial";const movable=["revisao","falta","cancelada","parcial","substituicao"].includes(sit.value);dest.disabled=!movable;if(!movable)dest.value="keep";preview.textContent=dest.value==="keep"?"O conteúdo original permanece.":dest.value==="pending"?"O conteúdo será guardado para remanejamento.":"Integração à aula de "+br(dest.value)+". Verifique a carga horária."}
+ sit.onchange=()=>{if(["falta","cancelada"].includes(sit.value))mode.value="pendente";if(["falta","cancelada","revisao","parcial"].includes(sit.value))dest.value="pending";refresh()};dest.onchange=refresh;refresh();
+ inner.append(grid,preview,btn("Aplicar ajuste",()=>{try{if(!window.confirm("Aplicar este ajuste ao planejamento?"))return;applyLesson(data,r.id,sit.value,mode.value,dest.value,remainder.value);rerenderAt(r.id)}catch(e){status(e.message,true)}}));wrap.append(inner);return wrap
+}
 function makeRow(r){
- const d=el("details");d.dataset.id=r.id;const sum=el("summary"),date=el("span",br(r.date)),info=el("span",r.time+" · "+r.type),amount=el("span",r.n?r.n+(r.n===1?" aula":" aulas"):"");date.className="day-date";info.className="day-info";amount.className="day-amount";if(r.manual)amount.textContent+=(r.n?" · ":"")+"Editado";sum.append(date,info,amount);d.append(sum);
+ const d=el("details");d.dataset.id=r.id;const sum=el("summary"),date=el("span",br(r.date)),info=el("span",r.time+" · "+r.type),amount=el("span",r.n?r.n+(r.n===1?" aula":" aulas"):"");date.className="day-date";info.className="day-info";amount.className="day-amount";if(r.manual)amount.textContent+=(r.n?" · ":"")+"Editado";if(r.situation&&r.situation!=="prevista")info.textContent+=" · "+situations[r.situation];if(r.agendaMode==="pendente")info.textContent+=" · Agenda pendente";sum.append(date,info,amount);d.append(sum);
  if(r.type==="Pendente"||r.type.startsWith("Avaliação")){const meta=el("p",r.type==="Pendente"?"Disponibilidade a confirmar.":"Evento do calendário.");meta.className="muted";d.append(meta)}
  const picker=el("select");["Selecionar capítulo de referência",...chapters.slice(1)].forEach((v,i)=>{const o=el("option",v);o.value=String(i);picker.append(o)});picker.value=String(r.chapter||0);const lab=el("label","Capítulo para consultar atividades");lab.append(picker);d.append(lab);
  const boxes={},fieldGrid=el("div");fieldGrid.className="field-grid";for(const [k,label] of fields){const l=el("label",label),ta=el("textarea");l.dataset.field=k;ta.value=r[k]||"";ta.addEventListener("input",()=>{r[k]=ta.value;r.manual=true;change()});l.append(ta);fieldGrid.append(l);boxes[k]=ta}d.append(fieldGrid)
@@ -118,9 +179,10 @@ function makeRow(r){
  picker.addEventListener("change",()=>{r.manual=true;r.chapter=Number(picker.value);if(r.chapter&&r.n>0){r.content=chapters[r.chapter];boxes.content.value=r.content}fill();change()});fill();
  const bar=el("div");bar.className="row actions";
  for(const k of ["classe","casa"]){bar.append(btn("Adicionar à "+k,()=>{if(!opts.value)return;r[k]=[r[k],opts.value].filter(Boolean).join("; ");boxes[k].value=r[k];r.manual=true;change()}))}
- bar.append(btn("Ver na agenda",()=>{$("agendaDate").value=r.id;refreshAgenda();$("agendaDate").scrollIntoView({block:"center",behavior:"smooth"})}));material.append(bar);d.addEventListener("toggle",()=>{if(d.open){$("agendaDate").value=r.id;refreshAgenda()}});return d
+ bar.append(btn("Ver na agenda",()=>{$("agendaDate").value=r.id;refreshAgenda();$("agendaDate").scrollIntoView({block:"center",behavior:"smooth"})}));material.append(bar);if(r.n>0)d.append(lessonControls(r));d.addEventListener("toggle",()=>{if(d.open){$("agendaDate").value=r.id;refreshAgenda()}});return d
 }
-function render(){$("intense").checked=data.settings?.intense!==false;const list=$("list");list.replaceChildren();$("agendaDate").replaceChildren();data.rows.forEach(r=>{list.append(makeRow(r));const o=el("option",br(r.date)+" · "+r.type);o.value=r.id;$("agendaDate").append(o)});$("count").textContent=data.rows.length+" registros";$("parcial").value=data.parcial;$("bimestral").value=data.bimestral;refreshAgenda()}
+function render(){renderProgress();$("intense").checked=data.settings?.intense!==false;const list=$("list");list.replaceChildren();$("agendaDate").replaceChildren();data.rows.forEach(r=>{list.append(makeRow(r));const o=el("option",br(r.date)+" · "+r.type);o.value=r.id;$("agendaDate").append(o)});$("count").textContent=data.rows.length+" registros";$("parcial").value=data.parcial;$("bimestral").value=data.bimestral;refreshAgenda()}
+$("undoMove").onclick=()=>{try{const id=$("agendaDate").value;if(undoLast(data))rerenderAt(id)}catch(e){status(e.message,true)}};
 $("intense").addEventListener("change",()=>{
  const proposed=seed($("intense").checked);
  const current=data.rows;
@@ -140,7 +202,8 @@ function header(first){doc.setTextColor(18,44,80);doc.setFont("helvetica","bold"
 function next(){doc.addPage();header(false)}
 function block(title,entries){doc.setFontSize(9);let h=8;const all=entries.map(([k,v])=>{doc.setFont("helvetica","normal");const lines=doc.splitTextToSize(String(v||"—"),133);const ht=Math.max(8,lines.length*4+4);h+=ht;return{k,lines,ht}});if(y+h>282&&h<245)next();doc.setFillColor(18,44,80);doc.rect(left,y,width,7,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.text(title,left+2,y+4.7);y+=7;for(const item of all){let i=0;while(i<item.lines.length){if(y+8>282)next();const available=Math.max(1,Math.floor((282-y-4)/4));const lines=item.lines.slice(i,i+available),ht=Math.max(8,lines.length*4+4);doc.setDrawColor(190,203,217);doc.rect(left,y,width,ht);doc.setFillColor(235,241,248);doc.rect(left,y,50,ht,"FD");doc.setTextColor(18,44,80);doc.setFont("helvetica","bold");doc.text(doc.splitTextToSize(item.k,46),left+2,y+4.5);doc.setTextColor(25);doc.setFont("helvetica","normal");doc.text(lines,left+52,y+4.5);y+=ht;i+=lines.length}}y+=4}
 header(true);block("ROTEIROS – 1ª ETAPA",[["Parcial • 17/02",data.parcial],["Bimestral • 17/03",data.bimestral]]);
-for(const r of data.rows){block(br(r.date)+" | "+r.time+" | "+(r.n===2?"AULAS GEMINADAS":r.n===1?"AULA ÚNICA":r.type.toUpperCase())+" | "+r.n+" tempo(s)",fields.map(([k,label])=>[label,r[k]]))}
+for(const r of data.rows){block(br(r.date)+" | "+r.time+" | "+(r.n===2?"AULAS GEMINADAS":r.n===1?"AULA ÚNICA":r.type.toUpperCase())+" | "+r.n+" tempo(s)",fields.map(([k,label])=>[label,k==="notes"?[r[k],r.situation?"Situação: "+situations[r.situation]:"",r.agendaMode?"Agenda: "+modes[r.agendaMode]:""].filter(Boolean).join(" | "):r[k]]))}
+if(pendingOf(data).length)block("CONTEÚDOS PENDENTES",pendingOf(data).map(p=>[br(p.source),Object.values(p.payload).filter(Boolean).join("\n")]))
 const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(70);doc.text("ENSPS 2027 • Piloto de planejamento",left,291);doc.text(i+" / "+n,199,291,{align:"right"})}doc.save("ENSPS_2027_Plano_Piloto_Matematica_6ano_1etapa.pdf");status(logo?"PDF gerado":"PDF gerado sem logo: imagem indisponível.",!logo)}catch(e){status("Falha na exportação: "+e.message,true)}};
 render();
 </script></body></html>
