@@ -2,7 +2,8 @@
 const SCHEMA=["CREATE TABLE IF NOT EXISTS planning_teachers_2027 (id TEXT PRIMARY KEY, login TEXT NOT NULL UNIQUE, display_name TEXT NOT NULL, provisional INTEGER NOT NULL DEFAULT 0 CHECK(provisional IN (0,1)), active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1)), created_at INTEGER NOT NULL)","CREATE TABLE IF NOT EXISTS planning_access_2027 (token_hash TEXT PRIMARY KEY, teacher_id TEXT NOT NULL REFERENCES planning_teachers_2027(id), kind TEXT NOT NULL CHECK(kind IN ('invite','session')), expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL)","CREATE INDEX IF NOT EXISTS planning_access_teacher_idx ON planning_access_2027(teacher_id,kind,expires_at)"];
 SCHEMA.push("CREATE TABLE IF NOT EXISTS planning_passwords_2027 (teacher_id TEXT PRIMARY KEY REFERENCES planning_teachers_2027(id), salt TEXT NOT NULL, digest TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, window_start INTEGER NOT NULL DEFAULT 0)");
 SCHEMA.push("CREATE TABLE IF NOT EXISTS planning_device_requests_2027 (token_hash TEXT PRIMARY KEY, reference TEXT NOT NULL UNIQUE, teacher_id TEXT NOT NULL REFERENCES planning_teachers_2027(id), expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL)","CREATE INDEX IF NOT EXISTS planning_device_teacher_idx ON planning_device_requests_2027(teacher_id,expires_at)");
-const COOKIE="__Host-ensps-plan2027",PENDING_COOKIE="__Host-ensps-plan2027-request";
+SCHEMA.push("CREATE TABLE IF NOT EXISTS planning_admin_sessions_2027 (token_hash TEXT PRIMARY KEY, expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL)");
+const COOKIE="__Host-ensps-plan2027",PENDING_COOKIE="__Host-ensps-plan2027-request",ADMIN_COOKIE="__Host-ensps-plan2027-admin";
 const H={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"};
 const response=(body,status=200,cookie)=>new Response(JSON.stringify(body),{status,headers:{...H,...(cookie?{"Set-Cookie":cookie}:{})}});
 const now=()=>Math.floor(Date.now()/1000);
@@ -20,6 +21,12 @@ async function adminAuthorized(request,secret){
  const a=await hash(header.slice(7)),b=await hash(secret);let diff=0;
  for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);
  return diff===0
+}
+async function adminSession(db,request){
+ const token=cookieValue(request,ADMIN_COOKIE);
+ if(!validToken(token))return false;
+ const row=await db.prepare("SELECT token_hash FROM planning_admin_sessions_2027 WHERE token_hash=? AND expires_at>?").bind(await hash(token),now()).first();
+ return !!row
 }
 async function parse(request){
  if(!request.headers.get("Content-Type")?.toLowerCase().startsWith("application/json"))throw Error("INVALID_BODY");
@@ -57,8 +64,19 @@ export async function onRequest({request,env}){
   }
   let b;try{b=await parse(request)}catch{return response({ok:false,error:"Solicitação inválida."},400)}
   const action=b.action;
-  if(["setup","list","import","approve","deny","revoke","enable"].includes(action)){
+  if(action==="adminLogin"){
    if(!await adminAuthorized(request,env.PLANNING_PILOT_TOKEN))return response({ok:false,error:"Acesso administrativo não autorizado."},401);
+   await db.batch(SCHEMA.map(sql=>db.prepare(sql)));
+   const token=random(),stamp=now(),age=30*86400;
+   await db.batch([db.prepare("DELETE FROM planning_admin_sessions_2027 WHERE expires_at<=?").bind(stamp),db.prepare("INSERT INTO planning_admin_sessions_2027(token_hash,expires_at,created_at) VALUES(?,?,?)").bind(await hash(token),stamp+age,stamp)]);
+   return response(await adminData(db),200,setCookie(token,age,ADMIN_COOKIE));
+  }
+  if(action==="adminLogout"){
+   const token=cookieValue(request,ADMIN_COOKIE);if(validToken(token))await db.prepare("DELETE FROM planning_admin_sessions_2027 WHERE token_hash=?").bind(await hash(token)).run();
+   return response({ok:true},200,setCookie("",0,ADMIN_COOKIE));
+  }
+  if(["setup","list","import","approve","deny","revoke","enable"].includes(action)){
+   if(!await adminSession(db,request))return response({ok:false,error:"Sessão da coordenação necessária."},401);
    if(action==="setup"){await db.batch(SCHEMA.map(sql=>db.prepare(sql)));return response(await adminData(db))}
    if(action==="list")return response(await adminData(db));
    if(action==="approve"||action==="deny"){
@@ -66,7 +84,7 @@ export async function onRequest({request,env}){
     if(action==="deny"){await db.prepare("DELETE FROM planning_device_requests_2027 WHERE reference=?").bind(ref).run();return response(await adminData(db))}
     const stamp=now();
     const result=await db.batch([
-     db.prepare("INSERT INTO planning_access_2027(token_hash,teacher_id,kind,expires_at,created_at) SELECT r.token_hash,r.teacher_id,'session',?,? FROM planning_device_requests_2027 r JOIN planning_teachers_2027 t ON t.id=r.teacher_id WHERE r.reference=? AND r.expires_at>? AND t.active=1 ON CONFLICT(token_hash) DO NOTHING").bind(stamp+30*86400,stamp,ref,stamp),
+     db.prepare("INSERT INTO planning_access_2027(token_hash,teacher_id,kind,expires_at,created_at) SELECT r.token_hash,r.teacher_id,'session',?,? FROM planning_device_requests_2027 r JOIN planning_teachers_2027 t ON t.id=r.teacher_id WHERE r.reference=? AND r.expires_at>? AND t.active=1 ON CONFLICT(token_hash) DO NOTHING").bind(stamp+180*86400,stamp,ref,stamp),
      db.prepare("DELETE FROM planning_device_requests_2027 WHERE reference=?").bind(ref)
     ]);
     if(result[0]?.meta?.changes!==1)return response({ok:false,error:"Solicitação vencida ou indisponível."},409);
