@@ -43,11 +43,11 @@ header{padding:16px 20px}.brand{max-width:1110px;margin:auto;display:flex;align-
  #printDocument .pdf-pending{margin-top:3mm;break-inside:avoid}
  #printDocument .pdf-pending p{white-space:pre-wrap;margin:1mm 0;font-size:8.5pt}
 }
-.bncc-field{margin-top:6px;padding-top:6px;border-top:1px solid #e1e8ef}.bncc-field textarea{font-size:12px;line-height:1.4;resize:vertical}.bncc-field small{display:block;margin:3px 0}.bncc-field button{margin-top:4px}</style></head><body><header><div class="brand"><img src="https://raw.githubusercontent.com/ciliocavalcante-design/ensps/main/LOGO%20ENSPS%202024.5.png" alt="Logo ENSPS" class="school-logo" referrerpolicy="no-referrer" onerror="this.hidden=true"><div><h1>Planejamentos · ENSPS 2027</h1><div id="identity">Meu planejamento</div></div></div></header><main>
+.bncc-field{margin-top:6px;padding-top:6px;border-top:1px solid #e1e8ef}.bncc-field textarea{font-size:12px;line-height:1.4;resize:vertical}.bncc-field small{display:block;margin:3px 0}.bncc-field button{margin-top:4px}#print{background:#17365b;color:#fff;border:1px solid #17365b;font-weight:700}#print:hover{background:#244b78}</style></head><body><header><div class="brand"><img src="https://raw.githubusercontent.com/ciliocavalcante-design/ensps/main/LOGO%20ENSPS%202024.5.png" alt="Logo ENSPS" class="school-logo" referrerpolicy="no-referrer" onerror="this.hidden=true"><div><h1>Planejamentos · ENSPS 2027</h1><div id="identity">Meu planejamento</div></div></div></header><main>
 <div class="row no-print"><a id="back" href="/professores-2027.html">← Área do professor</a></div>
 <p id="status" role="status" aria-live="polite">Carregando…</p>
 <section id="chooser" class="panel" hidden><h2>Minhas turmas e disciplinas</h2><div id="choices" class="cards"></div></section>
-<section id="editor" class="panel" hidden><h2 id="title"></h2><p id="meta" class="muted"></p><div class="toolbar"><label for="stage" style="margin:0">Etapa</label><select id="stage"><option value="1">1ª etapa</option><option value="2">2ª etapa</option><option value="3">3ª etapa</option><option value="4">4ª etapa</option></select><button id="save">Salvar</button><button id="backup" class="secondary">Backup</button><button id="reload" class="secondary">Recarregar</button><button id="print" class="secondary">Imprimir / PDF</button><span id="saveState" role="status" class="muted"></span></div>
+<section id="editor" class="panel" hidden><h2 id="title"></h2><p id="meta" class="muted"></p><div class="toolbar"><label for="stage" style="margin:0">Etapa</label><select id="stage"><option value="1">1ª etapa</option><option value="2">2ª etapa</option><option value="3">3ª etapa</option><option value="4">4ª etapa</option></select><button id="save">Salvar</button><button id="backup" class="secondary">Backup</button><button id="reload" class="secondary">Recarregar</button><button id="print" class="secondary" title="Imprimir ou salvar em PDF no modelo institucional ENSPS">PDF Institucional</button><span id="saveState" role="status" class="muted"></span></div>
 <div class="fields"><div><label for="partial">Roteiro da parcial</label><textarea id="partial"></textarea><p id="partialPrint" class="printonly"></p></div><div><label for="final">Roteiro da bimestral</label><textarea id="final"></textarea><p id="finalPrint" class="printonly"></p></div></div>
 <section class="no-print settings"><h3>Sugestões</h3><p id="proposalInfo" class="muted"></p><div class="row"><label style="display:flex;gap:8px;align-items:center;margin:0"><input id="more" type="checkbox" checked style="width:auto;margin:0"> Mais exercícios</label><label for="reviewCount" style="margin:0">Revisão por prova</label><select id="reviewCount"><option value="0">Sem revisão</option><option value="1">1 tempo</option><option value="2" selected>2 tempos</option><option value="3">3 tempos</option><option value="4">4 tempos</option></select><button id="regenerate" class="secondary">Atualizar sugestões</button><button id="refreshOutlines" class="secondary">Atualizar roteiros</button></div><small class="muted">Preserva edições. Confira as referências sugeridas.</small><p id="progress" class="muted"></p><div id="pendingSuggestions"></div></section><details id="catalog" class="no-print" style="margin:12px 0"><summary>Banco de referências SAS</summary><div id="catalogItems"></div></details>
 
@@ -147,6 +147,13 @@ function chapterLabel(a,n,chapter,selected){
  const topics=[...new Set(selected.map(r=>cleanChapterTitle(r.content)).filter(x=>x&&norm(x)!==norm(label)))];
  return "Cap. "+chapter+(label?" – "+label:"")+(topics.length?" ("+topics.join("; ")+")":"")
 }
+function outlineContent(value,a,n,kind,exams=examDates(a,n)){
+ const text=String(value??"");
+ const prefix=(exams[kind]||[]).map(e=>formatDate(e.date)+(e.week?" (semana)":"")).join(" e ");
+ // Remove only the previously generated date prefix, preserving teacher-entered content and dates elsewhere.
+ if(prefix&&text.startsWith(prefix+" · "))return text.slice(prefix.length+3);
+ return text
+}
 function suggestOutline(a,n,rows,kind,exams=examDates(a,n)){
  const entries=exams[kind];
  if(!entries.length)return kind==="partial"&&n===4&&a.grade!=="3º EM"?"Feira Científica (substitui a parcial).":"Data/roteiro a confirmar.";
@@ -161,9 +168,8 @@ function suggestOutline(a,n,rows,kind,exams=examDates(a,n)){
  // Do not fabricate content for an evaluation with no eligible instructional meeting.
  const grouped=new Map();for(const row of selected){const key=String(row.chapter);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(row)}
  const caps=[...grouped].map(([ch,rs])=>chapterLabel(a,n,ch,rs));
- const dates=entries.map(e=>formatDate(e.date)+(e.week?" (semana)":"")).join(" e ");
- if(!caps.length)return dates+" · Roteiro a definir"+(early?" (avaliação inicial).":".");
- const result=dates+" · "+caps.join(";\n");
+ if(!caps.length)return "Roteiro a definir"+(early?" (avaliação inicial).":".");
+ const result=caps.join(";\n");
  return result+(early?"\nProposta inicial · confirmar extensão.":"")
 }
 function generate(a,n,settings=cfgDefault){
@@ -245,7 +251,7 @@ function moveLesson(row){
  const payload=Object.fromEntries(fields.map(([k])=>[k,row[k]]));(plan.remanejamentos??=[]).push({source:row.date,payload});
  row.notes=add(row.notes,"Conteúdo guardado como pendente para remanejamento.");row.content="Aula alterada — conteúdo pendente";row.method="";row.classwork="";row.homework="";row.manual=true;finishMove()
 }
-function render(){if(!plan)return;$("editor").hidden=false;$("title").textContent=current.grade+" · "+current.subject;$("meta").textContent=stage+"ª etapa · "+formatDate(ranges[stage-1][0])+" a "+formatDate(ranges[stage-1][1])+" · "+current.slots.reduce((a,b)=>a+b.periods,0)+" tempos/semana · "+plan.rows.length+" encontros";$("stage").value=stage;$("partial").value=plan.partial;$("final").value=plan.final;$("partial").disabled=coord;$("final").disabled=coord;$("partialPrint").textContent=plan.partial;$("finalPrint").textContent=plan.final;$("save").hidden=coord;$("reload").hidden=coord;$("more").checked=plan.settings?.more??true;$("reviewCount").value=String(plan.settings?.review??2);$("more").disabled=coord;$("reviewCount").disabled=coord;$("regenerate").hidden=coord;$("refreshOutlines").hidden=coord;renderProgress();
+function render(){if(!plan)return;$("editor").hidden=false;$("title").textContent=current.grade+" · "+current.subject;$("meta").textContent=stage+"ª etapa · "+formatDate(ranges[stage-1][0])+" a "+formatDate(ranges[stage-1][1])+" · "+current.slots.reduce((a,b)=>a+b.periods,0)+" tempos/semana · "+plan.rows.length+" encontros";$("stage").value=stage;$("partial").value=outlineContent(plan.partial,current,stage,"partial");$("final").value=outlineContent(plan.final,current,stage,"final");$("partial").disabled=coord;$("final").disabled=coord;$("partialPrint").textContent=$("partial").value;$("finalPrint").textContent=$("final").value;$("save").hidden=coord;$("reload").hidden=coord;$("more").checked=plan.settings?.more??true;$("reviewCount").value=String(plan.settings?.review??2);$("more").disabled=coord;$("reviewCount").disabled=coord;$("regenerate").hidden=coord;$("refreshOutlines").hidden=coord;renderProgress();
 const cats=$("catalogItems");cats.replaceChildren();if(!current.catalog?.length)cats.append(el("p","Nenhuma referência vinculada à etapa."));for(const c of current.catalog||[]){const div=el("div");div.style.padding="8px 0";div.append(el("strong",c.title),el("p",materialText([c.book,c.pages?"Pág. "+c.pages:"",c.activities,c.notes].filter(Boolean).join(" · "))));cats.append(div)}
 $("lessons").replaceChildren();renderRows();saveState(conflict?"Conflito: preserve a cópia antes de recarregar.":dirty?"Cópia local pendente.":version?"Salvo no servidor · v"+version:coord?"Ainda não salvo pelo professor.":"Proposta inicial, não salva.",conflict||dirty)}
 function buildPrintDocument(p,a,n,teacherName){
@@ -261,7 +267,7 @@ function buildPrintDocument(p,a,n,teacherName){
  for(const [kind,label,value] of [["partial","PARCIAL",p.partial],["final","BIMESTRAL",p.final]]){
   const date=exams[kind].map(e=>formatDate(e.date)+(e.week?" (semana)":"")).join(" e ");
   const title=label+(date?" • "+date:kind==="partial"&&n===4&&a.grade!=="3º EM"?" • FEIRA CIENTÍFICA":"");
-  const t=el("tr");cell(t,"th",title,2);rt.append(t);const d=el("tr");cell(d,"td",a.subject.toLocaleUpperCase("pt-BR"));cell(d,"td",materialText(value||""));rt.append(d)
+  const t=el("tr");cell(t,"th",title,2);rt.append(t);const d=el("tr");cell(d,"td",a.subject.toLocaleUpperCase("pt-BR"));cell(d,"td",materialText(outlineContent(value,a,n,kind,exams)));rt.append(d)
  }
  roteiros.append(rt);const note=el("div","Roteiros sujeitos à validação da coordenação. Habilidades BNCC: referência por capítulo, quando disponível.");note.className="pdf-note";roteiros.append(note);root.append(roteiros,bar("PLANO DIÁRIO • Sistema Ari de Sá – SAS • "+n+"ª ETAPA"));
  const labels=[["content","CAPÍTULO/CONTEÚDO"],["method","METODOLOGIA"],["classwork","ATIVIDADES DE CLASSE"],["homework","ATIVIDADES DE CASA"],["notes","OBSERVAÇÕES"]];
