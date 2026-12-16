@@ -75,10 +75,21 @@ export async function onRequest({request,env}){
    const token=cookieValue(request,ADMIN_COOKIE);if(validToken(token))await db.prepare("DELETE FROM planning_admin_sessions_2027 WHERE token_hash=?").bind(await hash(token)).run();
    return response({ok:true},200,setCookie("",0,ADMIN_COOKIE));
   }
-  if(["setup","list","import","approve","deny","revoke","enable"].includes(action)){
+  if(["setup","list","import","approve","deny","revoke","enable","issueLinks"].includes(action)){
    if(!await adminSession(db,request))return response({ok:false,error:"Sessão da coordenação necessária."},401);
    if(action==="setup"){await db.batch(SCHEMA.map(sql=>db.prepare(sql)));return response(await adminData(db))}
    if(action==="list")return response(await adminData(db));
+   if(action==="issueLinks"){
+    const all=(await db.prepare("SELECT id,login,display_name FROM planning_teachers_2027 WHERE active=1 ORDER BY display_name COLLATE NOCASE").all()).results||[];
+    const chosen=b.teacherId?all.filter(t=>t.id===b.teacherId):all;
+    if(!chosen.length||chosen.length>50)return response({ok:false,error:"Nenhum professor ativo selecionado."},400);
+    const stamp=now(),expiry=stamp+30*86400,links=[],stmts=[];
+    for(const t of chosen){const token=random();const digest=await hash(token);
+     stmts.push(db.prepare("DELETE FROM planning_access_2027 WHERE teacher_id=? AND kind='invite'").bind(t.id),db.prepare("INSERT INTO planning_access_2027(token_hash,teacher_id,kind,expires_at,created_at) SELECT ?,id,'invite',?,? FROM planning_teachers_2027 WHERE id=? AND active=1").bind(digest,expiry,stamp,t.id));
+     links.push({name:t.display_name,login:t.login,token})
+    }
+    await db.batch(stmts);return response({ok:true,links,expiresAt:new Date(expiry*1000).toISOString()})
+   }
    if(action==="approve"||action==="deny"){
     const ref=normalize(b.reference);if(!/^[A-F0-9]{12}$/.test(ref))return response({ok:false,error:"Referência inválida."},400);
     if(action==="deny"){await db.prepare("DELETE FROM planning_device_requests_2027 WHERE reference=?").bind(ref).run();return response(await adminData(db))}
@@ -116,6 +127,17 @@ export async function onRequest({request,env}){
    }
   }
   if(action==="login"||action==="activate")return response({ok:false,error:"O acesso foi atualizado. Recarregue a página."},410);
+  if(action==="redeemLink"){
+   const login=normalize(b.login),token=String(b.token||"");
+   if(!validLogin(login)||!validToken(token))return response({ok:false,error:"Link ou matrícula inválidos."},401);
+   if(await teacherSession(db,request)||await teacherSession(db,request,PENDING_COOKIE))return response({ok:false,error:"Encerre a sessão atual antes de usar outro link."},409);
+   const session=random(),digest=await hash(session),invite=await hash(token),stamp=now(),age=180*86400;
+   const result=await db.prepare("UPDATE planning_access_2027 SET token_hash=?,kind='session',expires_at=?,created_at=? WHERE token_hash=? AND kind='invite' AND expires_at>? AND teacher_id IN (SELECT id FROM planning_teachers_2027 WHERE login=? AND active=1)").bind(digest,stamp+age,stamp,invite,stamp,login).run();
+   if(result.meta?.changes!==1)return response({ok:false,error:"Link inválido, utilizado ou vencido. Solicite um novo link à coordenação."},401);
+   const teacher=await db.prepare("SELECT display_name,provisional FROM planning_teachers_2027 WHERE login=? AND active=1").bind(login).first();
+   if(!teacher)return response({ok:false,error:"Acesso bloqueado."},401);
+   const res=response({ok:true,teacher:teacherData(teacher)},200,setCookie(session,age));res.headers.append("Set-Cookie",setCookie("",0,PENDING_COOKIE));return res
+  }
   if(action==="requestDevice"){
    const login=normalize(b.login);
    if(!validLogin(login))return response({ok:false,error:"Confira o formato da matrícula."},400);
