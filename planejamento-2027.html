@@ -16,7 +16,7 @@ body{background:#f3f6fa}header{padding:16px max(20px,calc((100vw - 1160px)/2))}h
 <div class="grid"><div><label for="parcial">Roteiro da parcial (17/02)</label><textarea id="parcial"></textarea></div><div><label for="bimestral">Roteiro da bimestral (17/03)</label><textarea id="bimestral"></textarea></div></div>
 <small>Roteiros sugeridos · envio das avaliações com 14 dias de antecedência.</small></section>
 <section class="panel" id="syncPanel"><details class="sync-settings"><summary>Sincronização com o servidor <span id="syncBadge" class="pill">Não conectado</span></summary><p class="muted">Conexão de teste da coordenação. A chave é usada somente nesta sessão; não informe a senha geral do sistema.</p><div class="row"><div class="grow"><label for="syncToken">Chave de teste do servidor</label><input id="syncToken" type="password" autocomplete="off" placeholder="Chave configurada no Cloudflare"></div><button id="syncConnect" class="secondary">Conectar</button><button id="syncDisconnect" class="secondary" disabled>Desconectar</button></div><div class="row actions"><button id="syncLoad" class="secondary" disabled>Carregar versão do servidor</button><button id="syncSend" class="secondary" disabled>Enviar cópia local</button><button id="syncBackup" class="secondary" disabled>Baixar cópia anterior</button></div><p id="syncStatus" class="muted" role="status" aria-live="polite">O planejamento continua disponível localmente.</p></details></section>
-<section class="panel sticky"><div class="row"><button id="save">Salvar planejamento e agenda</button><button id="pdf" class="secondary">Exportar PDF</button><button id="backup" class="secondary">Baixar cópia de segurança</button><span id="status" class="status" role="status" aria-live="polite"></span></div></section>
+<section class="panel sticky"><div class="row"><button id="save">Salvar planejamento e agenda</button><button id="pdf" class="secondary">Exportar PDF</button><button id="backup" class="secondary">Baixar cópia de segurança</button><span id="status" class="status" role="status" aria-live="polite"></span></div><small id="remoteStatusInline" role="status" aria-live="polite">Servidor: não conectado.</small></section>
 <section class="panel"><div class="row"><label style="display:flex;align-items:center;gap:8px;margin:0;font-size:14px"><input id="intense" type="checkbox" checked style="width:auto;accent-color:#175da5"> Mais exercícios (Livro SAS, AS e Eureka)</label><span class="pill">Proporcional aos tempos de aula</span></div><small>Recalcula apenas sugestões não editadas. O conteúdo continua após as avaliações.</small></section>
 <section class="panel"><div class="row"><h2 class="grow">Encontros da etapa</h2><span id="count" class="pill"></span></div><label for="search">Buscar data ou conteúdo</label><input id="search" placeholder="Ex.: 25/01, revisão, numeração"><div class="row actions"><button id="open" class="secondary">Abrir todos</button><button id="close" class="secondary">Recolher todos</button></div></section>
 <section class="panel" id="progressPanel"><div class="row"><h2 class="grow">Acompanhamento da etapa</h2><button class="secondary" id="undoMove" disabled>Desfazer último remanejamento</button></div><div id="progressText" class="row"></div><div id="pendingList"></div></section>
@@ -196,7 +196,7 @@ $("parcial").addEventListener("input",()=>{data.parcial=$("parcial").value;chang
 $("agendaDate").addEventListener("change",refreshAgenda);
 const API="/api/planejamento-2027",SYNC_META=KEY+"-sync-meta",OUTBOX=KEY+"-sync-outbox",PREVIOUS=KEY+"-pre-sync-backup";
 let token="",serverVersion=null,remoteReady=false,busy=false;
-const syncText=(message,error=false)=>{$("syncStatus").textContent=message;$("syncStatus").classList.toggle("error",error)};
+const syncText=(message,error=false)=>{for(const id of ["syncStatus","remoteStatusInline"]){$(id).textContent=id==="syncStatus"?message:"Servidor: "+message;$(id).classList.toggle("error",error)}};
 function getStored(key){const raw=localStorage.getItem(key);return raw?JSON.parse(raw):null}
 function storeChecked(key,value){const raw=JSON.stringify(value);localStorage.setItem(key,raw);if(localStorage.getItem(key)!==raw)throw Error("Não foi possível confirmar a gravação local.")}
 function currentPayload(){const p=clone(data);delete p.version;delete p.updated;return p}
@@ -229,6 +229,7 @@ async function loadServer(){
  busy=true;syncControls();const old=clone(data),oldDirty=dirty;
  try{
   const out=await api();
+  if(!eq(old,data)||oldDirty!==dirty)throw Error("Houve edições enquanto o servidor respondia. Carregamento cancelado para preservá-las.");
   if(!out.plan||!Number.isSafeInteger(out.version)||out.version<1||!Array.isArray(out.plan.rows)||out.plan.rows.length!==old.rows.length||out.plan.rows.some((row,i)=>row.id!==old.rows[i].id))throw Error("Versão remota incompatível com este piloto.");
   storeChecked(PREVIOUS,{plan:old,outbox:getStored(OUTBOX),savedAt:new Date().toISOString()});
   data={...clone(out.plan),version:baseVersion,updated:old.updated};
