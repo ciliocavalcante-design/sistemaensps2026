@@ -120,10 +120,11 @@ function applyLesson(plan,id,situation,mode,destination,remaining){
  if(r.situation&&r.situation!=="prevista"&&destination!=="keep")throw Error("Aula já tratada. Desfaça o remanejamento anterior ou use os conteúdos pendentes.");
  if(situation==="parcial"&&destination!=="keep"&&!remaining.trim())throw Error("Descreva a parte que ainda falta.");
  const ids=target?[id,target.id]:[id],before=opSnapshot(plan,ids);
- const original=clone(r);r.situation=situation;r.agendaMode=mode;r.manual=true;
- if(destination!=="keep"){
-  const payload=situation==="parcial"?{content:remaining.trim(),method:"",classe:"",casa:""}:Object.fromEntries(["content","method","classe","casa"].map(k=>[k,original[k]]));
-  if(!payload.content?.trim())throw Error("Não há conteúdo para remanejar.");
+ const original=clone(r);
+ const payload=destination==="keep"?null:situation==="parcial"?{content:remaining.trim(),method:"",classe:"",casa:""}:Object.fromEntries(["content","method","classe","casa"].map(k=>[k,original[k]]));
+ if(payload&&!payload.content?.trim())throw Error("Não há conteúdo para remanejar.");
+ r.situation=situation;r.agendaMode=mode;r.manual=true;
+ if(payload){
   if(target)appendPayload(target,payload,id);
   else {plan.pending=[...pendingOf(plan),{id:id+"-"+Date.now(),source:id,payload}]}
   if(situation!=="parcial"){
