@@ -1,0 +1,110 @@
+/* ENSPS · identidade compartilhada do módulo de planejamento.
+   Apenas tela: os dois layouts de impressão permanecem independentes. */
+@media screen {
+  body.planning-shell {
+    --p-bg:#0f0f1a;--p-surface:#1a1a2b;--p-card:#1e1e2e;--p-raised:#252538;
+    --p-border:#36364b;--p-ink:#e8eaf6;--p-muted:#a8b3ca;--p-label:#c5cee0;
+    --p-brand:#3b5bdb;--p-brand-hover:#4f6ff2;--p-link:#a9c5ff;--p-active:#26365e;
+    --p-field:#101321;--p-focus:#7aa2ff;--p-ring:rgba(96,165,250,.18);
+    --p-danger:#fca5a5;--p-success:#86efac;--p-warning:#fcd34d;
+    --p-shadow:0 12px 30px rgba(0,0,0,.18);--p-radius:14px;
+    color-scheme:dark;
+    display:block;min-height:100vh;margin:0;background:var(--p-bg);color:var(--p-ink);
+    font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  body.planning-shell[data-planning-theme="light"] {
+    --p-bg:#f3f6fa;--p-surface:#edf2f8;--p-card:#fff;--p-raised:#e8eef7;
+    --p-border:#d2deeb;--p-ink:#18344f;--p-muted:#52657a;--p-label:#304b65;
+    --p-brand:#3050c7;--p-brand-hover:#2442b2;--p-link:#2445b5;--p-active:#e6edff;
+    --p-field:#fff;--p-focus:#3050c7;--p-ring:rgba(59,91,219,.13);
+    --p-danger:#a22525;--p-success:#17613f;--p-warning:#855b19;--p-shadow:0 8px 22px rgba(21,45,77,.05);
+    color-scheme:light;
+  }
+  .planning-shell *{box-sizing:border-box}
+  .planning-shell > header{background:var(--p-surface);color:var(--p-ink);border-bottom:1px solid var(--p-border);padding:14px clamp(14px,2.5vw,30px);box-shadow:0 4px 18px rgba(0,0,0,.08)}
+  .planning-shell .brand{width:100%;max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .planning-shell .school-logo{width:42px;height:42px;object-fit:contain;background:#fff;padding:3px;border-radius:8px;flex:none}
+  .planning-shell .brand-copy{flex:1;min-width:0}
+  .planning-shell > header h1{font-size:clamp(16px,1.7vw,21px);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0 0 3px;color:var(--p-ink)}
+  .planning-shell .brand-sub,.planning-shell #identity{font-size:12px;color:var(--p-muted);line-height:1.35}
+  .planning-shell > main{width:100%;max-width:1320px;margin:0 auto;padding:20px clamp(14px,2.5vw,30px) 40px;display:grid;gap:12px;align-content:start}
+  .planning-shell.planning-login > main{max-width:510px;margin:clamp(14px,6vh,58px) auto 0}
+  .planning-shell .panel{min-width:0;background:var(--p-card);border:1px solid var(--p-border);border-radius:var(--p-radius);padding:18px;box-shadow:var(--p-shadow)}
+  .planning-shell h2{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.015em;color:var(--p-ink);margin:0 0 8px}
+  .planning-shell h3{font-size:15px;line-height:1.35;font-weight:650;color:var(--p-ink);margin:0 0 8px}
+  .planning-shell p{margin:5px 0;line-height:1.5}
+  .planning-shell .muted,.planning-shell small{color:var(--p-muted);font-size:12px}
+  .planning-shell .error{color:var(--p-danger)!important}
+  .planning-shell .success{color:var(--p-success)!important}
+  .planning-shell .pending-note{color:var(--p-warning)}
+  .planning-shell a{color:var(--p-link);text-underline-offset:3px}
+  .planning-shell label{color:var(--p-label);font-size:12px;font-weight:650;margin:10px 0 5px}
+  .planning-shell input,.planning-shell select,.planning-shell textarea{border:1px solid var(--p-border);border-radius:10px;background:var(--p-field);color:var(--p-ink);font:inherit;font-size:14px;padding:9px 11px;min-height:38px;box-shadow:none}
+  .planning-shell input::placeholder,.planning-shell textarea::placeholder{color:var(--p-muted);opacity:.8}
+  .planning-shell input:focus,.planning-shell select:focus,.planning-shell textarea:focus{outline:none;border-color:var(--p-focus);box-shadow:0 0 0 3px var(--p-ring)}
+  .planning-shell input[type=checkbox]{min-height:0;width:auto;accent-color:var(--p-brand);box-shadow:none}
+  .planning-shell input[type=file]{max-width:100%}
+  .planning-shell input::file-selector-button{background:var(--p-raised);color:var(--p-ink);border:1px solid var(--p-border);border-radius:6px;padding:5px 10px;margin-right:8px;font:inherit;cursor:pointer}
+  .planning-shell select option{background:var(--p-card);color:var(--p-ink)}
+  .planning-shell select{width:auto;max-width:100%}
+  .planning-shell button,.planning-shell .planning-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 13px;border:1px solid transparent;border-radius:10px;background:var(--p-brand);color:white;font:inherit;font-size:13px;font-weight:650;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+  .planning-shell button:hover,.planning-shell .planning-action:hover{background:var(--p-brand-hover)}
+  .planning-shell button.secondary,.planning-shell #print{color:var(--p-ink);background:var(--p-raised);border-color:var(--p-border)}
+  .planning-shell button.secondary:hover,.planning-shell #print:hover{background:var(--p-active);border-color:var(--p-focus)}
+  .planning-shell #print{color:var(--p-link);border-color:var(--p-focus)}
+  .planning-shell button:disabled{opacity:.45;cursor:not-allowed}
+  .planning-shell button:focus-visible,.planning-shell a:focus-visible,.planning-shell summary:focus-visible{outline:2px solid var(--p-focus);outline-offset:3px}
+  .planning-shell .theme-toggle{flex:none;min-height:34px;font-size:12px;white-space:nowrap}
+  .planning-shell .row{gap:8px}
+  .planning-shell .grow{min-width:0}
+  .planning-shell .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+  .planning-shell .choice{display:block;text-align:left;min-height:60px;background:var(--p-surface);color:var(--p-ink);border:1px solid var(--p-border);padding:12px}
+  .planning-shell .choice:hover,.planning-shell .choice[aria-current="true"]{background:var(--p-active);border-color:var(--p-focus);color:var(--p-ink)}
+  .planning-shell .choice small{color:var(--p-muted);font-weight:500;margin-top:3px}
+  .planning-shell .toolbar{background:var(--p-card);border:1px solid var(--p-border);border-radius:12px;padding:10px;gap:7px;z-index:5;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+  .planning-shell #saveState{font-size:12px;line-height:1.4}
+  .planning-shell .settings,.planning-shell .planning-subpanel{background:var(--p-surface);border:1px solid var(--p-border);border-radius:12px;padding:14px;margin:14px 0}
+  .planning-shell .fields textarea{min-height:70px}
+  .planning-shell #partial,.planning-shell #final{min-height:92px}
+  .planning-shell .lesson{background:var(--p-surface);border-color:var(--p-border);border-radius:10px;margin:8px 0;padding:13px}
+  .planning-shell .lesson[open]{border-color:var(--p-focus)}
+  .planning-shell .lesson summary{color:var(--p-ink);line-height:1.5;font-weight:650;overflow-wrap:anywhere}
+  .planning-shell .bncc-field,.planning-shell #catalog{border-color:var(--p-border)}
+  .planning-shell .tablewrap{max-width:100%;overflow-x:auto;border:1px solid var(--p-border);border-radius:12px;margin:10px 0}
+  .planning-shell .tablewrap:empty{border:0;margin:0}
+  .planning-shell .tablewrap table{width:100%;font-size:13px}
+  .planning-shell .tablewrap th{background:var(--p-raised);color:var(--p-label);font-size:11px;text-transform:uppercase;letter-spacing:.035em}
+  .planning-shell .tablewrap td,.planning-shell .tablewrap th{border-color:var(--p-border);padding:10px 12px}
+  .planning-shell .tablewrap tr:hover td{background:var(--p-surface)}
+  .planning-shell .tablewrap td button{font-size:12px;min-height:32px;padding:6px 9px;margin:2px}
+  .planning-shell .tablewrap > div,.planning-shell .tablewrap > p{padding:10px 12px}
+  .planning-shell #accessLinks{background:var(--p-surface);border:1px solid var(--p-border);border-radius:12px}
+  .planning-shell #linkRows input{width:100%;min-width:0;flex:1}
+  .planning-shell #status:empty,.planning-shell #pendingSuggestions:empty{display:none}
+  .planning-shell [hidden]{display:none!important}
+  @media(max-width:650px){
+    .planning-shell > header{padding:12px 14px}
+    .planning-shell .brand{gap:9px}.planning-shell .school-logo{width:36px;height:36px}
+    .planning-shell .theme-toggle{padding:6px 8px;min-height:34px}
+    .planning-shell > main{padding:12px 10px 30px}
+    .planning-shell .panel{padding:13px;border-radius:12px}
+    .planning-shell .toolbar{position:static}
+    .planning-shell .fields{grid-template-columns:1fr}
+    .planning-shell input,.planning-shell select,.planning-shell textarea{font-size:16px}
+    .planning-shell .lesson .row select{flex-basis:100%;width:100%}
+    .planning-shell.planning-login #loginForm button{width:100%}
+    .planning-shell .tablewrap td,.planning-shell .tablewrap th{padding:8px}
+    .planning-shell.planning-admin .tablewrap table{min-width:560px}
+  }
+}
+@media print{.planning-theme-control{display:none!important}}
+/* Atalhos externos: mesma aparência do menu, sem entrar no roteador de abas. */
+@media screen{
+ .page-index .planning-nav-link{display:flex;align-items:center;gap:10px;padding:9px 10px;margin-bottom:2px;border:1px solid transparent;border-radius:8px;color:inherit;text-decoration:none}
+ .page-index .planning-nav-link:hover{background:var(--card);border-color:var(--border)}
+ .page-index .planning-nav-link span:last-child{font-size:.82rem;color:var(--ink)}
+ .page-index .planning-mobile-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:72px;padding:7px 8px;border-radius:16px;text-decoration:none;color:var(--muted)}
+ .page-index .planning-mobile-link:hover{background:var(--card)}
+ .page-index .planning-mobile-link .bnav-icon{font-size:1.12rem}
+ .page-index .planning-mobile-link .bnav-label{font-size:.59rem;white-space:nowrap}
+}
