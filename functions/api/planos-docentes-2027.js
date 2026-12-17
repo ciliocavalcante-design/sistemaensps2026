@@ -52,8 +52,7 @@ const a=await db.prepare("SELECT a.id,a.teacher_id,a.grade,a.subject,a.slots,a.c
 if(!a||(!isAdmin&&a.teacher_id!==t?.id))return reply({ok:false,error:"Planejamento não localizado."},404);
 const slots=JSON.parse(a.slots);
 if(b.action==="load"){const r=await latest(db,a.id,b.stage),all=JSON.parse(a.catalog);
- const numbered=all.filter(x=>/\b(?:Cap(?:ítulo)?\.?|Aula|Módulo)\s*\d+/i.test(x.title));
- const annual=a.grade.endsWith("EM")&&all.length>0&&all.every(x=>x.stage===1)&&numbered.length>=16;
+ const annual=a.grade.endsWith("EM");
  return reply({ok:true,assignment:{id:a.id,grade:a.grade,subject:a.subject,teacherName:a.display_name,slots,catalog:all.filter(x=>x.stage===b.stage),...(annual?{annualCatalog:all}:{})},version:r?.version||0,plan:r?JSON.parse(r.payload):null,savedAt:r?.saved_at||null})}
 if(b.action==="save"){
  if(!t||a.teacher_id!==t.id)return reply({ok:false,error:"Somente o professor vinculado pode salvar."},403);
