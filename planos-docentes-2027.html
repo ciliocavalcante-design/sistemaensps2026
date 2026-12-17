@@ -118,19 +118,18 @@ const titles6={
  "Matemática":["Sistemas de numeração","Operações com números naturais","Potenciação e radiciação","Divisibilidade","Máximo divisor comum e mínimo múltiplo comum"]
 };
 titles6["Gramática"]=titles6.LPT;
-function cleanChapterTitle(v){return materialText(v).replace(/^Cap(?:ítulo)?\.?\s*\d+\s*[-–—:.]?\s*/i,"").replace(/\s*[–—-]\s*encontro\s+\d+\/\d+\s*$/i,"").trim()}
+function cleanChapterTitle(v){return materialText(catalogTitle(v)).replace(/^Cap(?:ítulo)?\.?\s*\d+\s*[-–—:.]?\s*/i,"").replace(/\s*[–—-]\s*encontro\s+\d+\/\d+\s*$/i,"").trim()}
 // BNCC: chapter-level suggestions, not claims of individual skills taught.
 function bnccSuggestion(a,row){
  if(!row||row.kind==="diagnostico"||row.kind==="avaliacao"||row.kind==="revisao"||["avaliacao","revisao","falta","cancelada","substituicao"].includes(row.status))return null;
- const m=String(row.content||"").match(/^Cap(?:ítulo)?\.?\s*(\d+)(?:\s|[:.–—-])/i);
- const chapter=Number(row.chapter||m?.[1]);if(!Number.isInteger(chapter)||chapter<1)return null;
+ const chapter=Number(row.chapter||chapterNumber(row.content));if(!Number.isInteger(chapter)||chapter<1)return null;
  const index=window.ENSPS_BNCC_2027||{},subject=a.subject==="Interpretação"?"Interpretação Textual":a.subject;
  let candidates=(index[a.grade+"|"+subject]||[]).filter(c=>c.chapter===chapter);
  if(a.grade.endsWith("EM")){
   // Combined subjects and collections require title agreement to avoid mixing fronts or editions.
   if(!candidates.length){const prefix=a.grade+"|"+subject+" ";for(const [key,entries] of Object.entries(index))if(key.startsWith(prefix)&&/^\d+$/.test(key.slice(prefix.length)))candidates.push(...entries.filter(c=>c.chapter===chapter))}
   const clean=v=>norm(v).replace(/^cap(?:itulo)?\.?\s*\d+\s*[-–—:.]?\s*/,"").replace(/^modulo\s*\d+\s*[-–—:.]?\s*/,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
-  const title=clean(row.content);
+  const title=clean(catalogTitle(row.content));
   candidates=candidates.filter(c=>{const t=clean(c.topic||"");const main=clean(String(c.topic||"").split(" – ")[0]);return !!title&&!!t&&(title===t||title===main||(main.length>=12&&(title.startsWith(main+" ")||main.startsWith(title+" ")&&title.length>=12))||(t.length>=12&&title.startsWith(t+" ")))})
  }
  if(candidates.length!==1)return null;
@@ -160,7 +159,7 @@ function competencySuggestion(a,row){
 function competencyValue(a,row){return Object.prototype.hasOwnProperty.call(row,"competencies")?String(row.competencies||""):competencySuggestion(a,row)}
 function chapterLabel(a,n,chapter,selected){
  const units=sourceRows(a,n).filter(u=>String(u.chapter)===String(chapter));
- const item=(a.catalog||[]).find(c=>{const m=c.title.match(/^Cap(?:ítulo)?\.?\s*(\d+)(?:\s|[:.–—-])/i);return m&&Number(m[1])===Number(chapter)});
+ const item=stageCatalog(a,n).find(c=>chapterNumber(c.title)===Number(chapter));
  const official=a.grade==="6º EF"&&n===1?titles6[a.subject]?.[Number(chapter)-1]:"";
  const repeated=units.map(u=>cleanChapterTitle(u.content));
  const topic=cleanChapterTitle(item?.title||"");
@@ -193,8 +192,32 @@ function suggestOutline(a,n,rows,kind,exams=examDates(a,n)){
  const result=caps.join(";\n");
  return result+(early?"\nProposta inicial · confirmar extensão.":"")
 }
+// Keep annual books in order; never use proportional jumps across chapter numbers.
+function chapterNumber(title){const m=String(title||"").match(/\b(?:Cap(?:ítulo)?\.?|Aula|Módulo)\s*(\d+)(?=\s|[.·:–—-]|$)/i);return m?Number(m[1]):null}
+function catalogTitle(title){return String(title||"").replace(/^.*?·\s*(?=(?:Cap(?:ítulo)?\.?|Aula|Módulo)\s*\d+)/i,"")}
+function stageCatalog(a,n){
+ const original=a.annualCatalog||a.catalog||[];
+ // Integrated series 1/2 annual Philosophy and Sociology: official curricular sequence.
+ const official=/^[12]º EM$/.test(a.grade)&&["Filosofia","Sociologia"].includes(a.subject)?(window.ENSPS_BNCC_2027?.[a.grade+"|"+a.subject]||[]):[];
+ if(official.length===24&&new Set(official.map(x=>x.chapter)).size===24){
+  const sorted=[...official].sort((x,y)=>x.chapter-y.chapter);
+  return sorted.slice((n-1)*6,n*6).map(c=>{
+   const title="Cap. "+c.chapter+" – "+c.topic;
+   // Reuse textbook references only if the chapter title actually agrees with the official program.
+   const matched=original.find(x=>chapterNumber(x.title)===c.chapter&&norm(catalogTitle(x.title)).replace(/^cap(?:itulo)?\.?\s*\d+\s*[-–—:.]?\s*/,"").trim()===norm(c.topic).trim());
+   return {stage:n,title,book:matched?.book||"Livro SAS",pages:matched?.pages||"",activities:matched?.activities||"",notes:matched?.notes||"Referência curricular SAS; páginas e atividades a conferir."}
+  })
+ }
+ if(!a.annualCatalog)return original;
+ const numbered=original.filter(x=>chapterNumber(x.title)!==null);
+ if(!numbered.length)return a.catalog||[];
+ const ordered=[...numbered].sort((x,y)=>chapterNumber(x.title)-chapterNumber(y.title));
+ const count=ordered.length,base=Math.floor(count/4),extra=count%4;
+ const start=(n-1)*base+Math.min(n-1,extra),end=start+base+(n<=extra?1:0);
+ return ordered.slice(start,end).map(x=>({...x,stage:n}));
+}
 function generate(a,n,settings=cfgDefault){
- const [start,end]=ranges[n-1],rows=[],exams=examDates(a,n),cat=a.catalog||[],source=sourceRows(a,n);
+ const [start,end]=ranges[n-1],rows=[],exams=examDates(a,n),cat=stageCatalog(a,n),source=sourceRows(a,n);
  for(let d=new Date(start+"T12:00:00Z");d.toISOString().slice(0,10)<=end;d.setUTCDate(d.getUTCDate()+1)){
   const date=d.toISOString().slice(0,10),events=calendar?.events?.[date]||[];
   if(events.some(e=>["holiday","non-school-day"].includes(e.color)||/2ª Chamada|Final \dª Etapa|Organização dos estandes \(manhã\)|Feira Científica \(manhã e tarde\)/i.test(e.text)))continue;
@@ -234,13 +257,21 @@ function generate(a,n,settings=cfgDefault){
   }
   for(const u of source.slice(index))pending.push({content:"Cap. "+u.chapter+" – "+u.content,method:u.method,classwork:u.classwork,homework:u.homework,notes:u.notes})
  }else if(cat.length){
+  const sequence=cat.filter(c=>chapterNumber(c.title)!==null),extras=cat.filter(c=>chapterNumber(c.title)===null);
+  const units=sequence.length?sequence:cat;
+  let last=-1;
   for(const r of normal){
-   const index=Math.min(cat.length-1,Math.floor(used*cat.length/Math.max(1,total))),c=cat[index],m=c.title.match(/^Cap\.\s*(\d+)/i);r.chapter=m?.[1]||String(index+1);
+   const index=Math.min(units.length-1,last+1,Math.floor(used*units.length/Math.max(1,total))),c=units[index];last=index;
+   r.chapter=chapterNumber(c.title)!==null?String(chapterNumber(c.title)):"";
    const front=shared?(a.subject==="Gramática"?" — análise linguística":" — leitura e interpretação"):"";
    r.content=c.title+front;r.method=shared?(a.subject==="Gramática"?"Exposição dialogada e prática guiada":"Leitura, interpretação e discussão orientada"):"Exposição dialogada e prática";
    r.classwork=c.pages?(c.book||"Livro SAS")+" · páginas de referência "+c.pages+(shared?" · seção da frente":" · selecionar itens"):"Selecionar atividade · Pág. a conferir.";
    r.homework=settings.more&&c.activities?"Selecionar "+(r.periods>1?"atividades de fixação e aplicação":"itens de fixação")+" entre: "+c.activities:"Revisar o conteúdo e refazer itens com dificuldade.";
    r.notes=[r.notes,c.notes,"Distribuição sugerida · validar."].filter(Boolean).join("\n");if(r.reviewPeriods)r.method=add(r.method,"Reservar "+r.reviewPeriods+" tempo(s) à revisão.");used+=weight(r)
+  }
+  for(const c of units.slice(last+1))pending.push({content:c.title,method:"",classwork:c.pages?materialText((c.book||"Livro SAS")+" · Pág. "+c.pages):"",homework:"",notes:"Conteúdo não alocado; reprogramar sem saltar capítulos."});
+  if(sequence.length&&extras.length&&last===units.length-1&&normal.length>units.length){
+   const r=normal[normal.length-1];r.notes=add(r.notes,"Complementos disponíveis: "+extras.map(x=>x.title).join("; "))
   }
  }else for(const r of normal){r.content="Planejamento docente pendente";r.method="";r.notes=add(r.notes,"Sem referência nesta etapa.")}
  function outline(kind){return suggestOutline(a,n,rows,kind,exams)}
@@ -253,7 +284,7 @@ function refreshSuggestions(){if(coord||!plan||busy||!calendar)return;const sett
  const existing=new Map(plan.rows.map(r=>[rowKey(r),r]));const newRows=new Map(next.rows.map(r=>[rowKey(r),r]));
  for(const old of plan.rows){const fresh=newRows.get(rowKey(old));if(!fresh)continue;
   const legacyNotes=old.content==="Selecionar conteúdo da frente de Língua Portuguesa"?"Catálogo compartilhado: selecionar a referência específica de LPT ou Gramática.":"Sem referência vinculada a esta etapa; preencher manualmente.";const event=noteFor(old.date);const expectedNotes=add(event?"Calendário: "+event+" — conferir disponibilidade do encontro.":"",legacyNotes);const placeholder=/^(Planejamento docente pendente|Selecionar conteúdo da frente de Língua Portuguesa)$/.test(old.content)&&!old.method&&!old.classwork&&!old.homework&&old.notes===expectedNotes;
-  if((old.generated===true&&!old.manual&&!["realizada","falta","cancelada","parcial","substituicao"].includes(old.status))||(!old.manual&&old.status==="prevista"&&placeholder))Object.assign(old,fresh)
+  if((old.generated===true&&!old.manual&&!["realizada","falta","cancelada","parcial","substituicao"].includes(old.status))||(!old.manual&&old.status==="prevista"&&placeholder)){delete old.bncc;delete old.competencies;delete old.reviewPeriods;Object.assign(old,fresh)}
  }
  for(const kind of ["partial","final"]){const old=String(plan[kind]||"");const legacy=/^(A definir|Data\/roteiro a confirmar)/.test(old)||/Roteiro a validar; sem capítulos novos confirmados até|— conteúdos previstos até .*validar o que foi efetivamente ministrado/.test(old);if(!plan.outlineManual?.[kind]&&(!old||legacy||plan.autoOutlines?.[kind]===old||!version&&!dirty)){plan[kind]=suggestOutline(current,stage,plan.rows,kind);(plan.autoOutlines??={})[kind]=plan[kind]}}
  plan.settings=settings;plan.pendingSuggestions=next.pendingSuggestions;plan.reviewAlerts=next.reviewAlerts;mark();render()
@@ -326,7 +357,7 @@ async function printPlan(institutional=false){
 }
 window.addEventListener("beforeprint",()=>{if(!printing)preparePrint()});
 function renderRows(){const host=$("lessons");const previous=[...host.children].filter(x=>x.open).map(x=>x.dataset.key);const first=!host.children.length;host.replaceChildren();const search=$("search").value.toLowerCase();const firstContent=plan.rows.find(r=>r.chapter)||plan.rows[0];for(const row of plan.rows){if(search&&!([row.date,formatDate(row.date),row.content,row.notes].join(" ").toLowerCase().includes(search)))continue;const box=el("details");box.className="lesson";box.open=!!search||previous.includes(rowKey(row))||(first&&row===firstContent);const summary=el("summary",formatDate(row.date)+" · "+row.start+"–"+row.end+" · "+row.periods+" tempo(s) · "+(row.manual?"Editado · ":"")+materialText(row.content).slice(0,100));box.append(summary);const sel=el("select");sel.className="no-print";sel.disabled=coord;for(const [v,l] of situations){const o=el("option",l);o.value=v;sel.append(o)}sel.value=row.status;sel.onchange=()=>{row.status=sel.value;row.manual=true;mark();renderProgress()};box.append(sel);if(!coord&&current.catalog?.length){const pick=el("select");pick.className="no-print";const empty=el("option","Capítulo de referência");empty.value="";pick.append(empty);current.catalog.forEach((c,i)=>{const o=el("option",c.title);o.value=i;pick.append(o)});pick.onchange=()=>{if(pick.value==="")return;const c=current.catalog[Number(pick.value)];if(row.content&&!confirm("Substituir o conteúdo e a referência de classe deste encontro?")){pick.value="";return}row.content=c.title;row.classwork=materialText([c.book,c.pages?"Pág. "+c.pages:""].filter(Boolean).join(" · "));row.notes=shortNote([row.notes,c.activities,c.notes].filter(Boolean).join("\n"));row.manual=true;row.chapter=c.title.match(/^Cap\.\s*(\d+)/i)?.[1]||"";if((Object.prototype.hasOwnProperty.call(row,"bncc")||Object.prototype.hasOwnProperty.call(row,"competencies"))&&confirm("Atualizar também as habilidades e competências para o novo capítulo?")){delete row.bncc;delete row.competencies;}mark();renderRows()};box.append(pick)}if(!coord){const controls=el("div");controls.className="row no-print";controls.style.margin="10px 0";const bank=el("select");bank.append(new Option("Banco de atividades",""));const relevant=(current.catalog||[]).filter(c=>row.chapter&&new RegExp("^Cap\\.\\s*"+row.chapter+"(?:\\s|[–—:-])","i").test(c.title));for(const c of relevant.length?relevant:current.catalog||[])for(const v of makeBank(c))bank.append(new Option(c.title+" · "+v,v));controls.append(bank);for(const [field,label] of [["classwork","À classe"],["homework","À casa"]]){const b=el("button",label);b.className="secondary";b.onclick=()=>{if(!bank.value)return;row[field]=materialText(add(row[field],bank.value));row.manual=true;mark();renderRows();const found=[...$("lessons").children].find(x=>x.dataset.key===rowKey(row));if(found)found.open=true};controls.append(b)}const move=el("button","Remanejar");move.className="secondary";move.onclick=()=>moveLesson(row);controls.append(move);box.append(controls)}box.dataset.key=rowKey(row);const grid=el("div");grid.className="fields";for(const [key,label] of fields){const wrap=el("div"),lab=el("label",label),ta=el("textarea"),p=el("p",materialText(row[key]));p.className="printonly printfield";ta.value=materialText(row[key]);ta.disabled=coord;ta.oninput=()=>{row[key]=ta.value;row.manual=true;p.textContent=ta.value;mark()};wrap.append(lab,ta,p);grid.append(wrap)}const bncc=el("div"),bnccLabel=el("label","Habilidades BNCC"),bnccInput=el("textarea");bncc.className="bncc-field";bnccInput.rows=2;bnccInput.style.minHeight="44px";bnccInput.value=bnccValue(current,row);bnccInput.placeholder="Sem código vinculado · preencher se aplicável";bnccInput.disabled=coord;bnccInput.maxLength=3000;bnccInput.oninput=()=>{row.bncc=bnccInput.value;row.manual=true;mark()};bncc.append(bnccLabel,bnccInput);const suggested=bnccSuggestion(current,row);if(suggested){const info=el("small","Referência do capítulo · conferir habilidades da aula"+(suggested.codes.includes("**")?" · ** conforme programa SAS":""));bncc.append(info)}if(!coord&&suggested&&Object.prototype.hasOwnProperty.call(row,"bncc")){const reset=el("button","Restaurar códigos sugeridos");reset.type="button";reset.className="secondary";reset.onclick=()=>{if(!confirm("Restaurar os códigos do capítulo?"))return;delete row.bncc;row.manual=true;mark();renderRows()};bncc.append(reset)}const comp=el("div"),compLabel=el("label","Competências específicas"),compInput=el("textarea");comp.className="bncc-field";compInput.rows=2;compInput.style.minHeight="44px";compInput.value=competencyValue(current,row);compInput.placeholder="Selecionar competências aplicáveis";compInput.disabled=coord;compInput.maxLength=3000;compInput.oninput=()=>{row.competencies=compInput.value;row.manual=true;mark()};comp.append(compLabel,compInput);if(competencySuggestion(current,row)){comp.append(el("small","Sugestão curricular · validar"));if(!coord&&Object.prototype.hasOwnProperty.call(row,"competencies")){const reset=el("button","Restaurar sugestão");reset.type="button";reset.className="secondary";reset.onclick=()=>{if(!confirm("Restaurar a competência sugerida?"))return;delete row.competencies;mark();renderRows()};comp.append(reset)}}box.append(grid,bncc,comp);host.append(box)}}
-async function load(id,n,discard=false){if(busy)return;if(dirty&&!discard&&!confirm("Existem alterações locais. Trocar de planejamento? A cópia local será mantida.")){$("stage").value=stage;return}busy=true;const g=++loadGeneration;status("Carregando planejamento…");try{const res=await api({action:"load",id,stage:n});if(g!==loadGeneration)return;current=res.assignment;stage=n;version=res.version;dirty=false;outbox=null;conflict=false;const local=coord?null:getLocal();if(!discard&&local?.dirty&&local.plan){plan=local.plan;version=local.version;outbox=local.outbox;dirty=true;conflict=local.version!==res.version&&!(outbox&&res.version===local.version+1)}else{if(!res.plan&&!calendar)throw Error("Calendário indisponível. Não é possível gerar encontros sem a fonte.");plan=res.plan||generate(current,n);if(discard&&!coord)try{localStorage.removeItem(cacheKey())}catch{}}render();status(coord?"Somente leitura":"");if(dirty&&!conflict&&navigator.onLine)saveState("Pendente · clique em Salvar");}catch(e){status(e.message,true);$("stage").value=stage}finally{busy=false}}
+async function load(id,n,discard=false){if(busy)return;if(dirty&&!discard&&!confirm("Existem alterações locais. Trocar de planejamento? A cópia local será mantida.")){$("stage").value=stage;return}busy=true;const g=++loadGeneration;status("Carregando planejamento…");try{const res=await api({action:"load",id,stage:n});if(g!==loadGeneration)return;current=res.assignment;stage=n;current.catalog=stageCatalog(current,n);version=res.version;dirty=false;outbox=null;conflict=false;const local=coord?null:getLocal();if(!discard&&local?.dirty&&local.plan){plan=local.plan;version=local.version;outbox=local.outbox;dirty=true;conflict=local.version!==res.version&&!(outbox&&res.version===local.version+1)}else{if(!res.plan&&!calendar)throw Error("Calendário indisponível. Não é possível gerar encontros sem a fonte.");plan=res.plan||generate(current,n);if(discard&&!coord)try{localStorage.removeItem(cacheKey())}catch{}}render();status(coord?"Somente leitura":"");if(dirty&&!conflict&&navigator.onLine)saveState("Pendente · clique em Salvar");}catch(e){status(e.message,true);$("stage").value=stage}finally{busy=false}}
 async function save(){if(coord||!current||busy||(!dirty&&!outbox&&version>0))return;if(conflict){saveState("Conflito de versões. Baixe sua cópia e carregue a versão do servidor.",true);return}busy=true;try{if(!outbox)outbox={operationId:crypto.randomUUID(),expectedVersion:version,plan:JSON.parse(JSON.stringify(plan))};persist();saveState("Sincronizando…");const res=await api({action:"save",id:current.id,stage,...outbox});version=res.version;const same=JSON.stringify(outbox.plan)===JSON.stringify(plan);outbox=null;dirty=!same;persist();saveState(dirty?"Alterações pendentes":"Salvo no servidor · v"+version);if(dirty)setTimeout(save,250)}catch(e){if(e.status===409)conflict=true;const local=persist();saveState((local?"Cópia local preservada. ":"Não foi possível guardar localmente; baixe uma cópia. ")+e.message,true)}finally{busy=false}}
 $("partial").oninput=()=>{(plan.outlineManual??={}).partial=true;plan.partial=$("partial").value;$("partialPrint").textContent=plan.partial;mark()};$("final").oninput=()=>{(plan.outlineManual??={}).final=true;plan.final=$("final").value;$("finalPrint").textContent=plan.final;mark()};$("stage").onchange=()=>{if(current)load(current.id,Number($("stage").value))};$("save").onclick=save;$("backup").onclick=backup;$("reload").onclick=()=>{if(current&&confirm("Carregar versão do servidor? Baixe sua cópia local antes de descartar as alterações."))load(current.id,stage,true)};$("printNormal").onclick=()=>printPlan(false);$("print").onclick=()=>printPlan(true);$("search").oninput=()=>{if(plan)renderRows()};$("openAll").onclick=()=>document.querySelectorAll("#lessons details").forEach(d=>d.open=true);$("closeAll").onclick=()=>document.querySelectorAll("#lessons details").forEach(d=>d.open=false);$("regenerate").onclick=refreshSuggestions;$("refreshOutlines").onclick=()=>{if(coord||!plan||!calendar||busy)return;if(!confirm("Recalcular os dois roteiros a partir das aulas atuais?"))return;for(const kind of ["partial","final"]){plan[kind]=suggestOutline(current,stage,plan.rows,kind);(plan.autoOutlines??={})[kind]=plan[kind]}plan.outlineManual={};mark();render()};$("undoMove").onclick=()=>{const u=moveUndo;if(!u||coord||u.id!==current.id||u.stage!==stage)return;if(JSON.stringify({rows:plan.rows,remanejamentos:plan.remanejamentos||[]})!==u.after){status("As aulas foram editadas depois do remanejamento; não é possível desfazer sem perder edições.",true);return}const old=JSON.parse(u.before);plan.rows=old.rows;plan.remanejamentos=old.remanejamentos;moveUndo=null;mark();render()};window.addEventListener("online",()=>{if(dirty&&!conflict)save()});window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 (async()=>{try{const r=await fetch("/storage/ensps_db_boletim.json",{cache:"no-store"});if(r.ok){const j=await r.json();calendar=Array.isArray(j.calendars)?j.calendars.find(x=>x.id==="ensps-2027"):j.calendars?.["ensps-2027"]}}catch{}try{if(coord){$("back").href="/coordenacao-planejamento-2027.html";$("back").textContent="← Coordenação";$("identity").textContent="Coordenação · consulta";if(!fixedId)throw Error("Selecione um vínculo na coordenação.");await load(fixedId,1);return}const out=await api({action:"list"});owner=out.teacher;$("identity").textContent=out.teacher;$("chooser").hidden=false;const host=$("choices");for(const a of out.assignments){const b=el("button",a.grade+" · "+a.subject);b.className="choice";b.append(el("small",a.slots.reduce((x,y)=>x+y.periods,0)+" tempos semanais"));b.onclick=()=>load(a.id,1);host.append(b)}status(out.assignments.length?"Selecione uma disciplina.":"Nenhum vínculo cadastrado. Solicite à coordenação a importação.")}catch(e){status(e.message,true)}})();
