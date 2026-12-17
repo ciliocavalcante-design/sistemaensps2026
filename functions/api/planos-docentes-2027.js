@@ -51,7 +51,10 @@ if(!validId(b.id)||!Number.isInteger(b.stage)||b.stage<1||b.stage>4)return reply
 const a=await db.prepare("SELECT a.id,a.teacher_id,a.grade,a.subject,a.slots,a.catalog,t.display_name FROM planning_assignments_2027 a JOIN planning_teachers_2027 t ON t.id=a.teacher_id WHERE a.id=?").bind(b.id).first();
 if(!a||(!isAdmin&&a.teacher_id!==t?.id))return reply({ok:false,error:"Planejamento não localizado."},404);
 const slots=JSON.parse(a.slots);
-if(b.action==="load"){const r=await latest(db,a.id,b.stage);return reply({ok:true,assignment:{id:a.id,grade:a.grade,subject:a.subject,teacherName:a.display_name,slots,catalog:JSON.parse(a.catalog).filter(x=>x.stage===b.stage)},version:r?.version||0,plan:r?JSON.parse(r.payload):null,savedAt:r?.saved_at||null})}
+if(b.action==="load"){const r=await latest(db,a.id,b.stage),all=JSON.parse(a.catalog);
+ const numbered=all.filter(x=>/\b(?:Cap(?:ítulo)?\.?|Aula|Módulo)\s*\d+/i.test(x.title));
+ const annual=a.grade.endsWith("EM")&&all.length>0&&all.every(x=>x.stage===1)&&numbered.length>=16;
+ return reply({ok:true,assignment:{id:a.id,grade:a.grade,subject:a.subject,teacherName:a.display_name,slots,catalog:all.filter(x=>x.stage===b.stage),...(annual?{annualCatalog:all}:{})},version:r?.version||0,plan:r?JSON.parse(r.payload):null,savedAt:r?.saved_at||null})}
 if(b.action==="save"){
  if(!t||a.teacher_id!==t.id)return reply({ok:false,error:"Somente o professor vinculado pode salvar."},403);
  if(!Number.isInteger(b.expectedVersion)||b.expectedVersion<0||!validId(b.operationId)||!validPlan(b.plan,b.stage,slots))return reply({ok:false,error:"Plano ou versão inválida."},400);
