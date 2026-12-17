@@ -23,7 +23,7 @@
   .planning-shell *{box-sizing:border-box}
   .planning-shell > header{background:var(--p-surface);color:var(--p-ink);border-bottom:1px solid var(--p-border);padding:14px clamp(14px,2.5vw,30px);box-shadow:0 4px 18px rgba(0,0,0,.08)}
   .planning-shell .brand{width:100%;max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:12px}
-  .planning-shell .school-logo{width:42px;height:42px;object-fit:contain;background:#fff;padding:3px;border-radius:8px;flex:none}
+  .planning-shell .school-logo{width:58px;height:58px;object-fit:contain;background:transparent;padding:0;border:0;border-radius:0;box-shadow:none;flex:none}
   .planning-shell .brand-copy{flex:1;min-width:0}
   .planning-shell > header h1{font-size:clamp(16px,1.7vw,21px);font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0 0 3px;color:var(--p-ink)}
   .planning-shell .brand-sub,.planning-shell #identity{font-size:12px;color:var(--p-muted);line-height:1.35}
@@ -84,7 +84,7 @@
   .planning-shell [hidden]{display:none!important}
   @media(max-width:650px){
     .planning-shell > header{padding:12px 14px}
-    .planning-shell .brand{gap:9px}.planning-shell .school-logo{width:36px;height:36px}
+    .planning-shell .brand{gap:9px}.planning-shell .school-logo{width:48px;height:48px}
     .planning-shell .theme-toggle{padding:6px 8px;min-height:34px}
     .planning-shell > main{padding:12px 10px 30px}
     .planning-shell .panel{padding:13px;border-radius:12px}
@@ -107,4 +107,11 @@
  .page-index .planning-mobile-link:hover{background:var(--card)}
  .page-index .planning-mobile-link .bnav-icon{font-size:1.12rem}
  .page-index .planning-mobile-link .bnav-label{font-size:.59rem;white-space:nowrap}
+}
+
+/* Brasão sem moldura no menu principal; não interfere nos PDFs. */
+@media screen {
+ .page-index .sidebar-header .sidebar-logo{width:56px;height:56px;object-fit:contain;background:transparent;padding:0;border:0;border-radius:0;box-shadow:none;flex-shrink:0}
+ .page-index .sidebar-header{gap:10px;padding-left:14px;padding-right:12px}
+ .page-index .sidebar-header > div{min-width:0}
 }
