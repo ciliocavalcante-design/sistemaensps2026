@@ -28,6 +28,21 @@ if(request.headers.get("Origin")!==new URL(request.url).origin)return reply({ok:
 let b;try{b=await body(request)}catch{return reply({ok:false,error:"Solicitação inválida ou arquivo muito grande."},400)}
 try{
 const isAdmin=await admin(db,request),t=await teacher(db,request);
+if(b.action==="agendaDay"||b.action==="schedule2027"){
+ if(!isAdmin)return reply({ok:false,error:"Sessão da coordenação necessária."},401);
+ const isDay=b.action==="agendaDay";
+ const stage=isDay?stages.findIndex(([from,to])=>typeof b.date==="string"&&/^2027-\d{2}-\d{2}$/.test(b.date)&&b.date>=from&&b.date<=to)+1:0;
+ if(isDay&&!stage)return reply({ok:false,error:"Data fora das etapas letivas de 2027."},400);
+ const day=isDay?new Date(b.date+"T12:00:00Z").getUTCDay():0;
+ const rows=await db.prepare("SELECT a.id,a.grade,a.subject,a.slots,a.catalog,t.display_name FROM planning_assignments_2027 a JOIN planning_teachers_2027 t ON t.id=a.teacher_id ORDER BY a.grade,a.subject").all();
+ const assignments=(rows.results||[]).map(a=>({id:a.id,grade:a.grade,subject:a.subject,teacherName:a.display_name,slots:JSON.parse(a.slots),...(isDay?{annualCatalog:JSON.parse(a.catalog)}:{})}));
+ if(!isDay)return reply({ok:true,assignments});
+ const eligible=assignments.filter(a=>a.slots.some(s=>s.day===day));
+ const revisions=await db.prepare("SELECT r.assignment_id,r.stage,r.version,CASE WHEN r.stage=? THEN r.payload ELSE NULL END AS payload,json_extract(r.payload,'$.annualCatalogOverride') AS catalog_override FROM planning_docent_revisions_2027 r WHERE r.version=(SELECT MAX(s.version) FROM planning_docent_revisions_2027 s WHERE s.assignment_id=r.assignment_id AND s.stage=r.stage)").bind(stage).all();
+ const byId=new Map();
+ for(const r of revisions.results||[]){if(!byId.has(r.assignment_id))byId.set(r.assignment_id,[]);byId.get(r.assignment_id).push(r)}
+ return reply({ok:true,stage,assignments:eligible.map(a=>{const rs=byId.get(a.id)||[],v=rs.find(r=>r.stage===stage),p=v?.payload?JSON.parse(v.payload):null;return {...a,catalog:a.annualCatalog.filter(c=>c.stage===stage),stageOverrides:Object.fromEntries(rs.filter(r=>r.catalog_override).map(r=>[r.stage,JSON.parse(r.catalog_override)])),version:v?.version||0,plan:p?{rows:p.rows.filter(r=>r.date===b.date)}:null}})});
+}
 if(b.action==="setup"||b.action==="import"||b.action==="overview"){
  if(!isAdmin)return reply({ok:false,error:"Sessão da coordenação necessária."},401);
  if(b.action==="setup"){await db.batch(schema.map(s=>db.prepare(s)));return reply({ok:true})}
