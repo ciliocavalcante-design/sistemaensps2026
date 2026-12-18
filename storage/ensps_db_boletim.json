@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "activeCalendarId": "ensps-2027",
+  "activeCalendarId": "ensps-2026",
   "calendars": [
     {
       "id": "ensps-2026",
@@ -1451,7 +1451,7 @@
       },
       "comunicados": [],
       "settings": {
-        "currentMonth": 10,
+        "currentMonth": 11,
         "currentSelectedEventColor": "green",
         "customSelectedEventColor": "#24d2f5",
         "printColorIntensity": 8,
@@ -1459,7 +1459,7 @@
         "boldEventText": false,
         "startDateContagem": "2026-01-20",
         "endDateContagem": "2026-11-26",
-        "currentTheme": "dark"
+        "currentTheme": "light"
       }
     },
     {
@@ -3098,6 +3098,6 @@
   ],
   "ui": {
     "footerLogo": null,
-    "currentTheme": "dark"
+    "currentTheme": "light"
   }
 }
