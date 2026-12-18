@@ -157,7 +157,7 @@ header{padding:16px 20px}.brand{max-width:1110px;margin:auto;display:flex;align-
 
 <div class="row no-print"><button id="openAll" class="secondary">Abrir tudo</button><button id="closeAll" class="secondary">Fechar tudo</button><button id="undoMove" class="secondary" disabled>Desfazer remanejamento</button></div><label id="searchLabel" class="no-print">Buscar encontro<input id="search" placeholder="Data ou conteúdo"></label><div id="lessons"></div></section></main>
 <section id="printDocument" aria-hidden="true"></section>
-<script src="/assets/js/planejamento-sugestoes-2027.js"></script><script src="/assets/js/planejamento-bncc-2027.js?v=20271216-2"></script><script src="/assets/js/planejamento-curriculo-em-2027.js?v=1"></script><script src="/assets/js/planejamento-curriculo-ef-2027.js?v=1"></script><script src="/assets/js/planejamento-motor-2027.js?v=1"></script><script>"use strict";
+<script src="/assets/js/planejamento-sugestoes-2027.js"></script><script src="/assets/js/planejamento-bncc-2027.js?v=20271216-2"></script><script src="/assets/js/planejamento-curriculo-em-2027.js?v=1"></script><script src="/assets/js/planejamento-curriculo-ef-2027.js?v=1"></script><script src="/assets/js/planejamento-motor-2027.js?v=2"></script><script>"use strict";
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),coord=q.get("coord")==="1",fixedId=q.get("id");
 const ranges=[["2027-01-19","2027-04-09"],["2027-04-12","2027-06-23"],["2027-07-26","2027-10-05"],["2027-10-06","2027-11-25"]];
 const fields=[["content","Capítulo / conteúdo"],["method","Metodologia"],["classwork","Classe"],["homework","Casa"],["notes","Observações"]];
@@ -263,7 +263,6 @@ async function openAnnual(){
 // Annual moves are scoped to a single authorized assignment. Catalogs of origin and destination
 // are saved with both plans in a version-checked atomic operation.
 const clone=v=>JSON.parse(JSON.stringify(v));
-function chapterKey(c){return norm(c?.front||curriculumFront(c?.title||c?.content))+"|"+String(chapterNumber(c?.title||c?.content)||c?.chapter||"")+"|"+norm(catalogTitle(c?.title||c?.content||""))}
 function chapterMatches(c,r){
  if(!r||!r.content)return false;
  const number=chapterNumber(c.title),other=Number(r.chapter||chapterNumber(r.content));

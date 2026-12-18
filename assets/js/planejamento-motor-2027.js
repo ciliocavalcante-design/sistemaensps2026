@@ -491,3 +491,5 @@ function generate(a,n,settings=cfgDefault,skipOutlines=false){
  const partial=outline("partial"),final=outline("final");
  return {outlineMode:outlineMode(settings.outlineMode),partial,final,autoOutlines:{partial,final},rows,settings:{...settings},pendingSuggestions:pending,reviewAlerts,remanejamentos:[]}
 }
+
+function chapterKey(c){return norm(c?.front||curriculumFront(c?.title||c?.content))+"|"+String(chapterNumber(c?.title||c?.content)||c?.chapter||"")+"|"+norm(catalogTitle(c?.title||c?.content||""))}
