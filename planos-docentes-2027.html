@@ -81,7 +81,7 @@ header{padding:16px 20px}.brand{max-width:1110px;margin:auto;display:flex;align-
 
 <div class="row no-print"><button id="openAll" class="secondary">Abrir tudo</button><button id="closeAll" class="secondary">Fechar tudo</button><button id="undoMove" class="secondary" disabled>Desfazer remanejamento</button></div><label id="searchLabel" class="no-print">Buscar encontro<input id="search" placeholder="Data ou conteúdo"></label><div id="lessons"></div></section></main>
 <section id="printDocument" aria-hidden="true"></section>
-<script src="/assets/js/planejamento-sugestoes-2027.js"></script><script src="/assets/js/planejamento-bncc-2027.js?v=20271216-2"></script><script src="/assets/js/planejamento-curriculo-em-2027.js?v=1"></script><script>"use strict";
+<script src="/assets/js/planejamento-sugestoes-2027.js"></script><script src="/assets/js/planejamento-bncc-2027.js?v=20271216-2"></script><script src="/assets/js/planejamento-curriculo-em-2027.js?v=1"></script><script src="/assets/js/planejamento-curriculo-ef-2027.js?v=1"></script><script>"use strict";
 const $=id=>document.getElementById(id),q=new URLSearchParams(location.search),coord=q.get("coord")==="1",fixedId=q.get("id");
 const ranges=[["2027-01-19","2027-04-09"],["2027-04-12","2027-06-23"],["2027-07-26","2027-10-05"],["2027-10-06","2027-11-25"]];
 const fields=[["content","Capítulo / conteúdo"],["method","Metodologia"],["classwork","Classe"],["homework","Casa"],["notes","Observações"]];
@@ -264,22 +264,44 @@ function emCatalog(a){
    const title=(multi?front+" · ":"")+(a.grade==="3º EM"?"Aula ":"Cap. ")+c.chapter+" – "+c.topic;
    const matched=original.find(x=>chapterNumber(x.title)===c.chapter&&(!multi||norm(curriculumFront(x.title))===norm(front))&&clean(x.title)===clean(c.topic));
    const stage=EM_STAGE_CHAPTERS.findIndex(([lo,hi])=>c.chapter>=lo&&c.chapter<=hi)+1;
-   out.push({stage,title,front:multi?front:"",book:matched?.book||"Livro SAS",pages:matched?.pages||"",activities:matched?.activities||"",notes:matched?.notes||"Referência curricular SAS; páginas e atividades a conferir."})
+   out.push({stage,title,front:multi?front:"",book:matched?.book||bookLabel(c.book),pages:matched?.pages||"",activities:matched?.activities||"",notes:matched?.notes||"Programa SAS: p. "+c.page+" (referência curricular, não página do livro).",programPage:c.page})
   }
  }
  // Interleave fronts by number, maintaining the sequence within each front.
  out.sort((x,y)=>chapterNumber(x.title)-chapterNumber(y.title)||x.front.localeCompare(y.front,"pt-BR",{numeric:true}));
  return out
 }
-function stageCatalog(a,n){
- if(Array.isArray(a.stageOverrides?.[n]))return a.stageOverrides[n];
- if(!a.grade.endsWith("EM"))return a.annualCatalog?a.annualCatalog.filter(c=>c.stage===n):a.catalog||[];
+function bookLabel(b){return /^L\d+$/.test(b||"")?"Livro "+b.slice(1):b==="LU"?"Livro único":b==="Suplementar"?"Material suplementar":b||"Livro SAS"}
+function uniqueActivities(...values){return [...new Set(values.flatMap(v=>String(v||"").split(/;\s*/)).map(x=>x.trim()).filter(Boolean))].join("; ").slice(0,1500)}
+function efCatalog(a){
+ const source=window.ENSPS_EF_CURRICULUM_2027?.[a.grade+"|"+a.subject],original=a.annualCatalog||a.catalog||[];
+ if(!source?.length)return original;
+ const result=source.map(c=>{
+  const match=original.find(x=>chapterNumber(x.title)===c.chapter&&!curriculumFront(x.title));
+  const title=c.title||match&&cleanChapterTitle(match.title)||c.topic.split(" — ").at(-1).split(";").slice(0,3).join("; ");
+  const stage=c.chapter<=5?1:c.chapter<=10?2:c.chapter<=13?3:4;
+  return {stage,title:"Cap. "+c.chapter+" – "+title,front:"",book:bookLabel(c.book),pages:c.pages||match?.pages||"",activities:uniqueActivities(c.activities,match?.activities),notes:[c.notes,match?.notes,"Programa SAS: p. "+c.page+" (referência curricular, não página do livro).",!c.title&&!match?"Tema conforme objetos de conhecimento; título editorial a confirmar.":""].filter(Boolean).join(" · ").slice(0,1000),curriculumTopic:c.topic,programPage:c.page}
+ });
+ return [...result,...original.filter(c=>chapterNumber(c.title)===null||!source.some(u=>u.chapter===chapterNumber(c.title)))]
+}
+function baseStageCatalog(a,n){
+ if(!a.grade.endsWith("EM"))return efCatalog(a).filter(c=>c.stage===n);
  if(a.grade==="3º EM"){const {units}=thirdStageSlice(a,n),extras=(a.annualCatalog||a.catalog||[]).filter(x=>chapterNumber(x.title)===null&&x.stage===n);return [...units.map(x=>({...x,stage:n})),...extras]}
  const [lo,hi]=EM_STAGE_CHAPTERS[n-1],all=emCatalog(a);
  const numbered=all.filter(x=>{const c=chapterNumber(x.title);return c!==null&&c>=lo&&c<=hi});
  // Preserve non-numbered supplementary material already assigned to the stage.
  const extras=(a.annualCatalog||a.catalog||[]).filter(x=>chapterNumber(x.title)===null&&x.stage===n);
  return [...numbered.map(x=>({...x,stage:n})),...extras];
+}
+function stageCatalog(a,n){
+ const overrides=a.stageOverrides||{},base=baseStageCatalog(a,n);
+ if(!Object.keys(overrides).length)return base;
+ const all=[1,2,3,4].flatMap(k=>baseStageCatalog(a,k));
+ const key=c=>norm(c.front||curriculumFront(c.title))+"|"+String(chapterNumber(c.title)||c.title);
+ const present=new Set(Object.values(overrides).flatMap(v=>Array.isArray(v)?v:[]).map(key));
+ if(!Array.isArray(overrides[n]))return base.filter(c=>!present.has(key(c)));
+ const existing=overrides[n].map(c=>{const ref=all.find(x=>key(x)===key(c));return ref?{...ref,...c,pages:ref.pages||c.pages,activities:uniqueActivities(ref.activities,c.activities),curriculumTopic:ref.curriculumTopic,programPage:ref.programPage}:c});
+ return [...existing,...base.filter(c=>!present.has(key(c)))];
 }
 function emOverflow(a,n){
  if(n!==4||!a.grade.endsWith("EM"))return [];
@@ -305,6 +327,41 @@ function scheduleRows(a,n){
  }
  return rows
 }
+function pageInterval(value){const m=String(value||"").trim().match(/^(?:p(?:ág)?\.?\s*)?(\d+)(?:\s*[-–—]\s*(\d+))?$/i);if(!m)return null;const first=+m[1],last=+(m[2]||m[1]);return first>0&&last>=first&&last-first<1000?[first,last]:null}
+function pageLabel(a,b){return "Pág. "+a+(b>a?"–"+b:"")}
+function allocateChapterRows(units,normal,weight){
+ const groups=units.map(c=>({c,rows:[],load:pageInterval(c.pages)?pageInterval(c.pages)[1]-pageInterval(c.pages)[0]+1:0}));
+ const known=groups.filter(g=>g.load),typical=known.length?known.reduce((sum,g)=>sum+g.load,0)/known.length:1;
+ for(const g of groups)if(!g.load)g.load=typical;
+ let index=0;
+ for(let i=0;i<groups.length&&index<normal.length;i++){
+  const g=groups[i],left=groups.length-i-1,remaining=normal.length-index;
+  const max=Math.max(1,remaining-left),sum=groups.slice(i).reduce((t,v)=>t+v.load,0);
+  const cap=normal.slice(index).reduce((t,v)=>t+weight(v),0),target=cap*g.load/sum;
+  let used=0;
+  while(g.rows.length<max&&index<normal.length){
+   const row=normal[index],w=weight(row);
+   if(g.rows.length&&Math.abs(used-target)<=Math.abs(used+w-target))break;
+   g.rows.push(row);index++;used+=w;
+  }
+  if(i===groups.length-1)while(index<normal.length)g.rows.push(normal[index++]);
+ }
+ return groups
+}
+function distributePages(group,weight){
+ const {c,rows}=group,range=pageInterval(c.pages);if(!range||!rows.length)return;
+ const total=rows.reduce((t,r)=>t+weight(r),0),count=range[1]-range[0]+1;
+ let pos=0,used=0;
+ for(const row of rows){
+  used+=weight(row);const next=Math.min(count,Math.round(used*count/total));
+  row.classwork=next>pos?bookLabel(c.book)+" · "+pageLabel(range[0]+pos,range[0]+next-1):"Atividade no caderno · revisão do capítulo";
+  pos=next;
+ }
+}
+function verifiedPageOnly(value){
+ const v=String(value||""),refs=[...v.matchAll(/\b(?:LA|AS|Livro do Aluno|Livro SAS|Atividades suplementares)\s*(?:·\s*)?(?:pp?|pág(?:s)?)\.?\s*(\d+(?:\s*[-–—]\s*\d+)?)/gi)];
+ return [...new Set(refs.map(m=>(/^(AS|Atividades suplementares)/i.test(m[0])?"Atividades suplementares":"Livro SAS")+" · Pág. "+m[1]))].join("; ")
+}
 function generate(a,n,settings=cfgDefault){
  const rows=scheduleRows(a,n),exams=examDates(a,n),cat=stageCatalog(a,n),source=sourceRows(a,n);
  const third=a.grade==="3º EM",thirdRequired=third?cat.filter(c=>chapterNumber(c.title)!==null).length:0;
@@ -320,7 +377,25 @@ function generate(a,n,settings=cfgDefault){
  }
  const normal=rows.filter(r=>r.kind==="conteudo"),weight=r=>r.periods-(r.reviewPeriods||0),total=normal.reduce((sum,r)=>sum+weight(r),0);
  const shared=a.grade.endsWith("EF")&&["LPT","Gramática"].includes(a.subject);let used=0;const pending=[];
- if(source.length){
+ if(a.grade.endsWith("EF")&&cat.some(c=>chapterNumber(c.title)!==null)&&window.ENSPS_EF_CURRICULUM_2027?.[a.grade+"|"+a.subject]){
+  const units=cat.filter(c=>chapterNumber(c.title)!==null),groups=allocateChapterRows(units,normal,weight);
+  for(const g of groups){
+   const {c,rows:assigned}=g,num=chapterNumber(c.title);
+   if(!assigned.length){pending.push({content:c.title,method:"",classwork:c.pages?bookLabel(c.book)+" · Pág. "+c.pages:"",homework:"Atividade no caderno",notes:"Conteúdo não alocado; reprogramar."});continue}
+   const detailed=source.filter(u=>Number(u.chapter)===num);
+   for(let i=0;i<assigned.length;i++){
+    const row=assigned[i],unit=detailed.length?detailed[Math.min(detailed.length-1,Math.floor(i*detailed.length/assigned.length))]:null;
+    row.chapter=String(num);row.front=c.front||"";
+    row.content=c.title+(unit?" — "+unit.content:"");
+    row.method=unit?.method||(a.subject==="LPT"?"Leitura, interpretação e discussão orientada":"Exposição dialogada e prática orientada");
+    row.classwork=verifiedPageOnly(unit?.classwork)||"Atividade no caderno";
+    row.homework=verifiedPageOnly(unit?.homework)||"Atividade no caderno";
+    if(!c.pages&&!unit?.classwork)row.notes=add(row.notes,"Paginação do livro a conferir.");
+    if(row.reviewPeriods)row.method=add(row.method,"Reservar "+row.reviewPeriods+" tempo(s) à revisão.");
+   }
+   distributePages(g,weight);
+  }
+ }else if(source.length){
   // Preserve the source sequence. If time runs out, keep unallocated proposals visible.
   let index=0;
   for(const r of normal){
@@ -348,7 +423,7 @@ function generate(a,n,settings=cfgDefault){
    row.content=row.curriculumUnits.map(c=>c.content).join("\n");
    row.method="Exposição dialogada e prática orientada";
    row.classwork=selected.map(c=>c.pages?c.title+" · "+(c.book||"Livro SAS")+" · Pág. "+c.pages:c.title+" · selecionar atividades do Livro SAS").join("\n");
-   row.homework=settings.more?selected.map(c=>c.activities?c.title+" · "+c.activities:c.title+" · fixação e questões do ENEM").join("\n"):"Revisar os conteúdos e refazer questões com dificuldade.";
+   row.homework="Atividade no caderno";
    row.notes=add(row.notes,[...new Set(selected.map(c=>c.notes).filter(Boolean))].join("\n"));
    if(row.reviewPeriods)row.method=add(row.method,"Reservar "+row.reviewPeriods+" tempo(s) à revisão.")
   }
@@ -372,9 +447,10 @@ function generate(a,n,settings=cfgDefault){
    const front=shared?(a.subject==="Gramática"?" — análise linguística":" — leitura e interpretação"):"";
    r.content=c.title+front;r.method=shared?(a.subject==="Gramática"?"Exposição dialogada e prática guiada":"Leitura, interpretação e discussão orientada"):"Exposição dialogada e prática";
    r.classwork=c.pages?(c.book||"Livro SAS")+" · páginas de referência "+c.pages+(shared?" · seção da frente":" · selecionar itens"):"Selecionar atividade · Pág. a conferir.";
-   r.homework=settings.more&&c.activities?"Selecionar "+(r.periods>1?"atividades de fixação e aplicação":"itens de fixação")+" entre: "+c.activities:"Revisar o conteúdo e refazer itens com dificuldade.";
+   r.homework="Atividade no caderno";
    r.notes=[r.notes,c.notes,"Distribuição sugerida · validar."].filter(Boolean).join("\n");if(r.reviewPeriods)r.method=add(r.method,"Reservar "+r.reviewPeriods+" tempo(s) à revisão.");used+=weight(r)
   }
+  for(const c of units){const assigned=normal.filter(r=>String(r.chapter)===String(chapterNumber(c.title))&&norm(r.front)===norm(c.front||curriculumFront(c.title)));if(chapterNumber(c.title)!==null)distributePages({c,rows:assigned},weight)}
   for(const c of units.slice(last+1))pending.push({content:c.title,method:"",classwork:c.pages?materialText((c.book||"Livro SAS")+" · Pág. "+c.pages):"",homework:"",notes:"Conteúdo não alocado; reprogramar sem saltar capítulos."});
   if(sequence.length&&extras.length&&last===units.length-1&&normal.length>units.length){
    const r=normal[normal.length-1];r.notes=add(r.notes,"Complementos disponíveis: "+extras.map(x=>x.title).join("; "))
@@ -382,7 +458,7 @@ function generate(a,n,settings=cfgDefault){
  }else for(const r of normal){r.content="Planejamento docente pendente";r.method="";r.notes=add(r.notes,"Sem referência nesta etapa.")}
  pending.push(...emOverflow(a,n));
  function outline(kind){return suggestOutline(a,n,rows,kind,exams)}
- for(const r of rows){for(const [field] of fields)r[field]=field==="notes"?shortNote(r[field]):materialText(r[field])}
+ for(const r of rows){if(r.kind==="conteudo"){if(!r.homework?.trim())r.homework="Atividade no caderno";if(!r.classwork?.trim())r.classwork="Atividade no caderno"}for(const [field] of fields)r[field]=field==="notes"?shortNote(r[field]):materialText(r[field])}
  for(const r of pending){for(const [field] of fields)r[field]=field==="notes"?shortNote(r[field]):materialText(r[field])}
  return {partial:outline("partial"),final:outline("final"),autoOutlines:{partial:outline("partial"),final:outline("final")},rows,settings:{...settings},pendingSuggestions:pending,reviewAlerts,remanejamentos:[]}
 }
@@ -429,7 +505,7 @@ function renderBank(){
   div.append(el("strong",bankLabel(c)));
   const ref=materialText([c.book,c.pages?"Pág. "+c.pages:"",c.activities].filter(Boolean).join(" · "));
   if(ref)div.append(el("p",ref));
-  if(!c.pages&&!c.activities)div.append(el("small","Páginas e atividades a conferir."));
+  if(c.curriculumTopic)div.append(el("small",c.curriculumTopic));if(!c.pages)div.append(el("small","Paginação do livro a conferir."));if(c.programPage)div.append(el("small","Programa das Coleções · p. "+c.programPage+" (currículo)"));
   cats.append(div)
  }
  $("bankStatus").textContent=entries.length?entries.length+" referência(s)":"Sem referências para o filtro."
