@@ -205,9 +205,9 @@ function assessmentArea(a){
 }
 function examDates(a,n,cal=calendar,allDays=false){
  const g=a.grade,sub=norm(a.subject),ef=g.endsWith("EF"),area=assessmentArea(a),ev=cal?.events||{},[from,to]=ranges[n-1],out={partial:[],final:[]};
- const category=ef?(sub==="gramatica"||sub==="filosofia"?"gram":sub==="lpt"||sub==="redacao"?"red":/matematica|historia/.test(sub)?"mat":/geografia|ingles/.test(sub)?"geo":sub==="quimica"?"qui":/ciencias|paradid|biologia|fisica/.test(sub)?"cie":""):area;
+ const category=ef?(/educacao fisica|ed\.?\s*fisica/.test(sub)?"":sub==="gramatica"||sub==="filosofia"?"gram":sub==="lpt"||sub==="redacao"?"red":/matematica|historia/.test(sub)?"mat":/geografia|ingles/.test(sub)?"geo":sub==="quimica"?"qui":/ciencias|paradid|biologia|fisica/.test(sub)?"cie":""):area;
  const dates=Object.entries(ev).sort().filter(([d])=>d>=from&&d<=to);
- const hasExplicitChem=kind=>dates.some(([,es])=>es.some(e=>{const t=norm(e.text);return (kind==="partial"?/av\. parcial/:/av\. bim/).test(t)&&/(?:^| - )ef(?: ii)?(?: -)?\s+[^()]*\bqui(?:m)?\b/.test(t)}));
+ const hasExplicitChem=kind=>dates.some(([,es])=>es.some(e=>{const t=norm(e.text);return (kind==="partial"?/av\. parcial/:/av\. bim/).test(t)&&/\bef(?: ii)?\s*(?:-\s*)?[^()]*\bqui(?:m)?\b/.test(t)}));
  for(const [date,events] of dates){
   for(const event of events){
    const t=norm(event.text),kind=/av\. parcial/.test(t)?"partial":/av\. bim/.test(t)?"final":null;
@@ -231,13 +231,13 @@ function examDates(a,n,cal=calendar,allDays=false){
      }
     }
    }else if(category){
-    const segment=t.match(/(?:^| - )ef(?: ii)?(?: -)?\s+(.+?)(?: - | \(|$)/)?.[1]||"";
+    const segment=t.match(/\bef(?: ii)?\s*(?:-\s*)?(.+?)(?: - | \(|$)/)?.[1]||"";
     if(g==="9º EF"&&/sim\s+(ling|hum|mat|cie)/.test(segment)){
      const sim=sub==="lpt"||sub==="gramatica"||sub==="ingles"||sub==="redacao"?"ling":sub==="filosofia"||sub==="historia"||sub==="geografia"?"hum":sub==="matematica"?"mat":"cie";
      match=segment.includes("sim "+sim);
      // Filosofia and paradidático have explicit EF components outside the simulated areas.
      if(sub==="filosofia"||sub==="paradidatico")match=sub==="filosofia"?/filo/.test(segment):/parad|pard/.test(segment);
-    }else if(category==="red")match=/redacao|ef ii - red\//.test(t)&&!/3[ºo]\s*ano/.test(t);
+    }else if(category==="red")match=/redacao/.test(t)&&!/3[ºo]\s*ano/.test(t)||/\bred\b/.test(segment);
     else if(sub==="quimica")match=/\bqui(?:m)?\b/.test(segment)||!hasExplicitChem(k)&&/cie/.test(segment);
     else match=segment.includes(category);
    }
@@ -338,7 +338,8 @@ function outlineContent(value,a,n,kind,exams=examDates(a,n)){
 }
 function suggestOutline(a,n,rows,kind,exams=examDates(a,n),mode="full"){
  const entries=exams[kind];
- if(!entries.length)return kind==="partial"&&n===4&&a.grade!=="3º EM"?"Feira Científica (substitui a parcial).":"Sem avaliação específica identificada no calendário." ;
+ if(!entries.length)return kind==="partial"&&n===4&&a.grade!=="3º EM"?"Feira Científica (substitui a parcial).":"Sem avaliação específica identificada no calendário.";
+ if(/paradid/i.test(a.subject)&&!rows.some(r=>r.chapter))return "Livro paradidático da etapa — leitura e interpretação (título e páginas após definição da coordenação).";
  const date=entries[0].date,cut=new Date(date+"T12:00:00Z");cut.setUTCDate(cut.getUTCDate()-14);const limit=cut.toISOString().slice(0,10);
  const active=rows.filter(r=>r.chapter&&r.kind!=="diagnostico"&&!["avaliacao","revisao","falta","cancelada","substituicao"].includes(r.status)&&r.date<date&&r.content&&!/^Aula alterada|Planejamento docente pendente/i.test(r.content)).flatMap(r=>validCurriculumUnits(r).length?validCurriculumUnits(r).map(u=>({...r,...u,curriculumUnits:undefined})): [r]);
  const previous=kind==="final"&&exams.partial.length&&!(a.grade==="3º EM"&&n===4)?exams.partial[0].date:null;
@@ -347,14 +348,25 @@ function suggestOutline(a,n,rows,kind,exams=examDates(a,n),mode="full"){
  // Beginning-of-year exception: the content delivery deadline can precede the first SAS lesson.
  const early=n===1&&kind==="partial"&&limit<"2027-01-25";
  if(early)selected=available;
+ // For a partial whose deadline precedes the stage, use prior-stage revision, not new content after the deadline.
+ let prior=false;
+ if(!selected.length&&kind==="partial"&&n>1&&limit<ranges[n-1][0]){
+  const previousPlan=generate(a,n-1,cfgDefault,true);
+  const eligible=previousPlan.rows.filter(r=>r.chapter&&r.kind==="conteudo"&&r.date<=limit&&r.content).flatMap(r=>validCurriculumUnits(r).length?validCurriculumUnits(r).map(u=>({...r,...u,curriculumUnits:undefined})): [r]);
+  // Last planned chapter(s) per front, with actual subtopics in the eligible encounters.
+  const latestByFront=new Map();
+  for(const row of eligible)latestByFront.set(row.front||curriculumFront(row.content),String(row.chapter));
+  selected=eligible.filter(row=>latestByFront.get(row.front||curriculumFront(row.content))===String(row.chapter));
+  prior=selected.length>0;
+ }
  const cumulative=kind==="final"&&!selected.length&&active.some(r=>r.date<=limit);
  if(cumulative)selected=active.filter(r=>r.date<=limit);
  // Do not fabricate content for an evaluation with no eligible instructional meeting.
  const grouped=new Map();for(const row of selected){const key=(row.front||curriculumFront(row.content))+"|"+row.chapter;if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(row)}
- const caps=[...grouped.values()].map(rs=>chapterLabel(a,n,rs[0].chapter,rs,mode));
- if(!caps.length)return "Sem conteúdo elegível antes de "+formatDate(limit)+". Conferir cronograma e roteiro com a coordenação.";
+ const caps=[...grouped.values()].map(rs=>chapterLabel(a,prior?n-1:n,rs[0].chapter,rs,mode));
+ if(!caps.length){if(early)return "Avaliação inicial — conhecimentos prévios"+(norm(a.subject)==="redacao"?" e produção textual diagnóstica":norm(a.subject)==="lpt"?" e leitura/interpretação":"")+". Sem capítulo novo previsto antes da prova.";return "Sem conteúdo elegível antes de "+formatDate(limit)+". Conferir cronograma e roteiro com a coordenação."}
  const result=caps.join(";\n");
- return (cumulative?"Retomada dos conteúdos já previstos:\n":"")+result+(early?"\nProposta inicial · confirmar extensão.":"")
+ return (prior?"Retomada prevista da etapa anterior · confirmar conteúdo ministrado:\n":cumulative?"Retomada dos conteúdos já previstos:\n":"")+result+(early?"\nAvaliação inicial · confirmar extensão.":"")
 }
 // Keep annual books in order; never use proportional jumps across chapter numbers.
 function chapterNumber(title){const m=String(title||"").match(/\b(?:Cap(?:ítulo)?\.?|Aula|Módulo)\s*(\d+)(?=\s|[.·:–—-]|$)/i);return m?Number(m[1]):null}
@@ -516,6 +528,7 @@ function activityReferences(c){
  }
  return groups
 }
+function compactPages(pages){const ranges=[];for(const p of pages){const last=ranges.at(-1);if(last&&p===last[1]+1)last[1]=p;else ranges.push([p,p])}return ranges.map(([lo,hi])=>pageLabel(lo,hi)).join("; ")}
 function proposedHome(c){const p=activityReferences(c).proposed;return bookLabel(c.book)+" · Atividades propostas"+(p.length?" · "+p.map(x=>(x.startOnly?"a partir da ":"")+pageLabel(x.lo,x.hi)).join("; "):" (páginas a conferir)")}
 function distributeEMActivities(a,rows,cat){
  if(!a.grade.endsWith("EM")||/educacao fisica|projeto de vida|paradid/.test(norm(a.subject)))return;
@@ -525,24 +538,32 @@ function distributeEMActivities(a,rows,cat){
   if(!assigned.length)continue;
   const refs=activityReferences(c),ap=refs.proposed,cl=refs.classwork;
   const blocks=[...new Set(ap.filter(x=>!x.startOnly).flatMap(x=>Array.from({length:x.hi-x.lo+1},(_,i)=>x.lo+i)))].sort((x,y)=>x-y);
-  const startOnly=ap.filter(x=>x.startOnly);
+  const startOnly=ap.filter(x=>x.startOnly),interval=pageInterval(c.pages),excluded=new Set(blocks);
+  const reading=interval?Array.from({length:interval[1]-interval[0]+1},(_,i)=>interval[0]+i).filter(p=>!excluded.has(p)&&!startOnly.some(x=>p>=x.lo)):[];
   const total=assigned.reduce((v,r)=>v+Math.max(1,r.periods-(r.reviewPeriods||0)),0);
-  let progress=0,pos=0;
+  let progress=0,pos=0,readingPos=0;
   for(const row of assigned){
    const grouped=validCurriculumUnits(row).length>1;
    const weight=Math.max(1,row.periods-(row.reviewPeriods||0));progress+=weight;
    const next=Math.round(blocks.length*progress/total),slice=blocks.slice(pos,next);pos=next;
-   const compact=[];for(const p of slice){const last=compact.at(-1);if(last&&p===last[1]+1)last[1]=p;else compact.push([p,p])}
-   let home=compact.length?bookLabel(c.book)+" · Atividades propostas · "+compact.map(([lo,hi])=>pageLabel(lo,hi)).join("; "):startOnly.length?bookLabel(c.book)+" · Atividades propostas · "+startOnly.map(x=>"a partir da "+pageLabel(x.lo,x.hi)).join("; "):blocks.length?"Atividade no caderno":"Livro SAS · Atividades propostas do capítulo (páginas a conferir)";
+   const compact=compactPages(slice),readingNext=Math.round(reading.length*progress/total),readingSlice=reading.slice(readingPos,readingNext);readingPos=readingNext;
+   let home=compact?bookLabel(c.book)+" · Atividades propostas · "+compact:startOnly.length?bookLabel(c.book)+" · Atividades propostas · "+startOnly.map(x=>"a partir da "+pageLabel(x.lo,x.hi)).join("; "):blocks.length?"Atividade no caderno":"Livro SAS · Atividades propostas do capítulo (páginas a conferir)";
    if(/redacao|praticas de producao textual/.test(norm(a.subject))&&!ap.length)home="Produção textual no caderno";
    if(grouped){if(!row.emHomeworkParts)row.emHomeworkParts=[];row.emHomeworkParts.push(c.title+" · "+home)}
    else row.homework=home;
-   if(cl.length&&!grouped){const index=assigned.indexOf(row),selected=cl.filter((_,i)=>Math.min(assigned.length-1,Math.floor(i*assigned.length/cl.length))===index);if(selected.length)row.classwork=bookLabel(c.book)+" · "+selected.map(x=>x.label+" · "+pageLabel(x.lo,x.hi)).join("; ")}
+   if(!grouped&&(interval&&ap.length||cl.length)){
+    const index=assigned.indexOf(row),selected=cl.filter((_,i)=>Math.min(assigned.length-1,Math.floor(i*assigned.length/cl.length))===index);
+    const parts=[];
+    if(interval&&ap.length){if(readingSlice.length)parts.push(compactPages(readingSlice))}
+    else if(interval)parts.push(row.classwork.replace(/^.*? · /,""));
+    if(selected.length)parts.push(...selected.map(x=>x.label+" · "+pageLabel(x.lo,x.hi)));
+    row.classwork=parts.length?bookLabel(c.book)+" · "+parts.join("; "):"Atividade no caderno"
+   }
   }
  }
  for(const row of rows){if(row.emHomeworkParts){row.homework=row.emHomeworkParts.join("\n");delete row.emHomeworkParts}}
 }
-function generate(a,n,settings=cfgDefault){
+function generate(a,n,settings=cfgDefault,skipOutlines=false){
  const rows=scheduleRows(a,n),exams=examDates(a,n),cat=stageCatalog(a,n),source=sourceRows(a,n);
  const third=a.grade==="3º EM",thirdRequired=third?cat.filter(c=>chapterNumber(c.title)!==null).length:0;
  const reviewAlerts=[];
@@ -638,10 +659,11 @@ function generate(a,n,settings=cfgDefault){
  }else for(const r of normal){r.content="Planejamento docente pendente";r.method="";r.notes=add(r.notes,"Sem referência nesta etapa.")}
  distributeEMActivities(a,rows,cat);
  pending.push(...emOverflow(a,n));
- function outline(kind){return suggestOutline(a,n,rows,kind,exams,outlineMode(settings.outlineMode))}
+ function outline(kind){return skipOutlines?"":suggestOutline(a,n,rows,kind,exams,outlineMode(settings.outlineMode))}
  for(const r of rows){if(r.kind==="conteudo"&&!/paradid/i.test(a.subject)){if(!r.homework?.trim())r.homework="Atividade no caderno";if(!r.classwork?.trim())r.classwork="Atividade no caderno"}for(const [field] of fields)r[field]=field==="notes"?shortNote(r[field]):materialText(r[field])}
  for(const r of pending){for(const [field] of fields)r[field]=field==="notes"?shortNote(r[field]):materialText(r[field])}
- return {outlineMode:outlineMode(settings.outlineMode),partial:outline("partial"),final:outline("final"),autoOutlines:{partial:outline("partial"),final:outline("final")},rows,settings:{...settings},pendingSuggestions:pending,reviewAlerts,remanejamentos:[]}
+ const partial=outline("partial"),final=outline("final");
+ return {outlineMode:outlineMode(settings.outlineMode),partial,final,autoOutlines:{partial,final},rows,settings:{...settings},pendingSuggestions:pending,reviewAlerts,remanejamentos:[]}
 }
 function rowKey(r){return r.date+" "+r.start}
 function refreshSuggestions(){if(coord||!plan||busy||!calendar)return;const settings={more:$("more").checked,review:Number($("reviewCount").value)},excluded=new Set(plan.annualTransferredIn||[]),input=excluded.size?{...current,excludeChapterKeys:[...excluded]}:current,next=generate(input,stage,settings);if(!confirm("Atualizar apenas sugestões automáticas não editadas ou campos pendentes? As aulas já registradas serão preservadas."))return;
