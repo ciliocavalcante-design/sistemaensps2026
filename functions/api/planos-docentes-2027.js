@@ -19,7 +19,7 @@ const validCatalog=a=>Array.isArray(a)&&a.length<=200&&a.every(x=>x&&str(x.title
 async function admin(db,r){const t=cookie(r,"__Host-ensps-plan2027-admin");if(!validToken(t))return false;return !!await db.prepare("SELECT token_hash FROM planning_admin_sessions_2027 WHERE token_hash=? AND expires_at>?").bind(await hash(t),now()).first()}
 async function teacher(db,r){const t=cookie(r,"__Host-ensps-plan2027");if(!validToken(t))return null;return db.prepare("SELECT t.id,t.display_name FROM planning_access_2027 a JOIN planning_teachers_2027 t ON t.id=a.teacher_id WHERE a.token_hash=? AND a.kind='session' AND a.expires_at>? AND t.active=1").bind(await hash(t),now()).first()}
 async function body(r){if(!r.headers.get("Content-Type")?.startsWith("application/json"))throw Error("Formato inválido");const rd=r.body?.getReader();if(!rd)throw Error("Corpo vazio");let length=0;const chunks=[];try{while(true){const x=await rd.read();if(x.done)break;length+=x.value.length;if(length>1800000){await rd.cancel();throw Error("Arquivo muito grande")}chunks.push(x.value)}}finally{rd.releaseLock()}const buf=new Uint8Array(length);let n=0;for(const x of chunks){buf.set(x,n);n+=x.length}const v=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(buf));if(!v||typeof v!=="object"||Array.isArray(v))throw Error("Inválido");return v}
-function validPlan(p,stage,slots){if(!p||!Array.isArray(p.rows)||p.rows.length>160||!str(p.partial,5000)||!str(p.final,5000))return false;const [from,to]=stages[stage-1];const seen=new Set();return p.rows.every(r=>{if(!r||!str(r.date,10)||! /^\d{4}-\d{2}-\d{2}$/.test(r.date)||r.date<from||r.date>to||!str(r.start,5)||!str(r.end,5)||!Number.isInteger(r.periods))return false;const d=new Date(r.date+"T12:00:00Z");if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==r.date||!slots.some(s=>s.day===d.getUTCDay()&&s.start===r.start&&s.end===r.end&&s.periods===r.periods))return false;const k=r.date+" "+r.start;if(seen.has(k))return false;seen.add(k);return ["content","method","classwork","homework","notes"].every(f=>str(r[f],4000))&&(r.bncc===undefined||str(r.bncc,3000))&&(r.competencies===undefined||str(r.competencies,3000))&&["prevista","realizada","revisao","falta","cancelada","parcial","avaliacao","substituicao"].includes(r.status)})}
+function validPlan(p,stage,slots){if(!p||!Array.isArray(p.rows)||p.rows.length>160||!str(p.partial,5000)||!str(p.final,5000)||(p.annualCatalogOverride!==undefined&&(!validCatalog(p.annualCatalogOverride)||p.annualCatalogOverride.some(c=>c.stage!==stage))))return false;const [from,to]=stages[stage-1];const seen=new Set();return p.rows.every(r=>{if(!r||!str(r.date,10)||! /^\d{4}-\d{2}-\d{2}$/.test(r.date)||r.date<from||r.date>to||!str(r.start,5)||!str(r.end,5)||!Number.isInteger(r.periods))return false;const d=new Date(r.date+"T12:00:00Z");if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==r.date||!slots.some(s=>s.day===d.getUTCDay()&&s.start===r.start&&s.end===r.end&&s.periods===r.periods))return false;const k=r.date+" "+r.start;if(seen.has(k))return false;seen.add(k);return ["content","method","classwork","homework","notes"].every(f=>str(r[f],4000))&&(r.bncc===undefined||str(r.bncc,3000))&&(r.competencies===undefined||str(r.competencies,3000))&&["prevista","realizada","revisao","falta","cancelada","parcial","avaliacao","substituicao"].includes(r.status)})}
 async function latest(db,id,stage){return db.prepare("SELECT version,payload,saved_at FROM planning_docent_revisions_2027 WHERE assignment_id=? AND stage=? ORDER BY version DESC LIMIT 1").bind(id,stage).first()}
 export async function onRequest({request,env}){
 const db=env.PLANNING_DB;if(!db)return reply({ok:false,error:"Banco indisponível."},503);
@@ -53,17 +53,36 @@ if(!a||(!isAdmin&&a.teacher_id!==t?.id))return reply({ok:false,error:"Planejamen
 const slots=JSON.parse(a.slots);
 if(b.action==="load"||b.action==="annual"){
  const all=JSON.parse(a.catalog);
- const assignment={id:a.id,grade:a.grade,subject:a.subject,teacherName:a.display_name,slots,catalog:all.filter(x=>x.stage===b.stage),annualCatalog:all};
- if(b.action==="annual"){
-  const revisions=await db.batch(stages.map((_,i)=>db.prepare("SELECT version,payload,saved_at FROM planning_docent_revisions_2027 WHERE assignment_id=? AND stage=? ORDER BY version DESC LIMIT 1").bind(a.id,i+1)));
-  return reply({ok:true,assignment,stages:revisions.map((res,i)=>{const r=res.results?.[0];return {stage:i+1,version:r?.version||0,plan:r?JSON.parse(r.payload):null,savedAt:r?.saved_at||null}})})
+ const revisions=await db.batch(stages.map((_,i)=>db.prepare("SELECT version,payload,saved_at FROM planning_docent_revisions_2027 WHERE assignment_id=? AND stage=? ORDER BY version DESC LIMIT 1").bind(a.id,i+1)));
+ const views=revisions.map((res,i)=>{const r=res.results?.[0];return {stage:i+1,version:r?.version||0,plan:r?JSON.parse(r.payload):null,savedAt:r?.saved_at||null}});
+ const stageOverrides=Object.fromEntries(views.filter(v=>Array.isArray(v.plan?.annualCatalogOverride)).map(v=>[v.stage,v.plan.annualCatalogOverride]));
+ const assignment={id:a.id,grade:a.grade,subject:a.subject,teacherName:a.display_name,slots,catalog:all.filter(x=>x.stage===b.stage),annualCatalog:all,stageOverrides};
+ if(b.action==="annual")return reply({ok:true,assignment,stages:views});
+ const v=views[b.stage-1];return reply({ok:true,assignment,version:v.version,plan:v.plan,savedAt:v.savedAt})
+}
+if(b.action==="annualMove"){
+ if(!t||a.teacher_id!==t.id)return reply({ok:false,error:"Somente o professor vinculado pode remanejar."},403);
+ const changes=b.changes;
+ if(!validId(b.operationId)||!Array.isArray(changes)||changes.length!==2||new Set(changes.map(x=>x?.stage)).size!==2||changes.some(x=>!x||!Number.isInteger(x.stage)||x.stage<1||x.stage>4||!Number.isInteger(x.expectedVersion)||x.expectedVersion<0||!validPlan(x.plan,x.stage,slots)||!Array.isArray(x.plan.annualCatalogOverride)))return reply({ok:false,error:"Remanejamento inválido."},400);
+ const packed=changes.map(x=>({...x,payload:JSON.stringify(x.plan)}));
+ if(packed.some(x=>x.payload.length>400000))return reply({ok:false,error:"Plano muito extenso."},400);
+ const old=await db.batch(packed.map(x=>db.prepare("SELECT version,payload FROM planning_docent_revisions_2027 WHERE assignment_id=? AND stage=? AND operation_id=?").bind(a.id,x.stage,b.operationId)));
+ if(old.some(x=>x.results?.length)){
+  if(!old.every((x,i)=>x.results?.length===1&&x.results[0].payload===packed[i].payload))return reply({ok:false,error:"Operação divergente."},409);
+  return reply({ok:true,replay:true,versions:packed.map((x,i)=>({stage:x.stage,version:old[i].results[0].version}))})
  }
- const r=await latest(db,a.id,b.stage);
- return reply({ok:true,assignment,version:r?.version||0,plan:r?JSON.parse(r.payload):null,savedAt:r?.saved_at||null})
+ const stamp=new Date().toISOString(),[x,y]=packed;
+ // Single atomic statement: both revisions are inserted or neither is.
+ const sql="INSERT INTO planning_docent_revisions_2027(assignment_id,stage,version,operation_id,payload,saved_at) SELECT ?,v.stage,v.version,?,v.payload,? FROM (SELECT ? AS stage,? AS version,? AS payload UNION ALL SELECT ?,?,?) v WHERE COALESCE((SELECT MAX(version) FROM planning_docent_revisions_2027 WHERE assignment_id=? AND stage=?),0)=? AND COALESCE((SELECT MAX(version) FROM planning_docent_revisions_2027 WHERE assignment_id=? AND stage=?),0)=? AND EXISTS (SELECT 1 FROM planning_teachers_2027 WHERE id=? AND active=1)";
+ const result=await db.prepare(sql).bind(a.id,b.operationId,stamp,x.stage,x.expectedVersion+1,x.payload,y.stage,y.expectedVersion+1,y.payload,a.id,x.stage,x.expectedVersion,a.id,y.stage,y.expectedVersion,t.id).run();
+ if(result.meta?.changes!==2)return reply({ok:false,error:"Uma das etapas foi alterada. Reabra a visão anual antes de remanejar."},409);
+ return reply({ok:true,versions:packed.map(x=>({stage:x.stage,version:x.expectedVersion+1})),savedAt:stamp})
 }
 if(b.action==="save"){
  if(!t||a.teacher_id!==t.id)return reply({ok:false,error:"Somente o professor vinculado pode salvar."},403);
  if(!Number.isInteger(b.expectedVersion)||b.expectedVersion<0||!validId(b.operationId)||!validPlan(b.plan,b.stage,slots))return reply({ok:false,error:"Plano ou versão inválida."},400);
+ const latestPlan=await latest(db,a.id,b.stage);
+ if(latestPlan&&Array.isArray(JSON.parse(latestPlan.payload).annualCatalogOverride)&&!Array.isArray(b.plan.annualCatalogOverride))return reply({ok:false,error:"A distribuição anual mudou. Recarregue o planejamento antes de salvar."},409);
  const payload=JSON.stringify(b.plan);if(payload.length>400000)return reply({ok:false,error:"Plano muito extenso."},400);
  const old=await db.prepare("SELECT version,payload FROM planning_docent_revisions_2027 WHERE assignment_id=? AND stage=? AND operation_id=?").bind(a.id,b.stage,b.operationId).first();
  if(old){if(old.payload!==payload)return reply({ok:false,error:"Operação divergente."},409);return reply({ok:true,version:old.version,replay:true})}
