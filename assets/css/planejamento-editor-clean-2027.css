@@ -1,0 +1,42 @@
+/* ENSPS · editor mais leve. Apenas a visualização em tela. */
+@media screen{
+ body.planning-shell.planning-editor > main{gap:16px}
+ body.planning-shell.planning-editor #chooser.panel,body.planning-shell.planning-editor #editor.panel{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0}
+ body.planning-shell.planning-editor #chooser{padding-bottom:14px!important;border-bottom:1px solid var(--p-border)!important}
+ body.planning-shell.planning-editor #choices{gap:5px 10px}
+ body.planning-shell.planning-editor .choice{background:transparent;border:1px solid transparent;border-radius:8px;min-height:52px;padding:9px 11px}
+ body.planning-shell.planning-editor .choice:hover{background:var(--p-surface);border-color:transparent}
+ body.planning-shell.planning-editor .choice[aria-current=true]{background:var(--p-active);border:1px solid var(--p-focus);box-shadow:none}
+ body.planning-shell.planning-editor .toolbar{background:var(--p-bg);border:0;border-bottom:1px solid var(--p-border);border-radius:0;box-shadow:none;padding:9px 0;gap:6px}
+ body.planning-shell.planning-editor button.secondary{background:transparent;border-color:transparent;color:var(--p-ink)}
+ body.planning-shell.planning-editor button.secondary:hover{background:var(--p-raised);border-color:transparent}
+ body.planning-shell.planning-editor #print{border-color:transparent;background:transparent;color:var(--p-link)}
+ body.planning-shell.planning-editor #print:hover{background:var(--p-raised)}
+ body.planning-shell.planning-editor #planningTheme{border:1px solid var(--p-border)}
+ body.planning-shell.planning-editor .editor-options{display:flex;gap:10px 24px;flex-wrap:wrap;margin:8px 0 14px}
+ body.planning-shell.planning-editor .editor-options .row{margin:0;gap:8px}
+ body.planning-shell.planning-editor .settings,body.planning-shell.planning-editor .planning-subpanel{background:transparent;border:0;border-top:1px solid var(--p-border);border-radius:0;padding:14px 0;margin:16px 0;box-shadow:none}
+ body.planning-shell.planning-editor .lesson[data-color]{border:0;border-left:3px solid var(--day);border-radius:8px;background:var(--p-surface);margin:9px 0;box-shadow:none}
+ body.planning-shell.planning-editor .lesson[data-color]>summary{padding:12px 14px}
+ body.planning-shell.planning-editor .lesson[data-color]>summary:hover{box-shadow:none;filter:brightness(1.06)}
+ body.planning-shell.planning-editor .lesson[data-color]>summary:focus-visible{outline:2px solid var(--p-focus);outline-offset:-3px}
+ body.planning-shell.planning-editor .lesson[data-color][open]>summary{border-bottom:0}
+ body.planning-shell.planning-editor .lesson[data-color] .lesson-state{border:0;background:rgba(0,0,0,.12);border-radius:5px}
+ body.planning-shell.planning-editor .lesson>.bncc-field{border-top:0}
+ body.planning-shell.planning-editor .day-color-row{margin-top:8px;margin-bottom:10px;display:grid;gap:9px}
+ .planning-shell .day-palette-header{display:flex;align-items:center;gap:9px}
+ body.planning-shell.planning-editor button.day-palette-trigger{width:34px;height:34px;min-height:34px;padding:3px;border:0;border-radius:50%;background:transparent;flex:none}
+ body.planning-shell.planning-editor button.day-palette-trigger:hover{background:var(--p-raised)}
+ .planning-shell .day-palette-wheel{width:26px;height:26px;display:block;border-radius:50%;background:conic-gradient(#ef4444,#f59e0b,#facc15,#22c55e,#14b8a6,#3b82f6,#9333ea,#ec4899,#ef4444);box-shadow:0 0 0 1px var(--p-border)}
+ .planning-shell .day-color-title{font-size:12px;font-weight:500;color:var(--p-muted)}
+ body.planning-shell.planning-editor .day-color-swatches{padding:9px 0 5px;gap:10px;max-width:570px}
+ body.planning-shell.planning-editor .day-color-swatches[hidden],body.planning-shell.planning-editor .day-custom-color[hidden]{display:none!important}
+ body.planning-shell.planning-editor .day-color-swatches .day-color-auto,body.planning-shell.planning-editor .day-color-swatches .day-more-colors{color:var(--p-link);font-size:12px;padding:5px 8px;min-height:30px}
+ body.planning-shell.planning-editor .day-color-swatches .day-color-auto[aria-pressed=true]{border-color:var(--p-focus)}
+ .planning-shell .day-custom-color{display:flex;flex-basis:100%;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 0}
+ body.planning-shell.planning-editor .day-custom-color input[type=color]{width:44px;height:34px;min-height:34px;padding:3px;cursor:pointer;border-radius:7px}
+ body.planning-shell.planning-editor .day-custom-color input[type=text]{width:112px;min-height:34px;font-size:13px;font-family:monospace}
+ body.planning-shell.planning-editor .day-custom-color input[aria-invalid=true]{border-color:var(--p-danger)}
+ body.planning-shell.planning-editor .day-custom-color button{min-height:34px;color:var(--p-link)}
+ @media(max-width:650px){body.planning-shell.planning-editor .editor-options .row{width:100%;flex-wrap:wrap}body.planning-shell.planning-editor .toolbar{padding:8px 0}body.planning-shell.planning-editor .choice{padding:8px}body.planning-shell.planning-editor .lesson[data-color]>summary{padding:11px 10px}}
+}

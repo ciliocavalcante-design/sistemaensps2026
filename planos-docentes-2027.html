@@ -144,14 +144,14 @@ header{padding:16px 20px}.brand{max-width:1110px;margin:auto;display:flex;align-
  .planning-shell .bank-item small{display:block;margin-top:5px;line-height:1.5}
  @media(max-width:900px){.planning-shell .annual-grid{grid-template-columns:repeat(4,minmax(235px,1fr))}}
 }
-@media screen{.planning-shell .outline-format{margin:14px 0 4px;align-items:center;flex-wrap:wrap;gap:8px}.planning-shell .outline-format label{margin:0;font-weight:650}.planning-shell .outline-format select{min-width:210px}.planning-shell #outlineModeHint:empty{display:none}}</style><link rel="stylesheet" href="/assets/css/planejamento-visual-2027.css?v=2"><script defer src="/assets/js/planejamento-tema-2027.js?v=1"></script><link rel="icon" type="image/png" href="/assets/img/ensps-logo.png?v=2027"><link rel="apple-touch-icon" href="/assets/img/ensps-logo.png"></head><body class="planning-shell planning-editor"><header><div class="brand"><img src="https://raw.githubusercontent.com/ciliocavalcante-design/ensps/main/LOGO%20ENSPS%202024.5.png" alt="Logo ENSPS" class="school-logo" referrerpolicy="no-referrer" onerror="this.hidden=true"><div class="brand-copy"><h1>Planejamentos · ENSPS 2027</h1><div id="identity">Meu planejamento</div></div><button type="button" id="planningTheme" class="secondary theme-toggle planning-theme-control" aria-label="Ativar tema claro" aria-pressed="false">Tema claro</button></div></header><main>
+@media screen{.planning-shell .outline-format{margin:14px 0 4px;align-items:center;flex-wrap:wrap;gap:8px}.planning-shell .outline-format label{margin:0;font-weight:650}.planning-shell .outline-format select{min-width:210px}.planning-shell #outlineModeHint:empty{display:none}}</style><link rel="stylesheet" href="/assets/css/planejamento-visual-2027.css?v=2"><script defer src="/assets/js/planejamento-tema-2027.js?v=1"></script><link rel="icon" type="image/png" href="/assets/img/ensps-logo.png?v=2027"><link rel="apple-touch-icon" href="/assets/img/ensps-logo.png"><link rel="stylesheet" href="/assets/css/planejamento-editor-clean-2027.css?v=1"></head><body class="planning-shell planning-editor"><header><div class="brand"><img src="https://raw.githubusercontent.com/ciliocavalcante-design/ensps/main/LOGO%20ENSPS%202024.5.png" alt="Logo ENSPS" class="school-logo" referrerpolicy="no-referrer" onerror="this.hidden=true"><div class="brand-copy"><h1>Planejamentos · ENSPS 2027</h1><div id="identity">Meu planejamento</div></div><button type="button" id="planningTheme" class="secondary theme-toggle planning-theme-control" aria-label="Ativar tema claro" aria-pressed="false">Tema claro</button></div></header><main>
 <div class="row no-print"><a id="back" href="/professores-2027.html">← Área do professor</a></div>
 <p id="status" role="status" aria-live="polite">Carregando…</p>
 <section id="chooser" class="panel" hidden><h2>Minhas turmas e disciplinas</h2><div id="choices" class="cards"></div></section>
 <section id="editor" class="panel" hidden><h2 id="title"></h2><p id="meta" class="muted"></p><div class="toolbar"><label for="stage" style="margin:0">Etapa</label><select id="stage"><option value="1">1ª etapa</option><option value="2">2ª etapa</option><option value="3">3ª etapa</option><option value="4">4ª etapa</option></select><button id="save">Salvar</button><button id="backup" class="secondary">Backup</button><button id="reload" class="secondary">Recarregar</button><button id="printNormal" class="secondary" title="Modelo diário tradicional">PDF de planejamento</button><button id="print" class="secondary" title="Modelo completo com habilidades e competências BNCC">PDF completo</button><button id="annualToggle" class="secondary">Visão anual</button><span id="saveState" role="status" class="muted"></span></div>
-<div class="row no-print color-intensity"><label for="dayIntensity">Intensidade das cores</label><select id="dayIntensity"><option value="soft">Suave</option><option value="medium" selected>Equilibrada</option><option value="vivid">Vibrante</option></select></div>
+<div class="editor-options no-print"><div class="row no-print color-intensity"><label for="dayIntensity">Intensidade das cores</label><select id="dayIntensity"><option value="soft">Suave</option><option value="medium" selected>Equilibrada</option><option value="vivid">Vibrante</option></select></div>
 <div class="row no-print outline-format"><label for="outlineMode">Formato dos roteiros</label><select id="outlineMode"><option value="number">Somente número do capítulo</option><option value="name">Número e nome do capítulo</option><option value="full" selected>Número, nome e subtemas</option></select><small id="outlineModeHint" class="muted" role="status"></small></div>
-<div class="fields"><div><label for="partial">Roteiro da parcial</label><textarea id="partial"></textarea><p id="partialPrint" class="printonly"></p></div><div><label for="final">Roteiro da bimestral</label><textarea id="final"></textarea><p id="finalPrint" class="printonly"></p></div></div>
+</div><div class="fields"><div><label for="partial">Roteiro da parcial</label><textarea id="partial"></textarea><p id="partialPrint" class="printonly"></p></div><div><label for="final">Roteiro da bimestral</label><textarea id="final"></textarea><p id="finalPrint" class="printonly"></p></div></div>
 <section class="no-print settings"><h3>Sugestões</h3><p id="proposalInfo" class="muted"></p><div class="row"><label style="display:flex;gap:8px;align-items:center;margin:0"><input id="more" type="checkbox" checked style="width:auto;margin:0"> Mais exercícios</label><label for="reviewCount" style="margin:0">Revisão por prova</label><select id="reviewCount"><option value="0">Sem revisão</option><option value="1">1 tempo</option><option value="2" selected>2 tempos</option><option value="3">3 tempos</option><option value="4">4 tempos</option></select><button id="regenerate" class="secondary">Atualizar sugestões</button><button id="refreshOutlines" class="secondary">Atualizar roteiros</button></div><p id="progress" class="muted"></p><div id="pendingSuggestions"></div></section><section id="annualPanel" class="no-print planning-subpanel" hidden><div class="row"><h3 class="grow">Planejamento anual</h3><button id="annualClose" class="secondary">Fechar</button></div><p id="annualStatus" class="muted" role="status"></p><div id="annualMoveForm" class="planning-subpanel" hidden><strong id="annualMoveTitle"></strong><div class="row" style="margin-top:8px"><label for="annualDestination">Destino</label><select id="annualDestination"></select><button id="annualMoveConfirm">Remanejar capítulo</button><button id="annualMoveCancel" class="secondary">Cancelar</button></div><p id="annualMoveHint" class="muted"></p></div><div id="annualCards" class="annual-grid"></div></section>
 <details id="catalog" class="no-print" style="margin:12px 0"><summary>Banco SAS · capítulos e atividades</summary><div class="row bank-filters"><label for="bankAssignment">Turma / disciplina</label><select id="bankAssignment"></select><label for="bankStage">Etapa</label><select id="bankStage"><option value="0">Todas as etapas</option><option value="1">1ª etapa</option><option value="2">2ª etapa</option><option value="3">3ª etapa</option><option value="4">4ª etapa</option></select><input id="bankSearch" placeholder="Buscar capítulo ou atividade"></div><p id="bankStatus" class="muted" role="status"></p><div id="catalogItems"></div></details>
 
@@ -481,31 +481,64 @@ function autoDayMap(rows){
  const dates=[...new Set(rows.map(r=>r.date))].sort();
  return new Map(dates.map((date,i)=>[date,AUTO_DAY_COLORS[i%AUTO_DAY_COLORS.length]]))
 }
+function customDayColor(value){return typeof value==="string"&&/^#[0-9a-f]{6}$/i.test(value)?value.toLowerCase():null}
 function dayColor(row,automatic){
  if(DAY_COLORS.some(([id])=>id===row.uiColor))return row.uiColor;
- return automatic?.get(row.date)||"blue"
+ return customDayColor(row.uiColor)||automatic?.get(row.date)||"blue"
+}
+function mixDayColor(hex,base,ratio){
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const a=rgb(hex),b=rgb(base);return "#"+a.map((v,i)=>Math.round(v*ratio+b[i]*(1-ratio)).toString(16).padStart(2,"0")).join("")
+}
+function contrastDayColor(hex){
+ const l=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));
+ return .2126*l[0]+.7152*l[1]+.0722*l[2]>.179?"#000000":"#ffffff"
+}
+function applyDayColor(box,value){
+ const hex=customDayColor(value);box.dataset.color=hex?"custom":value;
+ if(!hex)return;
+ box.style.setProperty("--day",hex);
+ for(const [key,base,ratio] of [["soft-dark","#1e1e2e",.27],["medium-dark","#1e1e2e",.68],["soft-light","#ffffff",.2],["medium-light","#ffffff",.55],["vivid","#ffffff",1]]){
+  const shade=mixDayColor(hex,base,ratio);box.style.setProperty("--"+key,shade);box.style.setProperty("--"+key+"-ink",contrastDayColor(shade))
+ }
 }
 function dayColorControl(row,automatic){
  const host=el("div");host.className="day-color-row no-print";
- const chosen=DAY_COLORS.find(([id])=>id===row.uiColor);
- const actual=DAY_COLORS.find(([id])=>id===dayColor(row,automatic));
- const title=el("small","Cor do dia · "+(chosen?chosen[1]:"Automática ("+(actual?.[1]||"Azul")+")"));title.className="day-color-title";host.append(title);
- const group=el("div");group.className="day-color-swatches";group.setAttribute("role","group");group.setAttribute("aria-label","Escolher cor do dia "+formatDate(row.date));
+ const chosen=DAY_COLORS.find(([id])=>id===row.uiColor),custom=customDayColor(row.uiColor);
+ const actual=DAY_COLORS.find(([id])=>id===dayColor(row,automatic)),hex=custom||actual?.[2]||"#2563eb";
+ const trigger=el("button");trigger.type="button";trigger.className="day-palette-trigger";trigger.setAttribute("aria-expanded","false");trigger.setAttribute("aria-label","Escolher cor do dia");trigger.title="Escolher cor do dia";
+ const wheel=el("span");wheel.className="day-palette-wheel";wheel.setAttribute("aria-hidden","true");trigger.append(wheel);
+ const title=el("small","Cor do dia · "+(custom?"Personalizada ("+custom.toUpperCase()+")":chosen?chosen[1]:"Automática ("+(actual?.[1]||"Azul")+")"));title.className="day-color-title";
+ const header=el("div");header.className="day-palette-header";header.append(trigger,title);host.append(header);
+ const group=el("div");group.className="day-color-swatches";group.hidden=true;group.setAttribute("role","group");group.setAttribute("aria-label","Escolher cor do dia "+formatDate(row.date));
+ function toggle(open){group.hidden=!open;trigger.setAttribute("aria-expanded",String(open));if(!open)trigger.focus({preventScroll:true})}
+ trigger.onclick=()=>toggle(group.hidden);
+ host.addEventListener("keydown",e=>{if(e.key==="Escape"&&!group.hidden){e.preventDefault();e.stopPropagation();toggle(false)}});
  function choose(value){
   if(coord||busy)return;
+  if(value!=="auto"&&!DAY_COLORS.some(([id])=>id===value)&&!customDayColor(value))return;
   for(const r of plan.rows.filter(r=>r.date===row.date))r.uiColor=value;
   mark();renderRows();
   const card=[...$("lessons").children].find(x=>x.dataset.key===rowKey(row));
-  const button=card&&[...card.querySelectorAll("[data-color-choice]")].find(x=>x.dataset.colorChoice===value);
-  if(button)button.focus({preventScroll:true})
+  card?.querySelector(".day-palette-trigger")?.focus({preventScroll:true})
  }
- const auto=el("button","Automática");auto.type="button";auto.className="secondary day-color-auto";auto.dataset.colorChoice="auto";auto.setAttribute("aria-pressed",String(!chosen));auto.onclick=()=>choose("auto");group.append(auto);
+ const auto=el("button","Automática");auto.type="button";auto.className="secondary day-color-auto";auto.dataset.colorChoice="auto";auto.setAttribute("aria-pressed",String(!chosen&&!custom));auto.onclick=()=>choose("auto");group.append(auto);
  for(const [id,label,hex] of DAY_COLORS){
   const btn=el("button",chosen?.[0]===id?"✓":"");btn.type="button";btn.className="day-swatch";btn.dataset.colorChoice=id;btn.style.setProperty("--swatch",hex);btn.title=label;btn.setAttribute("aria-label",label);btn.setAttribute("aria-pressed",String(chosen?.[0]===id));btn.onclick=()=>choose(id);group.append(btn)
  }
- host.append(group);return host
+ const more=el("button","Mais cores…");more.type="button";more.className="secondary day-more-colors";more.setAttribute("aria-expanded","false");
+ const extra=el("div");extra.className="day-custom-color";extra.hidden=true;
+ const picker=el("input");picker.type="color";picker.value=hex;picker.setAttribute("aria-label","Cor personalizada");
+ const code=el("input");code.type="text";code.value=hex.toUpperCase();code.maxLength=7;code.setAttribute("aria-label","Código hexadecimal da cor");code.placeholder="#2563EB";
+ const apply=el("button","Aplicar");apply.type="button";apply.className="secondary";
+ function syncCode(){const v=customDayColor(code.value.trim());apply.disabled=!v;code.setAttribute("aria-invalid",String(!v));if(v)picker.value=v}
+ code.oninput=syncCode;picker.oninput=()=>{code.value=picker.value.toUpperCase();syncCode()};picker.onchange=picker.oninput;
+ apply.onclick=()=>{const v=customDayColor(code.value.trim());if(v)choose(v)};
+ code.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(!apply.disabled)apply.click()}};
+ more.onclick=()=>{extra.hidden=!extra.hidden;more.setAttribute("aria-expanded",String(!extra.hidden));if(!extra.hidden)picker.focus()};
+ extra.append(picker,code,apply);group.append(more,extra);host.append(group);return host
 }
-function renderRows(){const host=$("lessons");const previous=[...host.children].filter(x=>x.open).map(x=>x.dataset.key);const first=!host.children.length;host.replaceChildren();const search=$("search").value.toLowerCase();const firstContent=plan.rows.find(r=>r.chapter)||plan.rows[0],available=coord?[]:bankEntries(),automatic=autoDayMap(plan.rows);for(const row of plan.rows){if(search&&!([row.date,formatDate(row.date),row.content,row.notes].join(" ").toLowerCase().includes(search)))continue;const box=el("details");box.className="lesson";box.dataset.color=dayColor(row,automatic);box.open=!!search||previous.includes(rowKey(row))||(first&&row===firstContent);const summary=el("summary"),head=el("span"),topic=el("strong",materialText(row.content)||"Conteúdo a definir"),stamp=el("small",formatDate(row.date)+" · "+row.start+"–"+row.end+" · "+row.periods+" tempo(s)"),badge=el("span",situations.find(x=>x[0]===row.status)?.[1]||"Prevista");head.className="lesson-heading";stamp.className="lesson-time";topic.className="lesson-topic";badge.className="lesson-state";badge.dataset.state=row.status;head.append(stamp,topic);summary.append(head,badge);
+function renderRows(){const host=$("lessons");const previous=[...host.children].filter(x=>x.open).map(x=>x.dataset.key);const first=!host.children.length;host.replaceChildren();const search=$("search").value.toLowerCase();const firstContent=plan.rows.find(r=>r.chapter)||plan.rows[0],available=coord?[]:bankEntries(),automatic=autoDayMap(plan.rows);for(const row of plan.rows){if(search&&!([row.date,formatDate(row.date),row.content,row.notes].join(" ").toLowerCase().includes(search)))continue;const box=el("details");box.className="lesson";applyDayColor(box,dayColor(row,automatic));box.open=!!search||previous.includes(rowKey(row))||(first&&row===firstContent);const summary=el("summary"),head=el("span"),topic=el("strong",materialText(row.content)||"Conteúdo a definir"),stamp=el("small",formatDate(row.date)+" · "+row.start+"–"+row.end+" · "+row.periods+" tempo(s)"),badge=el("span",situations.find(x=>x[0]===row.status)?.[1]||"Prevista");head.className="lesson-heading";stamp.className="lesson-time";topic.className="lesson-topic";badge.className="lesson-state";badge.dataset.state=row.status;head.append(stamp,topic);summary.append(head,badge);
 
  box.append(summary);box.dataset.key=rowKey(row);const renderBody=()=>{if(box.dataset.built)return;box.dataset.built="1";const sel=el("select");sel.className="no-print";sel.disabled=coord;for(const [v,l] of situations){const o=el("option",l);o.value=v;sel.append(o)}sel.value=row.status;sel.onchange=()=>{row.status=sel.value;row.manual=true;badge.textContent=situations.find(x=>x[0]===row.status)?.[1]||"Prevista";badge.dataset.state=row.status;mark();renderProgress()};box.append(sel);if(!coord){
  box.append(dayColorControl(row,automatic));
