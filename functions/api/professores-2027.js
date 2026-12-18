@@ -3,7 +3,10 @@ const SCHEMA=["CREATE TABLE IF NOT EXISTS planning_teachers_2027 (id TEXT PRIMAR
 SCHEMA.push("CREATE TABLE IF NOT EXISTS planning_passwords_2027 (teacher_id TEXT PRIMARY KEY REFERENCES planning_teachers_2027(id), salt TEXT NOT NULL, digest TEXT NOT NULL, attempts INTEGER NOT NULL DEFAULT 0, window_start INTEGER NOT NULL DEFAULT 0)");
 SCHEMA.push("CREATE TABLE IF NOT EXISTS planning_device_requests_2027 (token_hash TEXT PRIMARY KEY, reference TEXT NOT NULL UNIQUE, teacher_id TEXT NOT NULL REFERENCES planning_teachers_2027(id), expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL)","CREATE INDEX IF NOT EXISTS planning_device_teacher_idx ON planning_device_requests_2027(teacher_id,expires_at)");
 SCHEMA.push("CREATE TABLE IF NOT EXISTS planning_admin_sessions_2027 (token_hash TEXT PRIMARY KEY, expires_at INTEGER NOT NULL, created_at INTEGER NOT NULL)");
-const COOKIE="__Host-ensps-plan2027",PENDING_COOKIE="__Host-ensps-plan2027-request",ADMIN_COOKIE="__Host-ensps-plan2027-admin";
+const COOKIE="__Host-ensps-plan2027",PENDING_COOKIE="__Host-ensps-plan2027-request",ADMIN_COOKIE="__Host-ensps-plan2027-admin",DEVICE_COOKIE="__Host-ensps-plan2027-device";
+const DEVICE_SCHEMA="CREATE TABLE IF NOT EXISTS planning_trusted_devices_2027 (token_hash TEXT PRIMARY KEY, teacher_id TEXT NOT NULL REFERENCES planning_teachers_2027(id), created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)";
+SCHEMA.push(DEVICE_SCHEMA);
+const deviceAge=400*86400;
 const H={"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"};
 const response=(body,status=200,cookie)=>new Response(JSON.stringify(body),{status,headers:{...H,...(cookie?{"Set-Cookie":cookie}:{})}});
 const now=()=>Math.floor(Date.now()/1000);
@@ -41,6 +44,26 @@ async function teacherSession(db,request,name=COOKIE){
  const token=cookieValue(request,name);if(!validToken(token))return null;
  return db.prepare("SELECT t.id,t.display_name,t.provisional,a.expires_at FROM planning_access_2027 a JOIN planning_teachers_2027 t ON t.id=a.teacher_id WHERE a.token_hash=? AND a.kind='session' AND a.expires_at>? AND t.active=1").bind(await hash(token),now()).first()
 }
+async function trustDevice(db,t){
+ await db.prepare(DEVICE_SCHEMA).run();
+ const token=random(),stamp=now();
+ await db.prepare("INSERT INTO planning_trusted_devices_2027(token_hash,teacher_id,created_at,expires_at) SELECT ?,id,?,? FROM planning_teachers_2027 WHERE id=? AND active=1").bind(await hash(token),stamp,stamp+deviceAge,t.id).run();
+ return setCookie(token,deviceAge,DEVICE_COOKIE)
+}
+async function trustedTeacher(db,request,login){
+ const token=cookieValue(request,DEVICE_COOKIE);if(!validToken(token))return null;
+ await db.prepare(DEVICE_SCHEMA).run();
+ return db.prepare("SELECT t.id,t.display_name,t.provisional FROM planning_trusted_devices_2027 d JOIN planning_teachers_2027 t ON t.id=d.teacher_id WHERE d.token_hash=? AND d.expires_at>? AND t.login=? AND t.active=1").bind(await hash(token),now(),login).first()
+}
+async function startSession(db,t,withDevice=false){
+ const token=random(),stamp=now(),age=180*86400;
+ const result=await db.prepare("INSERT INTO planning_access_2027(token_hash,teacher_id,kind,expires_at,created_at) SELECT ?,id,'session',?,? FROM planning_teachers_2027 WHERE id=? AND active=1").bind(await hash(token),stamp+age,stamp,t.id).run();
+ if(result.meta?.changes!==1)return response({ok:false,error:"Acesso bloqueado."},401);
+ const res=response({ok:true,teacher:teacherData(t)},200,setCookie(token,age));
+ res.headers.append("Set-Cookie",setCookie("",0,PENDING_COOKIE));
+ if(withDevice)res.headers.append("Set-Cookie",await trustDevice(db,t));
+ return res
+}
 async function roster(db){return (await db.prepare("SELECT id,login,display_name,provisional,active FROM planning_teachers_2027 ORDER BY display_name COLLATE NOCASE").all()).results||[]}
 async function requests(db){return (await db.prepare("SELECT r.reference,r.created_at,r.expires_at,t.display_name,t.login FROM planning_device_requests_2027 r JOIN planning_teachers_2027 t ON t.id=r.teacher_id WHERE r.expires_at>? AND t.active=1 ORDER BY r.created_at DESC LIMIT 200").bind(now()).all()).results||[]}
 const adminData=async db=>({ok:true,teachers:await roster(db),requests:await requests(db)});
@@ -57,8 +80,11 @@ export async function onRequest({request,env}){
    const pending=cookieValue(request,PENDING_COOKIE);
    if(validToken(pending)){
     const approved=await teacherSession(db,request,PENDING_COOKIE);
-    if(approved){const res=response({ok:true,teacher:teacherData(approved)},200,setCookie(pending,Math.max(1,approved.expires_at-now())));res.headers.append("Set-Cookie",setCookie("",0,PENDING_COOKIE));return res}
-    return response({ok:true,teacher:null,pending:true,reference:(await hash(pending)).slice(0,12).toUpperCase()})
+    if(approved){const res=response({ok:true,teacher:teacherData(approved)},200,setCookie(pending,Math.max(1,approved.expires_at-now())));res.headers.append("Set-Cookie",setCookie("",0,PENDING_COOKIE));res.headers.append("Set-Cookie",await trustDevice(db,approved));return res}
+    const pendingHash=await hash(pending);
+    const exists=await db.prepare("SELECT r.reference FROM planning_device_requests_2027 r JOIN planning_teachers_2027 t ON t.id=r.teacher_id WHERE r.token_hash=? AND r.expires_at>? AND t.active=1").bind(pendingHash,now()).first();
+    if(exists)return response({ok:true,teacher:null,pending:true,reference:exists.reference});
+    return response({ok:true,teacher:null},200,setCookie("",0,PENDING_COOKIE))
    }
    return response({ok:true,teacher:null})
   }
@@ -83,7 +109,7 @@ export async function onRequest({request,env}){
     const all=(await db.prepare("SELECT id,login,display_name FROM planning_teachers_2027 WHERE active=1 ORDER BY display_name COLLATE NOCASE").all()).results||[];
     const chosen=b.teacherId?all.filter(t=>t.id===b.teacherId):all;
     if(!chosen.length||chosen.length>50)return response({ok:false,error:"Nenhum professor ativo selecionado."},400);
-    const stamp=now(),expiry=stamp+30*86400,links=[],stmts=[];
+    const stamp=now(),expiry=stamp+deviceAge,links=[],stmts=[];
     for(const t of chosen){const token=random();const digest=await hash(token);
      stmts.push(db.prepare("DELETE FROM planning_access_2027 WHERE teacher_id=? AND kind='invite'").bind(t.id),db.prepare("INSERT INTO planning_access_2027(token_hash,teacher_id,kind,expires_at,created_at) SELECT ?,id,'invite',?,? FROM planning_teachers_2027 WHERE id=? AND active=1").bind(digest,expiry,stamp,t.id));
      links.push({name:t.display_name,login:t.login,token})
@@ -118,7 +144,8 @@ export async function onRequest({request,env}){
    const teacher=await db.prepare("SELECT id,login,active FROM planning_teachers_2027 WHERE id=?").bind(b.teacherId).first();
    if(!teacher)return response({ok:false,error:"Professor não localizado."},404);
    if(action==="revoke"){
-    await db.batch([db.prepare("UPDATE planning_teachers_2027 SET active=0 WHERE id=?").bind(teacher.id),db.prepare("DELETE FROM planning_access_2027 WHERE teacher_id=?").bind(teacher.id),db.prepare("DELETE FROM planning_device_requests_2027 WHERE teacher_id=?").bind(teacher.id)]);
+    await db.prepare(DEVICE_SCHEMA).run();
+    await db.batch([db.prepare("DELETE FROM planning_trusted_devices_2027 WHERE teacher_id=?").bind(teacher.id),db.prepare("UPDATE planning_teachers_2027 SET active=0 WHERE id=?").bind(teacher.id),db.prepare("DELETE FROM planning_access_2027 WHERE teacher_id=?").bind(teacher.id),db.prepare("DELETE FROM planning_device_requests_2027 WHERE teacher_id=?").bind(teacher.id)]);
     return response(await adminData(db))
    }
    if(action==="enable"){
@@ -131,17 +158,16 @@ export async function onRequest({request,env}){
    const login=normalize(b.login),token=String(b.token||"");
    if(!validLogin(login)||!validToken(token))return response({ok:false,error:"Link ou matrícula inválidos."},401);
    if(await teacherSession(db,request)||await teacherSession(db,request,PENDING_COOKIE))return response({ok:false,error:"Encerre a sessão atual antes de usar outro link."},409);
-   const session=random(),digest=await hash(session),invite=await hash(token),stamp=now(),age=180*86400;
-   const result=await db.prepare("UPDATE planning_access_2027 SET token_hash=?,kind='session',expires_at=?,created_at=? WHERE token_hash=? AND kind='invite' AND expires_at>? AND teacher_id IN (SELECT id FROM planning_teachers_2027 WHERE login=? AND active=1)").bind(digest,stamp+age,stamp,invite,stamp,login).run();
-   if(result.meta?.changes!==1)return response({ok:false,error:"Link inválido, utilizado ou vencido. Solicite um novo link à coordenação."},401);
-   const teacher=await db.prepare("SELECT display_name,provisional FROM planning_teachers_2027 WHERE login=? AND active=1").bind(login).first();
-   if(!teacher)return response({ok:false,error:"Acesso bloqueado."},401);
-   const res=response({ok:true,teacher:teacherData(teacher)},200,setCookie(session,age));res.headers.append("Set-Cookie",setCookie("",0,PENDING_COOKIE));return res
+   const teacher=await db.prepare("SELECT t.id,t.display_name,t.provisional FROM planning_access_2027 a JOIN planning_teachers_2027 t ON t.id=a.teacher_id WHERE a.token_hash=? AND a.kind='invite' AND a.expires_at>? AND t.login=? AND t.active=1").bind(await hash(token),now(),login).first();
+   if(!teacher)return response({ok:false,error:"Link inválido ou vencido. Solicite um novo link à coordenação."},401);
+   return startSession(db,teacher,true)
   }
   if(action==="requestDevice"){
    const login=normalize(b.login);
    if(!validLogin(login))return response({ok:false,error:"Confira o formato da matrícula."},400);
    if(await teacherSession(db,request)||await teacherSession(db,request,PENDING_COOKIE))return response({ok:false,error:"Encerre a sessão atual antes de solicitar outro acesso."},409);
+   const trusted=await trustedTeacher(db,request,login);
+   if(trusted)return startSession(db,trusted);
    const token=random(),digest=await hash(token),ref=digest.slice(0,12).toUpperCase(),stamp=now();
    await db.batch([
     db.prepare("DELETE FROM planning_device_requests_2027 WHERE expires_at<=?").bind(stamp),
@@ -150,9 +176,13 @@ export async function onRequest({request,env}){
    return response({ok:true,teacher:null,pending:true,reference:ref},200,setCookie(token,600,PENDING_COOKIE))
   }
   if(action==="logout"){
+   const current=await teacherSession(db,request)||await teacherSession(db,request,PENDING_COOKIE);
+   let remember=null;
+   if(current&&b.forgetDevice!==true){const existing=cookieValue(request,DEVICE_COOKIE);await db.prepare(DEVICE_SCHEMA).run();const known=validToken(existing)?await db.prepare("SELECT token_hash FROM planning_trusted_devices_2027 WHERE token_hash=? AND teacher_id=? AND expires_at>?").bind(await hash(existing),current.id,now()).first():null;if(!known)remember=await trustDevice(db,current)}
+   if(b.forgetDevice===true){const device=cookieValue(request,DEVICE_COOKIE);if(validToken(device)){await db.prepare(DEVICE_SCHEMA).run();await db.prepare("DELETE FROM planning_trusted_devices_2027 WHERE token_hash=?").bind(await hash(device)).run()}}
    const tokens=[...new Set([cookieValue(request),cookieValue(request,PENDING_COOKIE)].filter(validToken))];
    for(const token of tokens){const digest=await hash(token);await db.batch([db.prepare("DELETE FROM planning_access_2027 WHERE token_hash=? AND kind='session'").bind(digest),db.prepare("DELETE FROM planning_device_requests_2027 WHERE token_hash=?").bind(digest)])}
-   const res=response({ok:true},200,setCookie("",0));res.headers.append("Set-Cookie",setCookie("",0,PENDING_COOKIE));return res
+   const res=response({ok:true},200,setCookie("",0));res.headers.append("Set-Cookie",setCookie("",0,PENDING_COOKIE));if(remember)res.headers.append("Set-Cookie",remember);else if(b.forgetDevice===true)res.headers.append("Set-Cookie",setCookie("",0,DEVICE_COOKIE));return res
   }
   return response({ok:false,error:"Operação desconhecida."},400)
  }catch{return response({ok:false,error:"Serviço indisponível. A coordenação deve verificar a configuração."},503)}
