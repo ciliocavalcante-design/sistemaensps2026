@@ -86,22 +86,38 @@ header{padding:16px 20px}.brand{max-width:1110px;margin:auto;display:flex;align-
  .planning-shell .drag-grip{flex:none!important;cursor:grab;font-size:19px!important;line-height:1.1;color:var(--p-muted);user-select:none}
  .planning-shell .annual-dragging{opacity:.5}
  .planning-shell .annual-card.annual-drop{background:var(--stage-tint);outline:2px dashed var(--stage-color);outline-offset:-3px}
- .planning-shell .lesson[data-color=blue]{--day:#5298e8;--day-tint:rgba(59,130,246,.13)}
- .planning-shell .lesson[data-color=green]{--day:#38b98b;--day-tint:rgba(16,185,129,.13)}
- .planning-shell .lesson[data-color=amber]{--day:#e1ad48;--day-tint:rgba(245,158,11,.13)}
- .planning-shell .lesson[data-color=purple]{--day:#b38cf0;--day-tint:rgba(139,92,246,.13)}
- .planning-shell .lesson[data-color=rose]{--day:#e980a5;--day-tint:rgba(236,72,153,.13)}
- .planning-shell .lesson[data-color=teal]{--day:#44c6c9;--day-tint:rgba(20,184,166,.13)}
- body.planning-shell.planning-editor .lesson[data-color]{border-left:5px solid var(--day);border-top-color:color-mix(in srgb,var(--day) 45%,var(--p-border));border-right-color:color-mix(in srgb,var(--day) 32%,var(--p-border));border-bottom-color:color-mix(in srgb,var(--day) 32%,var(--p-border));background:color-mix(in srgb,var(--day) 7%,var(--p-surface))}
- body.planning-shell.planning-editor .lesson[data-color]>summary{background:color-mix(in srgb,var(--day) 23%,var(--p-raised))}
- body.planning-shell.planning-editor .lesson[data-color]>summary:hover{background:color-mix(in srgb,var(--day) 30%,var(--p-raised))}
- body.planning-shell.planning-editor .lesson[data-color]>summary:before{color:var(--day)}
- body.planning-shell.planning-editor .lesson[data-color][open]>summary{border-bottom:1px solid color-mix(in srgb,var(--day) 45%,var(--p-border))}
- body.planning-shell.planning-editor .lesson[data-color] .lesson-time{color:var(--p-ink)}
- body.planning-shell.planning-editor[data-planning-theme="light"] .lesson[data-color]>summary{background:color-mix(in srgb,var(--day) 22%,white)}
- 
- .planning-shell .day-color-row{margin:9px 14px;align-items:center;flex-wrap:wrap}
- .planning-shell .day-color-row select{min-height:32px;font-size:12px}
+ .planning-shell .lesson[data-color=blue]{--day:#2563eb;--day-ink:#ffffff}
+ .planning-shell .lesson[data-color=cyan]{--day:#0ea5e9;--day-ink:#111827}
+ .planning-shell .lesson[data-color=teal]{--day:#14b8a6;--day-ink:#111827}
+ .planning-shell .lesson[data-color=green]{--day:#16a34a;--day-ink:#111827}
+ .planning-shell .lesson[data-color=lime]{--day:#a3e635;--day-ink:#111827}
+ .planning-shell .lesson[data-color=amber]{--day:#facc15;--day-ink:#111827}
+ .planning-shell .lesson[data-color=orange]{--day:#f97316;--day-ink:#111827}
+ .planning-shell .lesson[data-color=coral]{--day:#fb7185;--day-ink:#111827}
+ .planning-shell .lesson[data-color=red]{--day:#dc2626;--day-ink:#ffffff}
+ .planning-shell .lesson[data-color=rose]{--day:#ec4899;--day-ink:#111827}
+ .planning-shell .lesson[data-color=fuchsia]{--day:#d946ef;--day-ink:#111827}
+ .planning-shell .lesson[data-color=purple]{--day:#9333ea;--day-ink:#ffffff}
+ .planning-shell .lesson[data-color=violet]{--day:#7c3aed;--day-ink:#ffffff}
+ .planning-shell .lesson[data-color=indigo]{--day:#4f46e5;--day-ink:#ffffff}
+ .planning-shell .lesson[data-color=mint]{--day:#6ee7b7;--day-ink:#111827}
+ .planning-shell .lesson[data-color=gold]{--day:#f59e0b;--day-ink:#111827}
+ body.planning-shell.planning-editor .lesson[data-color]{border-left:5px solid var(--day);border-top-color:var(--day);border-right-color:color-mix(in srgb,var(--day) 65%,var(--p-border));border-bottom-color:color-mix(in srgb,var(--day) 55%,var(--p-border));background:color-mix(in srgb,var(--day) 9%,var(--p-surface))}
+ body.planning-shell.planning-editor .lesson[data-color]>summary{background:var(--day);color:var(--day-ink);transition:filter .15s}
+ body.planning-shell.planning-editor .lesson[data-color]>summary:hover{filter:brightness(1.06)}
+ body.planning-shell.planning-editor .lesson[data-color]>summary:before{color:var(--day-ink)}
+ body.planning-shell.planning-editor .lesson[data-color][open]>summary{border-bottom:1px solid var(--day)}
+ body.planning-shell.planning-editor .lesson[data-color] .lesson-time,body.planning-shell.planning-editor .lesson[data-color] .lesson-topic{color:var(--day-ink)}
+ body.planning-shell.planning-editor .lesson[data-color] .lesson-state{color:var(--day-ink);border-color:var(--day-ink);background:transparent}
+ .planning-shell .day-color-row{margin:12px 14px;display:grid;gap:8px}
+ .planning-shell .day-color-title{font-weight:650;color:var(--p-ink)}
+ .planning-shell .day-color-swatches{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+ body.planning-shell .day-color-swatches .day-swatch{width:30px;height:30px;min-height:30px;min-width:30px;padding:0;border-radius:50%;background:var(--swatch);border:2px solid var(--p-border);color:#fff;font-size:14px;font-weight:800;text-shadow:0 1px 3px #000}
+ body.planning-shell .day-color-swatches .day-swatch[aria-pressed=true]{outline:2px solid var(--p-focus);outline-offset:2px;box-shadow:0 0 0 1px var(--p-card)}
+ body.planning-shell .day-color-swatches .day-swatch:hover{background:var(--swatch);transform:scale(1.12)}
+ body.planning-shell .day-color-swatches .day-color-auto{font-size:11px;min-height:30px;padding:5px 9px}
+ body.planning-shell .day-color-swatches .day-color-auto[aria-pressed=true]{border-color:var(--p-focus);color:var(--p-link)}
+ @media(max-width:650px){body.planning-shell .day-color-swatches .day-swatch{width:34px;height:34px;min-height:34px;min-width:34px}}
  .planning-shell .bank-item small{display:block;margin-top:5px;line-height:1.5}
  @media(max-width:900px){.planning-shell .annual-grid{grid-template-columns:repeat(4,minmax(235px,1fr))}}
 }
@@ -807,18 +823,39 @@ async function printPlan(institutional=false){
  try{if(logo&&!logo.complete)await Promise.race([new Promise(resolve=>{logo.addEventListener("load",resolve,{once:true});logo.addEventListener("error",resolve,{once:true})}),new Promise(resolve=>setTimeout(resolve,2200))]);window.print()}finally{document.title=oldTitle;printing=false}
 }
 window.addEventListener("beforeprint",()=>{if(!printing)preparePrint()});
-const DAY_COLORS=[["auto","Automática"],["blue","Azul"],["green","Verde"],["amber","Amarelo"],["purple","Roxo"],["rose","Rosa"],["teal","Turquesa"]];
-const WEEKDAY_COLORS=["rose","blue","green","amber","purple","teal","rose"];
+const DAY_COLORS=[["blue","Azul royal","#2563eb"],["cyan","Azul celeste","#0ea5e9"],["teal","Turquesa","#14b8a6"],["green","Verde esmeralda","#16a34a"],["lime","Verde-limão","#a3e635"],["amber","Amarelo","#facc15"],["orange","Laranja","#f97316"],["coral","Coral","#fb7185"],["red","Vermelho","#dc2626"],["rose","Rosa pink","#ec4899"],["fuchsia","Magenta","#d946ef"],["purple","Roxo","#9333ea"],["violet","Violeta","#7c3aed"],["indigo","Índigo","#4f46e5"],["mint","Verde-menta","#6ee7b7"],["gold","Dourado","#f59e0b"]];
+const AUTO_DAY_COLORS=["blue","orange","teal","purple","amber","rose","green","indigo","coral","cyan","fuchsia","lime","red","mint","violet","gold"];
 function dayColor(row){
- if(row.uiColor!=="auto"&&DAY_COLORS.some(([v])=>v===row.uiColor))return row.uiColor;
- const day=new Date(row.date+"T12:00:00Z").getUTCDay();
- return WEEKDAY_COLORS[day]||"blue"
+ if(DAY_COLORS.some(([id])=>id===row.uiColor))return row.uiColor;
+ const date=Date.parse(row.date+"T12:00:00Z"),epoch=Date.parse("2027-01-01T12:00:00Z");
+ if(!Number.isFinite(date))return "blue";
+ const i=Math.floor((date-epoch)/86400000),n=AUTO_DAY_COLORS.length;
+ return AUTO_DAY_COLORS[((i%n)+n)%n]
+}
+function dayColorControl(row){
+ const host=el("div");host.className="day-color-row no-print";
+ const chosen=DAY_COLORS.find(([id])=>id===row.uiColor);
+ const actual=DAY_COLORS.find(([id])=>id===dayColor(row));
+ const title=el("small","Cor do dia · "+(chosen?chosen[1]:"Automática ("+(actual?.[1]||"Azul")+")"));title.className="day-color-title";host.append(title);
+ const group=el("div");group.className="day-color-swatches";group.setAttribute("role","group");group.setAttribute("aria-label","Escolher cor do dia "+formatDate(row.date));
+ function choose(value){
+  if(coord||busy)return;
+  for(const r of plan.rows.filter(r=>r.date===row.date))r.uiColor=value;
+  mark();renderRows();
+  const card=[...$("lessons").children].find(x=>x.dataset.key===rowKey(row));
+  const button=card&&[...card.querySelectorAll("[data-color-choice]")].find(x=>x.dataset.colorChoice===value);
+  if(button)button.focus({preventScroll:true})
+ }
+ const auto=el("button","Automática");auto.type="button";auto.className="secondary day-color-auto";auto.dataset.colorChoice="auto";auto.setAttribute("aria-pressed",String(!chosen));auto.onclick=()=>choose("auto");group.append(auto);
+ for(const [id,label,hex] of DAY_COLORS){
+  const btn=el("button",chosen?.[0]===id?"✓":"");btn.type="button";btn.className="day-swatch";btn.dataset.colorChoice=id;btn.style.setProperty("--swatch",hex);btn.title=label;btn.setAttribute("aria-label",label);btn.setAttribute("aria-pressed",String(chosen?.[0]===id));btn.onclick=()=>choose(id);group.append(btn)
+ }
+ host.append(group);return host
 }
 function renderRows(){const host=$("lessons");const previous=[...host.children].filter(x=>x.open).map(x=>x.dataset.key);const first=!host.children.length;host.replaceChildren();const search=$("search").value.toLowerCase();const firstContent=plan.rows.find(r=>r.chapter)||plan.rows[0],available=coord?[]:bankEntries();for(const row of plan.rows){if(search&&!([row.date,formatDate(row.date),row.content,row.notes].join(" ").toLowerCase().includes(search)))continue;const box=el("details");box.className="lesson";box.dataset.color=dayColor(row);box.open=!!search||previous.includes(rowKey(row))||(first&&row===firstContent);const summary=el("summary"),head=el("span"),topic=el("strong",materialText(row.content)||"Conteúdo a definir"),stamp=el("small",formatDate(row.date)+" · "+row.start+"–"+row.end+" · "+row.periods+" tempo(s)"),badge=el("span",situations.find(x=>x[0]===row.status)?.[1]||"Prevista");head.className="lesson-heading";stamp.className="lesson-time";topic.className="lesson-topic";badge.className="lesson-state";badge.dataset.state=row.status;head.append(stamp,topic);summary.append(head,badge);
 
  box.append(summary);box.dataset.key=rowKey(row);const renderBody=()=>{if(box.dataset.built)return;box.dataset.built="1";const sel=el("select");sel.className="no-print";sel.disabled=coord;for(const [v,l] of situations){const o=el("option",l);o.value=v;sel.append(o)}sel.value=row.status;sel.onchange=()=>{row.status=sel.value;row.manual=true;badge.textContent=situations.find(x=>x[0]===row.status)?.[1]||"Prevista";badge.dataset.state=row.status;mark();renderProgress()};box.append(sel);if(!coord){
- const colorRow=el("div");colorRow.className="row no-print day-color-row";colorRow.append(el("small","Cor do dia"));const palette=el("select");palette.setAttribute("aria-label","Cor do dia");for(const [v,label] of DAY_COLORS)palette.append(new Option(label,v));palette.value=DAY_COLORS.some(([v])=>v===row.uiColor)?row.uiColor:"auto";palette.onchange=()=>{for(const r of plan.rows.filter(r=>r.date===row.date))r.uiColor=palette.value;mark();renderRows()};colorRow.append(palette);
- box.append(colorRow);
+ box.append(dayColorControl(row));
  const entries=available,pick=el("select");pick.className="no-print";pick.append(new Option("Selecionar capítulo",""));for(const [i,c] of entries.entries())pick.append(new Option(bankLabel(c),String(i)));pick.disabled=!entries.length;pick.onchange=()=>{if(pick.value==="")return;if(!applyReference(row,entries[Number(pick.value)]))pick.value=""};box.append(pick)}if(!coord){const controls=el("div");controls.className="row no-print";controls.style.margin="10px 0";const bank=el("select");bank.append(new Option("Banco de atividades",""));const entries=available,ordered=[...entries].sort((a,b)=>Number(chapterNumber(b.title)===Number(row.chapter))-Number(chapterNumber(a.title)===Number(row.chapter)));for(const c of ordered)for(const v of makeBank(c))bank.append(new Option(bankLabel(c)+" · "+v,materialText((c.sourceGrade!==current.grade||c.sourceSubject!==current.subject?c.sourceGrade+" · "+c.sourceSubject+" · ":"")+v)));controls.append(bank);for(const [field,label] of [["classwork","À classe"],["homework","À casa"]]){const b=el("button",label);b.className="secondary";b.onclick=()=>{if(!bank.value)return;row[field]=materialText(add(row[field],bank.value));row.manual=true;mark();renderRows();const found=[...$("lessons").children].find(x=>x.dataset.key===rowKey(row));if(found)found.open=true};controls.append(b)}box.append(controls)}const grid=el("div");grid.className="fields";for(const [key,label] of fields){const wrap=el("div"),lab=el("label",label),ta=el("textarea"),p=el("p",materialText(row[key]));p.className="printonly printfield";ta.value=materialText(row[key]);ta.disabled=coord;ta.oninput=()=>{row[key]=ta.value;if(key==="content")topic.textContent=materialText(ta.value)||"Conteúdo a definir";if(key==="content"&&!validCurriculumUnits(row).length){delete row.curriculumUnits;row.chapter=String(chapterNumber(row.content)||"");row.front=curriculumFront(row.content)}row.manual=true;p.textContent=ta.value;mark()};wrap.append(lab,ta,p);grid.append(wrap)}const bncc=el("div"),bnccLabel=el("label","Habilidades BNCC"),bnccInput=el("textarea");bncc.className="bncc-field";bnccInput.rows=2;bnccInput.style.minHeight="44px";bnccInput.value=bnccValue(current,row);bnccInput.placeholder="Sem código vinculado · preencher se aplicável";bnccInput.disabled=coord;bnccInput.maxLength=3000;bnccInput.oninput=()=>{row.bncc=bnccInput.value;row.manual=true;mark()};bncc.append(bnccLabel,bnccInput);const suggested=bnccSuggestion(current,row);if(suggested){const info=el("small","Referência do capítulo · conferir habilidades da aula"+(suggested.codes.includes("**")?" · ** conforme programa SAS":""));bncc.append(info)}if(!coord&&suggested&&Object.prototype.hasOwnProperty.call(row,"bncc")){const reset=el("button","Restaurar códigos sugeridos");reset.type="button";reset.className="secondary";reset.onclick=()=>{if(!confirm("Restaurar os códigos do capítulo?"))return;delete row.bncc;row.manual=true;mark();renderRows()};bncc.append(reset)}const comp=el("div"),compLabel=el("label","Competências específicas"),compInput=el("textarea");comp.className="bncc-field";compInput.rows=2;compInput.style.minHeight="44px";compInput.value=competencyValue(current,row);compInput.placeholder="Selecionar competências aplicáveis";compInput.disabled=coord;compInput.maxLength=3000;compInput.oninput=()=>{row.competencies=compInput.value;row.manual=true;mark()};comp.append(compLabel,compInput);if(competencySuggestion(current,row)){comp.append(el("small","Sugestão curricular · validar"));if(!coord&&Object.prototype.hasOwnProperty.call(row,"competencies")){const reset=el("button","Restaurar sugestão");reset.type="button";reset.className="secondary";reset.onclick=()=>{if(!confirm("Restaurar a competência sugerida?"))return;delete row.competencies;mark();renderRows()};comp.append(reset)}}box.append(grid,bncc,comp)};box.ontoggle=()=>{if(box.open)renderBody()};host.append(box);if(box.open)renderBody()}}
 async function load(id,n,discard=false){if(busy)return;if(dirty&&!discard&&!confirm("Existem alterações locais. Trocar de planejamento? A cópia local será mantida.")){$("stage").value=stage;return}busy=true;const g=++loadGeneration;status("Carregando planejamento…");try{const res=await api({action:"load",id,stage:n});if(g!==loadGeneration)return;current=res.assignment;stage=n;current.catalog=stageCatalog(current,n);resetBank();closeAnnual();version=res.version;dirty=false;outbox=null;conflict=false;const local=coord?null:getLocal();if(!discard&&local?.dirty&&local.plan){plan=local.plan;version=local.version;outbox=local.outbox;dirty=true;conflict=local.version!==res.version&&!(outbox&&res.version===local.version+1)}else{if(!res.plan&&!calendar)throw Error("Calendário indisponível. Não é possível gerar encontros sem a fonte.");plan=res.plan||generate(current,n);if(discard&&!coord)try{localStorage.removeItem(cacheKey())}catch{}}if(!coord&&!outbox&&!conflict&&calendar&&refreshAutomaticOutlines(current,n,plan))mark();render();status(coord?"Somente leitura":"");if(dirty&&!conflict&&navigator.onLine)saveState("Alterações pendentes");}catch(e){status(e.message,true);$("stage").value=stage}finally{busy=false}}
 async function save(){if(coord||!current||busy||(!dirty&&!outbox&&version>0))return;if(conflict){saveState("Conflito de versões. Baixe sua cópia e carregue a versão do servidor.",true);return}busy=true;try{if(!outbox)outbox={operationId:crypto.randomUUID(),expectedVersion:version,plan:JSON.parse(JSON.stringify(plan))};persist();saveState("Sincronizando…");const res=await api({action:"save",id:current.id,stage,...outbox});version=res.version;const same=JSON.stringify(outbox.plan)===JSON.stringify(plan);outbox=null;dirty=!same;persist();saveState(dirty?"Alterações pendentes":"Salvo");if(dirty)setTimeout(save,250)}catch(e){if(e.status===409)conflict=true;const local=persist();saveState((local?"Cópia local preservada. ":"Não foi possível guardar localmente; baixe uma cópia. ")+e.message,true)}finally{busy=false}}
