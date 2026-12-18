@@ -1,1 +1,133 @@
 *{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;color:#192b42;background:#f0f4fa}header,main{max-width:1200px;margin:auto;padding:18px}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header img{width:46px;height:46px;object-fit:contain}header h1{margin:0;font-size:24px}header a{margin-left:auto}a{color:#175da5}nav,.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}button,.button,select,input{font:inherit;border:1px solid #b8c7d8;border-radius:7px;background:#fff;color:#182d45;padding:9px 12px}button,.button{cursor:pointer;background:#193b62;color:white;text-decoration:none}button:disabled{opacity:.5;cursor:default}.notice{padding:12px;border:1px solid #d6e0ed;border-radius:8px;background:white;margin:10px 0;white-space:pre-line}.warning{background:#fff7e5;border-color:#e5cb8a}.grid{display:grid;gap:12px}.agenda-card{border:1px solid #d3deea;background:white;border-radius:10px;padding:14px;break-inside:avoid}.agenda-card h2{font-size:17px;margin:0 0 8px}.lesson{border-top:1px solid #e3eaf2;padding:8px 0;white-space:pre-line}.lesson strong{display:block}.source{font-size:12px;color:#566a83}.print-page{background:white;padding:12px;margin:12px auto;border-radius:8px;max-width:850px}.print-header{display:flex;align-items:center;justify-content:center;position:relative;background:#192c44;color:white;border-radius:7px;padding:12px;margin-bottom:10px;height:58px;font-weight:800;font-size:25px;text-align:center}.print-header img{position:absolute;left:12px;width:39px;height:39px;object-fit:contain}.table-wrap{overflow-x:auto}.schedule{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin-bottom:8px;font-size:11px;color:#17283d}.schedule th{background:#192c44;color:#fff;padding:5px 1px;font-size:10px}.schedule th:first-child{width:15.5%;border-radius:4px 0 0 0}.schedule th:last-child{border-radius:0 4px 0 0}.schedule td{border:1px solid #c5ced9;text-align:center;padding:3px 2px;height:31px;overflow-wrap:anywhere;border-radius:2px;background:#f4f6fa;vertical-align:middle}.schedule td.time{font-weight:750;background:#e0e8f2}.schedule td strong{display:block;font-size:11px;line-height:1.12}.schedule td small{display:block;font-size:9px;line-height:1.1}.schedule tr.break td{background:#192c44;color:white;padding:2px;height:12px;font-size:9px;border:0;font-weight:700}.print-footer{text-align:center;color:#57697d;font-size:10px;margin-top:8px}.no-print[hidden],[hidden]{display:none!important}@media(max-width:650px){header h1{font-size:20px}.schedule{min-width:610px}.print-header{font-size:19px}.print-header img{width:30px;height:30px}}@page{size:A4 portrait;margin:5mm}@media print{html,body{margin:0!important;padding:0!important;background:white;color:#182b42;-webkit-print-color-adjust:exact;print-color-adjust:exact}header,nav,.no-print{display:none!important}main{padding:0;margin:0;max-width:none}#agenda[hidden],#horarios[hidden]{display:none!important}.print-page{width:200mm;height:285mm;max-width:none;box-shadow:none;padding:0;margin:0;page-break-after:always;break-after:page;border-radius:0;display:flex;flex-direction:column}.print-page:last-child{page-break-after:auto;break-after:auto}.print-header{height:16mm;flex:none;margin-bottom:3mm;font-size:23pt}.table-wrap{overflow:visible;display:flex;flex-direction:column;flex:1;min-height:0;gap:2mm}.schedule{min-width:0!important;margin:0;flex:1;height:0;font-size:9pt;break-inside:avoid;page-break-inside:avoid}.schedule th{font-size:8pt;padding:1mm 0}.schedule td{height:auto;padding:.5mm;font-size:8.5pt}.schedule td strong{font-size:9pt}.schedule td small{font-size:7pt}.schedule tr.break td{font-size:7pt;height:3.5mm;padding:0}.print-footer{margin-top:2mm;font-size:8pt}.agenda-card{border:0;padding:0}.agenda-card button{display:none}}
+/* Visual de tela: reutiliza a paleta e os componentes ENSPS 2026. Impressão A4 permanece intacta. */
+@media screen{
+:root {
+      --bg:        #0f0f1a;
+      --surface:   #1a1a2b;
+      --card:      #1e1e2e;
+      --card2:     #252538;
+      --border:    #2a2a3e;
+      --ink:       #e8eaf6;
+      --muted:     #9ca3af;
+      --hint:      #4b5563;
+      --brand:     #3b5bdb;
+      --brand-dim: #1e2a4a;
+      --success:   #10b981;
+      --success-dim:#1a2e22;
+      --warning:   #f59e0b;
+      --warning-dim:#2a1f0a;
+      --danger:    #ef4444;
+      --danger-dim:#2a1010;
+      --purple:    #8b5cf6;
+      --purple-dim:#1e1a3a;
+      --line:      #2a2a3e;
+    }
+    #agenda { background: var(--bg); min-height: calc(100vh - 56px); padding: 20px; }
+    #agenda .agenda-shell { max-width: 800px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+    #agenda h2 { color: var(--ink); text-align: center; margin-bottom: 8px; font-size: 1.3rem; }
+    #agenda .subtitle { text-align: center; color: var(--muted); margin-bottom: 24px; font-size: .84rem; }
+    #agenda .form-group { margin-bottom: 16px; }
+    #agenda label { display: block; margin-bottom: 6px; color: var(--muted); font-weight: 600; font-size: .82rem; }
+    #agenda .button-group { display: flex; gap: 10px; margin-top: 20px; }
+    #agenda button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-size: .9rem; font-weight: 600; cursor: pointer; transition: all .2s; }
+    #agenda .btn-generate { background: var(--brand); color: #fff; }
+    #agenda .btn-generate:hover { opacity: .88; }
+    #agenda .btn-copy { background: var(--success); color: #fff; }
+    #agenda .btn-copy:hover { opacity: .88; }
+    #agenda .btn-copy:disabled { background: var(--hint); cursor: not-allowed; }
+    #agenda .output-container { margin-top: 24px; padding: 16px; background: var(--surface); border-radius: 8px; border: 1px solid var(--border); min-height: 160px; display: none; }
+    #agenda .output-container.show { display: block; }
+    #agenda .agenda-title { font-size: 1rem; font-weight: bold; margin-bottom: 16px; color: #93b4ff; }
+    #agenda .subject-block { margin-bottom: 16px; }
+    #agenda .subject-name { font-weight: bold; font-size: .9rem; margin-bottom: 4px; color: var(--ink); }
+    #agenda .subject-detail { font-size: .82rem; color: var(--muted); }
+    #agenda .success-message { background: var(--success); color: #fff; padding: 10px; border-radius: 8px; text-align: center; margin-top: 12px; display: none; font-size: .84rem; }
+    #agenda .success-message.show { display: block; }
+    #agenda .notice.warning { background: var(--danger-dim); color: #f87171; padding: 10px; border-radius: 8px; margin-top: 12px; display: block; border: 1px solid var(--danger); font-size: .84rem; }
+    #agenda .warning.show { display: block; }
+    #agenda .info-box { background: var(--brand-dim); border-left: 3px solid var(--brand); padding: 10px 12px; margin-top: 16px; border-radius: 0 6px 6px 0; font-size: .8rem; color: var(--muted); }
+body.ensps-integracao{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at top left,rgba(59,91,219,.22),transparent 28rem),radial-gradient(circle at bottom right,rgba(16,185,129,.10),transparent 26rem),linear-gradient(180deg,#0d1020,var(--bg) 52%,#0b0d16);min-height:100vh}
+.ensps-integracao .app-header{max-width:1320px;padding:18px 24px;background:var(--surface);border:1px solid var(--border);border-radius:0 0 14px 14px}
+.app-header img{background:white;padding:2px;border-radius:10px;width:40px;height:40px}.app-brand h1{font-size:1.15rem}.app-brand p{color:var(--muted);font-size:.8rem}.app-header a,.ensps-integracao nav>a:not(.button){color:#93b4ff}
+.ensps-integracao main{max-width:1320px;padding:20px}.ensps-integracao nav{gap:8px}.ensps-integracao nav .button{background:var(--card);border:1px solid var(--border);color:var(--ink);border-radius:12px;font-weight:600}.ensps-integracao nav .button[aria-current=page]{background:var(--brand-dim);border-color:#657ee1;box-shadow:inset 3px 0 #93b4ff}
+#agenda{background:transparent;min-height:0;padding:12px 0}#agenda .agenda-shell{box-shadow:0 18px 60px rgba(0,0,0,.26)}
+#agenda .button-group{flex-wrap:wrap}#agenda .button-group button{min-width:120px}#agenda input,#agenda select{color-scheme:dark}
+#agenda .notice{background:var(--surface);border-color:var(--border);color:var(--muted);font-size:.84rem;margin-top:18px}#agenda .notice.warning{background:var(--warning-dim);border-color:var(--warning);color:#fbbf24}
+#agenda .agenda-card{background:var(--surface);border-color:var(--border);padding:16px;border-radius:8px}#agenda .agenda-card h2{text-align:left;font-size:1rem;color:#93b4ff;margin-bottom:16px}#agenda .agenda-card button{background:var(--success);color:white;font-size:.8rem;padding:8px 12px;margin-bottom:10px}
+#agenda .lesson{border-color:var(--border);font-size:.82rem;color:var(--muted);padding:12px 0}#agenda .lesson strong{color:var(--ink);font-size:.9rem;margin-bottom:4px}#agenda .source{font-size:.74rem;color:#9ca3af;margin:4px 0}
+#horarios{
+            --grid-line-color: #000000;
+            --schedule-class-height: 60px;
+            --schedule-horizontal-margin: 12px;
+            --schedule-class-font-size: 13px;
+            --schedule-teacher-font-size: 11px;
+            --schedule-series-gap: 24px;
+            --schedule-time-font-size: 14px;
+            --schedule-header-font-size: 14px;
+            --schedule-interval-font-size: 14px;
+            --schedule-cell-vertical-padding: clamp(3px, calc(var(--schedule-class-height) * 0.14), 12px);
+            --header-bar-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --header-bar-color: #ffffff;
+            --app-bg: linear-gradient(135deg, #eef4ff 0%, #dfe9ff 45%, #f8fbff 100%);
+            --surface: #ffffff;
+            --surface-soft: #f7f9fc;
+            --surface-muted: #eef3f8;
+            --surface-strong: #e3ebf5;
+            --text-primary: #1f2937;
+            --text-secondary: #5f6f82;
+            --text-contrast: #ffffff;
+            --border-soft: #d7e0eb;
+            --shadow-strong: 0 24px 60px rgba(34, 48, 73, 0.16);
+            --shadow-soft: 0 12px 30px rgba(33, 49, 77, 0.10);
+            --accent: #335cde;
+            --accent-hover: #2748b3;
+            --accent-soft: rgba(51, 92, 222, 0.10);
+            --success: #1f9d55;
+            --success-hover: #168247;
+            --danger: #d64545;
+            --danger-hover: #b93131;
+            --warning: #e7a400;
+            --warning-hover: #ca8f00;
+            --info: #0f89a8;
+            --info-hover: #0b728c;
+            --neutral: #495057;
+            --neutral-hover: #343a40;
+            --header-gradient: linear-gradient(135deg, #203660 0%, #335cde 58%, #5f8bff 100%);
+        border:1px solid var(--border-soft);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-strong);background:var(--surface);color:var(--text-primary);font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+body[data-schedule-theme=dark] #horarios{
+            --app-bg: radial-gradient(circle at top left, #1f2b48 0%, #121a2c 45%, #0b111d 100%);
+            --surface: #101827;
+            --surface-soft: #172235;
+            --surface-muted: #1d2a40;
+            --surface-strong: #24344d;
+            --text-primary: #e7edf7;
+            --text-secondary: #9fb0c9;
+            --text-contrast: #f8fbff;
+            --border-soft: #2a3953;
+            --shadow-strong: 0 28px 70px rgba(0, 0, 0, 0.38);
+            --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.30);
+            --accent: #3d63c8;
+            --accent-hover: #3355ad;
+            --accent-soft: rgba(122, 162, 255, 0.16);
+            --success: #1f8f57;
+            --success-hover: #187347;
+            --danger: #c74a4a;
+            --danger-hover: #aa3d3d;
+            --warning: #c6921f;
+            --warning-hover: #a97b17;
+            --info: #1e7e98;
+            --info-hover: #18677c;
+            --neutral: #435166;
+            --neutral-hover: #364252;
+            --header-gradient: linear-gradient(135deg, #111b2e 0%, #1d315f 55%, #2a4a8c 100%);
+        }
+#horarios .schedule-heading{background:var(--header-gradient);color:var(--text-contrast);padding:28px 30px 24px;display:flex;gap:20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+#horarios .schedule-heading h2{font-size:clamp(1.45rem,3vw,2.35rem);letter-spacing:-.03em;margin:0 0 8px}#horarios .schedule-heading p{margin:0;color:rgba(255,255,255,.84)}
+#horarios .schedule-controls{padding:22px 24px 24px;background:var(--surface-soft);border-bottom:1px solid var(--border-soft)}#horarios .control-section{background:var(--surface);border:1px solid var(--border-soft);border-radius:18px;padding:14px 16px 16px;box-shadow:var(--shadow-soft)}
+#horarios .control-section-title{display:block;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:12px}
+#horarios .tools{margin:0;gap:12px}#horarios label{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text-secondary);flex-wrap:wrap}#horarios select{background:var(--surface-soft);color:var(--text-primary);border-color:var(--border-soft);border-radius:10px}
+#horarios button{background:var(--accent);color:white;border:0;border-radius:10px;font-weight:650;padding:10px 14px}#horarios #print{background:var(--success)}#horarios #theme2027{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.25)}
+#horarios .notice{margin:16px 24px;background:var(--surface-soft);border-color:var(--border-soft);color:var(--text-secondary)}#horarios .notice.warning{background:var(--surface-soft);border-color:var(--warning);color:var(--text-primary)}
+#horarios #schedulePages{padding:0 20px 20px}#horarios .print-page{max-width:1050px;box-shadow:var(--shadow-soft);border:1px solid #d7e0eb;border-radius:14px;color:#17283d}#horarios .schedule td{height:42px}#horarios .schedule td strong{font-size:12px}#horarios .schedule td small{font-size:10px}#horarios .schedule tr.break td{height:16px}
+@media(max-width:650px){.ensps-integracao main{padding:12px}.ensps-integracao .app-header{padding:12px}#agenda .agenda-shell{padding:18px}#agenda .button-group{gap:8px}#horarios .schedule-heading,#horarios .schedule-controls{padding:16px}#horarios .notice{margin:12px}#horarios #schedulePages{padding:0 8px 12px}#horarios .schedule td{height:36px}}
+}
