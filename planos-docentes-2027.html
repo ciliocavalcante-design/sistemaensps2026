@@ -400,7 +400,7 @@ function renderProgress(){if(!plan)return;const rows=plan.rows,pending=plan.pend
  $("proposalInfo").textContent=source.length?"Planilha ENSPS: "+source.length+" sugestões.":current.catalog?.length?"Catálogo SAS: "+current.catalog.length+" referências.":"Sem catálogo · preenchimento manual.";
  $("progress").textContent=rows.length+" encontros · "+rows.filter(r=>r.status==="realizada").length+" realizados · "+rows.filter(r=>r.status==="revisao").length+" revisões · "+pending.length+" sugestões não alocadas · "+moves.length+" remanejamentos pendentes.";
  const host=$("pendingSuggestions");host.replaceChildren();if(current.grade.endsWith("EM")&&!Array.isArray(current.stageOverrides?.[stage])){const numbers=current.catalog.map(c=>chapterNumber(c.title)).filter(v=>v!==null),[lo,hi]=current.grade==="3º EM"?(numbers.length?[Math.min(...numbers),Math.max(...numbers)]:[1,0]):EM_STAGE_CHAPTERS[stage-1];const outside=rows.filter(r=>Number(r.chapter)>0&&(Number(r.chapter)<lo||Number(r.chapter)>hi||current.grade==="3º EM"&&r.date>THIRD_END&&r.kind!=="revisao"));if(outside.length)host.append(el("p",outside.length+" encontro(s) fora da faixa prevista."));}if(plan.reviewAlerts?.length){const review=el("details");review.append(el("summary","Revisões a ajustar · "+plan.reviewAlerts.length));for(const v of plan.reviewAlerts)review.append(el("p",v));host.append(review)}if(pending.length){const d=el("details");d.append(el("summary","Conteúdos não alocados — "+pending.length));for(const p of pending)d.append(el("p",materialText(p.content)+(p.notes?.includes("após o capítulo 24")?" · adicional após cap. 24":"")));host.append(d)}
- for(const [i,m] of moves.entries()){const d=el("div");d.append(el("p",(m.sourceStage?m.sourceStage+"ª etapa · ":"")+(m.source?formatDate(m.source)+" · ":"")+m.payload.content));if(!coord){const sel=el("select");sel.append(new Option("Selecionar encontro",""));for(const r of rows.filter(r=>availableMoveRow(current,r)))sel.append(new Option(formatDate(r.date)+" "+r.start+" · "+r.content,rowKey(r)));const btn=el("button","Integrar conteúdo");btn.className="secondary";btn.onclick=()=>{const target=rows.find(r=>rowKey(r)===sel.value);if(!target||!availableMoveRow(current,target)||!confirm("Integrar sem apagar o conteúdo existente?"))return;rememberMove();if(target.annualVacant||!target.content.trim()){applyMovedPayload(target,m)}else{const codes=bnccValue(current,target),competencies=competencyValue(current,target);for(const [key] of fields)target[key]=add(target[key],m.payload[key]);if(m.annualChapterKey){delete target.curriculumUnits;target.bncc=[...new Set([codes,m.payload.bncc].filter(Boolean))].join("; ");target.competencies=[...new Set([competencies,m.payload.competencies].filter(Boolean))].join("; ");target.annualTransferChapter=m.annualChapterKey;}target.manual=true}plan.remanejamentos.splice(i,1);finishMove()};d.append(sel,btn)}host.append(d)}
+ for(const [i,m] of moves.entries()){const d=el("div");d.append(el("p",(m.sourceStage?m.sourceStage+"ª etapa · ":"")+(m.source?formatDate(m.source)+" · ":"")+m.payload.content));if(!coord){const sel=el("select");sel.append(new Option("Selecionar encontro",""));for(const r of rows.filter(r=>availableMoveRow(current,r)))sel.append(new Option(formatDate(r.date)+" "+r.start+" · "+r.content,rowKey(r)));const btn=el("button","Integrar conteúdo");btn.className="secondary";btn.onclick=()=>{const target=rows.find(r=>rowKey(r)===sel.value);if(!target||!availableMoveRow(current,target)||!confirm("Integrar sem apagar o conteúdo existente?"))return;rememberMove();if(target.annualVacant||!target.content.trim()){applyMovedPayload(target,m)}else{const codes=bnccValue(current,target),competencies=competencyValue(current,target);for(const [key] of fields)target[key]=add(target[key],m.payload[key]);if(m.annualChapterKey){delete target.curriculumUnits;target.bncc=[...new Set([codes,m.payload.bncc].filter(Boolean))].join("; ");target.competencies=[...new Set([competencies,m.payload.competencies].filter(Boolean))].join("; ");target.annualIntegratedChapters=[...new Set([...(target.annualIntegratedChapters||[]),m.annualChapterKey])];}target.manual=true}plan.remanejamentos.splice(i,1);finishMove()};d.append(sel,btn)}host.append(d)}
  $("undoMove").disabled=coord||!moveUndo||moveUndo.id!==current.id||moveUndo.stage!==stage;
 }
 let moveUndo=null;function rememberMove(){moveUndo={id:current.id,stage,before:JSON.stringify({rows:plan.rows,remanejamentos:plan.remanejamentos||[]}),after:""}}
@@ -493,7 +493,7 @@ function applyMovedPayload(row,m){
  for(const [k] of fields)row[k]=String(p[k]||"");
  for(const k of ["chapter","front","curriculumUnits","referenceOrigin","bncc","competencies"])if(p[k]!==undefined)row[k]=clone(p[k]);else delete row[k];
  row.chapter=String(p.chapter||chapterNumber(p.content)||"");row.front=p.front||curriculumFront(p.content);
- row.kind="conteudo";row.status="prevista";row.manual=true;delete row.annualVacant;
+ row.kind="conteudo";row.status="prevista";row.manual=true;delete row.annualVacant;delete row.annualIntegratedChapters;delete row.annualTransferChapter;
  if(m.annualChapterKey)row.annualTransferChapter=m.annualChapterKey;
 }
 function updateAnnualOutlines(a,n,p){
@@ -515,12 +515,14 @@ function planAnnualMove(a,origin,dest,chapter,fromPlan,toPlan){
  for(const row of rows){
   const group=validCurriculumUnits(row);
   const matches=group.length?group.some(u=>chapterMatches(chapter,u)):chapterMatches(chapter,row);
+  const combined=row.annualIntegratedChapters||[];
+  if(combined.includes(key)||(matches&&combined.length)||(row.annualTransferChapter===key&&!matches)||(matches&&row.annualTransferChapter&&row.annualTransferChapter!==key))throw Error("Este encontro contém capítulos integrados. Separe os conteúdos antes de remanejar novamente.");
   if(!matches)continue;
   if(group.length>1)throw Error("Há aula geminada com mais de um capítulo. Separe os conteúdos antes de mover este capítulo.");
   if(!availableMoveRow(a,row))throw Error("Este capítulo possui aulas registradas, realizadas ou indisponíveis. Remaneje apenas conteúdos ainda previstos.");
   transfers.push(packMove(a,row,origin,key));
   row.content="Encontro disponível";row.method="";row.classwork="";row.homework="";row.notes="Remanejado para "+dest+"ª etapa.";
-  for(const k of ["chapter","front","curriculumUnits","referenceOrigin","bncc","competencies","annualTransferChapter"])delete row[k];
+  for(const k of ["chapter","front","curriculumUnits","referenceOrigin","bncc","competencies","annualTransferChapter","annualIntegratedChapters"])delete row[k];
   row.chapter="";row.front="";row.manual=true;row.annualVacant=true;
  }
  // Already pending items travel with the chapter, rather than being duplicated.
