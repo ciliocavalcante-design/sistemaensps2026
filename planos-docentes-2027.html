@@ -194,24 +194,54 @@ function shortNote(value){return materialText(value)
  .replace(/Referência sugerida · validar\.\s*$/i,"Referência sugerida.")
  .trim()}
 const cfgDefault={more:true,review:2};
-function examDates(a,n,cal=calendar){
- const g=a.grade,sub=norm(a.subject),ef=g.endsWith("EF"),ev=cal?.events||{},[from,to]=ranges[n-1],out={partial:[],final:[]};
- const category=ef?(sub==="gramatica"||sub==="filosofia"?"gram":sub==="lpt"||sub==="redacao"?"red":sub.includes("matematica")||sub.includes("historia")?"mat":sub.includes("geografia")||sub.includes("ingles")?"geo":sub==="quimica"?"qui":/ciencias|paradid|biologia|fisica/.test(sub)?"cie":""):(/gramatica|literatura|interpret|ingles|redacao|praticas/.test(sub)?"ling":/historia|geografia|filosofia|sociologia/.test(sub)?"hum":/matematica/.test(sub)?"mat":/biologia|fisica|quimica/.test(sub)?"cie":"");
- for(const [date,events] of Object.entries(ev).sort()){
-  if(date<from||date>to)continue;
-  for(const event of events){const t=norm(event.text);const kind=/av\. parcial/.test(t)?"partial":/av\. bim/.test(t)?"final":null;if(!kind&&!/simulado 1o e 2o ano em/.test(t))continue;
-   const k=kind||"final";let match=false,week=false;
-   if(g==="3º EM")match=/3[ºo]\s*(ano|em)/.test(t)&&!!kind;
-   else if(g==="2º EM"&&n>=3)match=/2[ºo]\s*ano/.test(t)&&/simulado/.test(t);
-   else if(!ef&&((n===2&&k==="final")||n===4))match=/1[ºo]\s*e\s*2[ºo]\s*ano/.test(t)&&/simulado/.test(t);
-   else if(ef){
-    if(category==="red")match=/redacao|ef ii - red\//.test(t)&&!/3[ºo] ano/.test(t);
-    else if(category){const segment=t.match(/(?:^| - )ef(?: ii)?(?: -)?\s+(.+?)(?: - | \(|$)/)?.[1]||"";const group=category==="qui"?"qui":category;match=segment.includes(group);if(g==="9º EF"&&/sim /.test(segment)){const sim=category==="gram"||category==="red"?"ling":category==="mat"?(sub.includes("historia")?"hum":"mat"):category==="geo"?(sub.includes("geografia")?"hum":"ling"):category==="cie"||category==="qui"?"cie":"";match=!!sim&&segment.includes("sim "+sim)}}
-   }else if(category&&kind){
-    if(sub==="redacao")match=/redacao/.test(t)&&!/3[ºo] ano/.test(t);
-    else if(!(n===2&&date==="2027-05-25"))match=new RegExp("(?:^| - )(?:1[ºo] )?em "+category+"(?: |$)").test(t);
+function assessmentArea(a){
+ const sub=norm(a.subject);
+ if(/educacao fisica|ed\.?\s*fisica|projeto de vida/.test(sub))return "";
+ if(/gramatica|literatura|interpret|ingles|redacao|praticas|linguagens/.test(sub))return "ling";
+ if(/historia|geografia|filosofia|sociologia/.test(sub))return "hum";
+ if(/matematica/.test(sub))return "mat";
+ if(/biologia|fisica|quimica|ciencias/.test(sub))return "cie";
+ return ""
+}
+function examDates(a,n,cal=calendar,allDays=false){
+ const g=a.grade,sub=norm(a.subject),ef=g.endsWith("EF"),area=assessmentArea(a),ev=cal?.events||{},[from,to]=ranges[n-1],out={partial:[],final:[]};
+ const category=ef?(sub==="gramatica"||sub==="filosofia"?"gram":sub==="lpt"||sub==="redacao"?"red":/matematica|historia/.test(sub)?"mat":/geografia|ingles/.test(sub)?"geo":sub==="quimica"?"qui":/ciencias|paradid|biologia|fisica/.test(sub)?"cie":""):area;
+ const dates=Object.entries(ev).sort().filter(([d])=>d>=from&&d<=to);
+ const hasExplicitChem=kind=>dates.some(([,es])=>es.some(e=>{const t=norm(e.text);return (kind==="partial"?/av\. parcial/:/av\. bim/).test(t)&&/(?:^| - )ef(?: ii)?(?: -)?\s+[^()]*\bqui(?:m)?\b/.test(t)}));
+ for(const [date,events] of dates){
+  for(const event of events){
+   const t=norm(event.text),kind=/av\. parcial/.test(t)?"partial":/av\. bim/.test(t)?"final":null;
+   const commonSim=/simulado\s+1[ºo]\s*e\s*2[ºo]\s*ano\s*em/.test(t);
+   if(!kind&&!commonSim)continue;
+   const k=kind||"final";let match=false,week=false,correctedText=event.text;
+   if(!ef){
+    if(!area)continue;
+    const simulated=g==="3º EM"||g==="2º EM"&&n>=3||n===2&&k==="final"||n===4&&k==="final";
+    if(simulated){
+     const segment=g==="3º EM"?t.split("/").find(x=>/3[ºo]\s*(ano|em)/.test(x)):g==="2º EM"&&n===3?t.split("/").find(x=>/2[ºo]\s*ano/.test(x)&&/simulado/.test(x)):t.split("/").find(x=>/1[ºo]\s*e\s*2[ºo]\s*ano/.test(x)&&/simulado/.test(x));
+     if(segment){const day=Number(segment.match(/([12])[ºo]\s*dia/)?.[1]);match=allDays||!day||day===(["ling","hum"].includes(area)?1:2);if(match)correctedText=event.text.split("/").find(x=>norm(x).trim()===segment.trim())?.trim()||event.text}
+    }else if(kind&&n!==4){
+     if(sub==="redacao")match=/redacao/.test(t)&&!/3[ºo]\s*ano/.test(t);
+     else{
+      const actual=t.match(/(?:^| - )(?:1[ºo]\s+)?em\s+(ling|hum|cie|mat)(?:\s|$)/)?.[1];
+      // The 25 May event repeats EM Ling; the four-area sequence and EF Mat/Hist identify the missing humanidades slot.
+      const correction=n===2&&date==="2027-05-25"&&actual==="ling"&&/ef mat\/hist/.test(t);
+      match=(correction?"hum":actual)===area;
+      if(match&&correction)correctedText=event.text.replace(/EM Ling/i,"EM Hum")+" · conferir área no calendário";
+     }
+    }
+   }else if(category){
+    const segment=t.match(/(?:^| - )ef(?: ii)?(?: -)?\s+(.+?)(?: - | \(|$)/)?.[1]||"";
+    if(g==="9º EF"&&/sim\s+(ling|hum|mat|cie)/.test(segment)){
+     const sim=sub==="lpt"||sub==="gramatica"||sub==="ingles"||sub==="redacao"?"ling":sub==="filosofia"||sub==="historia"||sub==="geografia"?"hum":sub==="matematica"?"mat":"cie";
+     match=segment.includes("sim "+sim);
+     // Filosofia and paradidático have explicit EF components outside the simulated areas.
+     if(sub==="filosofia"||sub==="paradidatico")match=sub==="filosofia"?/filo/.test(segment):/parad|pard/.test(segment);
+    }else if(category==="red")match=/redacao|ef ii - red\//.test(t)&&!/3[ºo]\s*ano/.test(t);
+    else if(sub==="quimica")match=/\bqui(?:m)?\b/.test(segment)||!hasExplicitChem(k)&&/cie/.test(segment);
+    else match=segment.includes(category);
    }
-   if(match){week=/nas aulas da semana/.test(t);if(!out[k].some(x=>x.date===date))out[k].push({date,week,text:event.text})}
+   if(match){week=/nas aulas da semana/.test(t);if(!out[k].some(x=>x.date===date))out[k].push({date,week,text:correctedText})}
   }
  }
  return out
@@ -308,7 +338,7 @@ function outlineContent(value,a,n,kind,exams=examDates(a,n)){
 }
 function suggestOutline(a,n,rows,kind,exams=examDates(a,n),mode="full"){
  const entries=exams[kind];
- if(!entries.length)return kind==="partial"&&n===4&&a.grade!=="3º EM"?"Feira Científica (substitui a parcial).":"Data/roteiro a confirmar.";
+ if(!entries.length)return kind==="partial"&&n===4&&a.grade!=="3º EM"?"Feira Científica (substitui a parcial).":"Sem avaliação específica identificada no calendário." ;
  const date=entries[0].date,cut=new Date(date+"T12:00:00Z");cut.setUTCDate(cut.getUTCDate()-14);const limit=cut.toISOString().slice(0,10);
  const active=rows.filter(r=>r.chapter&&r.kind!=="diagnostico"&&!["avaliacao","revisao","falta","cancelada","substituicao"].includes(r.status)&&r.date<date&&r.content&&!/^Aula alterada|Planejamento docente pendente/i.test(r.content)).flatMap(r=>validCurriculumUnits(r).length?validCurriculumUnits(r).map(u=>({...r,...u,curriculumUnits:undefined})): [r]);
  const previous=kind==="final"&&exams.partial.length&&!(a.grade==="3º EM"&&n===4)?exams.partial[0].date:null;
@@ -317,12 +347,14 @@ function suggestOutline(a,n,rows,kind,exams=examDates(a,n),mode="full"){
  // Beginning-of-year exception: the content delivery deadline can precede the first SAS lesson.
  const early=n===1&&kind==="partial"&&limit<"2027-01-25";
  if(early)selected=available;
+ const cumulative=kind==="final"&&!selected.length&&active.some(r=>r.date<=limit);
+ if(cumulative)selected=active.filter(r=>r.date<=limit);
  // Do not fabricate content for an evaluation with no eligible instructional meeting.
  const grouped=new Map();for(const row of selected){const key=(row.front||curriculumFront(row.content))+"|"+row.chapter;if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(row)}
  const caps=[...grouped.values()].map(rs=>chapterLabel(a,n,rs[0].chapter,rs,mode));
- if(!caps.length)return "Roteiro a definir"+(early?" (avaliação inicial).":".");
+ if(!caps.length)return "Sem conteúdo elegível antes de "+formatDate(limit)+". Conferir cronograma e roteiro com a coordenação.";
  const result=caps.join(";\n");
- return result+(early?"\nProposta inicial · confirmar extensão.":"")
+ return (cumulative?"Retomada dos conteúdos já previstos:\n":"")+result+(early?"\nProposta inicial · confirmar extensão.":"")
 }
 // Keep annual books in order; never use proportional jumps across chapter numbers.
 function chapterNumber(title){const m=String(title||"").match(/\b(?:Cap(?:ítulo)?\.?|Aula|Módulo)\s*(\d+)(?=\s|[.·:–—-]|$)/i);return m?Number(m[1]):null}
@@ -412,7 +444,7 @@ function emOverflow(a,n){
  return emCatalog(a).filter(c=>chapterNumber(c.title)>24).map(c=>({content:c.title,method:"",classwork:"",homework:"",notes:"Conteúdo adicional após o capítulo 24; distribuição a definir pela coordenação."}))
 }
 function scheduleRows(a,n){
- const [start,end]=ranges[n-1],rows=[],exams=examDates(a,n);
+ const [start,end]=ranges[n-1],rows=[],exams=examDates(a,n,calendar,true);
  for(let d=new Date(start+"T12:00:00Z");d.toISOString().slice(0,10)<=end;d.setUTCDate(d.getUTCDate()+1)){
   const date=d.toISOString().slice(0,10),events=calendar?.events?.[date]||[];
   if(events.some(e=>["holiday","non-school-day"].includes(e.color)||/2ª Chamada|Final \dª Etapa|Organização dos estandes \(manhã\)|Feira Científica \(manhã e tarde\)/i.test(e.text)))continue;
@@ -464,6 +496,51 @@ function distributePages(group,weight){
 function verifiedPageOnly(value){
  const v=String(value||""),refs=[...v.matchAll(/\b(?:LA|AS|Livro do Aluno|Livro SAS|Atividades suplementares)\s*(?:·\s*)?(?:pp?|pág(?:s)?)\.?\s*(\d+(?:\s*[-–—]\s*\d+)?)/gi)];
  return [...new Set(refs.map(m=>(/^(AS|Atividades suplementares)/i.test(m[0])?"Atividades suplementares":"Livro SAS")+" · Pág. "+m[1]))].join("; ")
+}
+function activityReferences(c){
+ const groups={proposed:[],classwork:[]};
+ let type="";
+ for(const piece of String(c?.activities||"").split(/;\s*|\n+/)){
+  const parts=piece.split(/(?=\b(?:Atividades\s+propostas|Propostas|Agora|Check)\b)/i);
+  for(const part of parts){if(!part.trim())continue;
+   if(/^\s*(?:atividades\s+)?propostas\b/i.test(part))type="proposed";
+   else if(/^\s*(?:agora|check)\b/i.test(part))type="classwork";
+   else if(/^\s*(?:atividades|exercicios|questoes)\b/i.test(norm(part)))type="";
+   if(!type)continue;
+   const label=type==="proposed"?"Atividades propostas":/check/i.test(part)?"Check":"Agora";
+   for(const m of part.matchAll(/\b(?:p(?:p|ag|ág|ágs)?\.?\s*)(\d+)(?:\s*[-–—]\s*(\d+))?/gi)){
+    const lo=+m[1],hi=+(m[2]||m[1]);if(lo<1||hi<lo||hi-lo>200)continue;
+    groups[type].push({label,lo,hi,startOnly:/a partir/i.test(part)})
+   }
+  }
+ }
+ return groups
+}
+function proposedHome(c){const p=activityReferences(c).proposed;return bookLabel(c.book)+" · Atividades propostas"+(p.length?" · "+p.map(x=>(x.startOnly?"a partir da ":"")+pageLabel(x.lo,x.hi)).join("; "):" (páginas a conferir)")}
+function distributeEMActivities(a,rows,cat){
+ if(!a.grade.endsWith("EM")||/educacao fisica|projeto de vida|paradid/.test(norm(a.subject)))return;
+ for(const c of cat.filter(x=>chapterNumber(x.title)!==null)){
+  const num=String(chapterNumber(c.title)),front=norm(c.front||curriculumFront(c.title));
+  const assigned=rows.filter(r=>r.kind==="conteudo"&&(validCurriculumUnits(r).length?validCurriculumUnits(r).some(u=>String(u.chapter)===num&&norm(u.front)===front):String(r.chapter)===num&&norm(r.front)===front));
+  if(!assigned.length)continue;
+  const refs=activityReferences(c),ap=refs.proposed,cl=refs.classwork;
+  const blocks=[...new Set(ap.filter(x=>!x.startOnly).flatMap(x=>Array.from({length:x.hi-x.lo+1},(_,i)=>x.lo+i)))].sort((x,y)=>x-y);
+  const startOnly=ap.filter(x=>x.startOnly);
+  const total=assigned.reduce((v,r)=>v+Math.max(1,r.periods-(r.reviewPeriods||0)),0);
+  let progress=0,pos=0;
+  for(const row of assigned){
+   const grouped=validCurriculumUnits(row).length>1;
+   const weight=Math.max(1,row.periods-(row.reviewPeriods||0));progress+=weight;
+   const next=Math.round(blocks.length*progress/total),slice=blocks.slice(pos,next);pos=next;
+   const compact=[];for(const p of slice){const last=compact.at(-1);if(last&&p===last[1]+1)last[1]=p;else compact.push([p,p])}
+   let home=compact.length?bookLabel(c.book)+" · Atividades propostas · "+compact.map(([lo,hi])=>pageLabel(lo,hi)).join("; "):startOnly.length?bookLabel(c.book)+" · Atividades propostas · "+startOnly.map(x=>"a partir da "+pageLabel(x.lo,x.hi)).join("; "):blocks.length?"Atividade no caderno":"Livro SAS · Atividades propostas do capítulo (páginas a conferir)";
+   if(/redacao|praticas de producao textual/.test(norm(a.subject))&&!ap.length)home="Produção textual no caderno";
+   if(grouped){if(!row.emHomeworkParts)row.emHomeworkParts=[];row.emHomeworkParts.push(c.title+" · "+home)}
+   else row.homework=home;
+   if(cl.length&&!grouped){const index=assigned.indexOf(row),selected=cl.filter((_,i)=>Math.min(assigned.length-1,Math.floor(i*assigned.length/cl.length))===index);if(selected.length)row.classwork=bookLabel(c.book)+" · "+selected.map(x=>x.label+" · "+pageLabel(x.lo,x.hi)).join("; ")}
+  }
+ }
+ for(const row of rows){if(row.emHomeworkParts){row.homework=row.emHomeworkParts.join("\n");delete row.emHomeworkParts}}
 }
 function generate(a,n,settings=cfgDefault){
  const rows=scheduleRows(a,n),exams=examDates(a,n),cat=stageCatalog(a,n),source=sourceRows(a,n);
@@ -549,7 +626,7 @@ function generate(a,n,settings=cfgDefault){
    r.chapter=chapterNumber(c.title)!==null?String(chapterNumber(c.title)):"";r.front=c.front||curriculumFront(c.title);
    const front=shared?(a.subject==="Gramática"?" — análise linguística":" — leitura e interpretação"):"";
    r.content=c.title+front;r.method=shared?(a.subject==="Gramática"?"Exposição dialogada e prática guiada":"Leitura, interpretação e discussão orientada"):"Exposição dialogada e prática";
-   r.classwork=c.pages?(c.book||"Livro SAS")+" · páginas de referência "+c.pages+(shared?" · seção da frente":" · selecionar itens"):"Selecionar atividade · Pág. a conferir.";
+   r.classwork=c.pages?(c.book||"Livro SAS")+" · páginas de referência "+c.pages+(shared?" · seção da frente":" · selecionar itens"):"Atividade no caderno";
    r.homework=/paradid/i.test(a.subject)?(settings.more&&c.activities?"Selecionar "+(r.periods>1?"atividades de fixação e aplicação":"itens de fixação")+" entre: "+c.activities:"Revisar o conteúdo e refazer itens com dificuldade."):"Atividade no caderno";
    r.notes=[r.notes,c.notes,"Distribuição sugerida · validar."].filter(Boolean).join("\n");if(r.reviewPeriods)r.method=add(r.method,"Reservar "+r.reviewPeriods+" tempo(s) à revisão.");used+=weight(r)
   }
@@ -559,6 +636,7 @@ function generate(a,n,settings=cfgDefault){
    const r=normal[normal.length-1];r.notes=add(r.notes,"Complementos disponíveis: "+extras.map(x=>x.title).join("; "))
   }
  }else for(const r of normal){r.content="Planejamento docente pendente";r.method="";r.notes=add(r.notes,"Sem referência nesta etapa.")}
+ distributeEMActivities(a,rows,cat);
  pending.push(...emOverflow(a,n));
  function outline(kind){return suggestOutline(a,n,rows,kind,exams,outlineMode(settings.outlineMode))}
  for(const r of rows){if(r.kind==="conteudo"&&!/paradid/i.test(a.subject)){if(!r.homework?.trim())r.homework="Atividade no caderno";if(!r.classwork?.trim())r.classwork="Atividade no caderno"}for(const [field] of fields)r[field]=field==="notes"?shortNote(r[field]):materialText(r[field])}
@@ -775,7 +853,7 @@ function applyReference(row,c){
  row.content=c.title;row.chapter=String(chapterNumber(c.title)||"");row.front=c.front||curriculumFront(c.title);
  row.referenceOrigin={grade:c.sourceGrade,subject:c.sourceSubject,stage:c.stage};
  row.classwork=materialText([c.book,c.pages?"Pág. "+c.pages:""].filter(Boolean).join(" · "));
- if(!row.homework?.trim()&&!/paradid/i.test(current.subject))row.homework="Atividade no caderno";
+ if(current.grade.endsWith("EM")&&!/educacao fisica|projeto de vida|paradid/.test(norm(current.subject))&&chapterNumber(c.title)!==null){if(!row.homework?.trim()||row.homework==="Atividade no caderno")row.homework=proposedHome(c)}else if(!row.homework?.trim()&&!/paradid/i.test(current.subject))row.homework="Atividade no caderno";
  if(c.sourceGrade!==current.grade||c.sourceSubject!==current.subject)row.notes=add(row.notes,"Referência: "+c.sourceGrade+" · "+c.sourceSubject+" · "+(c.stage?c.stage+"ª etapa":"Conteúdo adicional")+".");
  row.manual=true;mark();renderRows();return true
 }
