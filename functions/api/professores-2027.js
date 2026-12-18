@@ -42,18 +42,24 @@ async function parse(request){
 }
 async function teacherSession(db,request,name=COOKIE){
  const token=cookieValue(request,name);if(!validToken(token))return null;
- return db.prepare("SELECT t.id,t.display_name,t.provisional,a.expires_at FROM planning_access_2027 a JOIN planning_teachers_2027 t ON t.id=a.teacher_id WHERE a.token_hash=? AND a.kind='session' AND a.expires_at>? AND t.active=1").bind(await hash(token),now()).first()
+ return db.prepare("SELECT t.id,t.login,t.display_name,t.provisional,a.expires_at FROM planning_access_2027 a JOIN planning_teachers_2027 t ON t.id=a.teacher_id WHERE a.token_hash=? AND a.kind='session' AND a.expires_at>? AND t.active=1").bind(await hash(token),now()).first()
 }
+async function deviceName(login){return DEVICE_COOKIE+"-"+(await hash(normalize(login))).slice(0,24)}
 async function trustDevice(db,t){
  await db.prepare(DEVICE_SCHEMA).run();
  const token=random(),stamp=now();
  await db.prepare("INSERT INTO planning_trusted_devices_2027(token_hash,teacher_id,created_at,expires_at) SELECT ?,id,?,? FROM planning_teachers_2027 WHERE id=? AND active=1").bind(await hash(token),stamp,stamp+deviceAge,t.id).run();
- return setCookie(token,deviceAge,DEVICE_COOKIE)
+ return setCookie(token,deviceAge,await deviceName(t.login))
 }
 async function trustedTeacher(db,request,login){
- const token=cookieValue(request,DEVICE_COOKIE);if(!validToken(token))return null;
+ const specific=await deviceName(login),tokens=[...new Set([cookieValue(request,specific),cookieValue(request,DEVICE_COOKIE)].filter(validToken))];
+ if(!tokens.length)return null;
  await db.prepare(DEVICE_SCHEMA).run();
- return db.prepare("SELECT t.id,t.display_name,t.provisional FROM planning_trusted_devices_2027 d JOIN planning_teachers_2027 t ON t.id=d.teacher_id WHERE d.token_hash=? AND d.expires_at>? AND t.login=? AND t.active=1").bind(await hash(token),now(),login).first()
+ for(const token of tokens){
+  const t=await db.prepare("SELECT t.id,t.login,t.display_name,t.provisional FROM planning_trusted_devices_2027 d JOIN planning_teachers_2027 t ON t.id=d.teacher_id WHERE d.token_hash=? AND d.expires_at>? AND t.login=? AND t.active=1").bind(await hash(token),now(),login).first();
+  if(t)return {...t,legacy:token!==cookieValue(request,specific)}
+ }
+ return null
 }
 async function startSession(db,t,withDevice=false){
  const token=random(),stamp=now(),age=180*86400;
@@ -158,7 +164,7 @@ export async function onRequest({request,env}){
    const login=normalize(b.login),token=String(b.token||"");
    if(!validLogin(login)||!validToken(token))return response({ok:false,error:"Link ou matrícula inválidos."},401);
    if(await teacherSession(db,request)||await teacherSession(db,request,PENDING_COOKIE))return response({ok:false,error:"Encerre a sessão atual antes de usar outro link."},409);
-   const teacher=await db.prepare("SELECT t.id,t.display_name,t.provisional FROM planning_access_2027 a JOIN planning_teachers_2027 t ON t.id=a.teacher_id WHERE a.token_hash=? AND a.kind='invite' AND a.expires_at>? AND t.login=? AND t.active=1").bind(await hash(token),now(),login).first();
+   const teacher=await db.prepare("SELECT t.id,t.login,t.display_name,t.provisional FROM planning_access_2027 a JOIN planning_teachers_2027 t ON t.id=a.teacher_id WHERE a.token_hash=? AND a.kind='invite' AND a.expires_at>? AND t.login=? AND t.active=1").bind(await hash(token),now(),login).first();
    if(!teacher)return response({ok:false,error:"Link inválido ou vencido. Solicite um novo link à coordenação."},401);
    return startSession(db,teacher,true)
   }
@@ -167,7 +173,7 @@ export async function onRequest({request,env}){
    if(!validLogin(login))return response({ok:false,error:"Confira o formato da matrícula."},400);
    if(await teacherSession(db,request)||await teacherSession(db,request,PENDING_COOKIE))return response({ok:false,error:"Encerre a sessão atual antes de solicitar outro acesso."},409);
    const trusted=await trustedTeacher(db,request,login);
-   if(trusted)return startSession(db,trusted);
+   if(trusted)return startSession(db,trusted,trusted.legacy);
    const token=random(),digest=await hash(token),ref=digest.slice(0,12).toUpperCase(),stamp=now();
    await db.batch([
     db.prepare("DELETE FROM planning_device_requests_2027 WHERE expires_at<=?").bind(stamp),
@@ -178,11 +184,12 @@ export async function onRequest({request,env}){
   if(action==="logout"){
    const current=await teacherSession(db,request)||await teacherSession(db,request,PENDING_COOKIE);
    let remember=null;
-   if(current&&b.forgetDevice!==true){const existing=cookieValue(request,DEVICE_COOKIE);await db.prepare(DEVICE_SCHEMA).run();const known=validToken(existing)?await db.prepare("SELECT token_hash FROM planning_trusted_devices_2027 WHERE token_hash=? AND teacher_id=? AND expires_at>?").bind(await hash(existing),current.id,now()).first():null;if(!known)remember=await trustDevice(db,current)}
-   if(b.forgetDevice===true){const device=cookieValue(request,DEVICE_COOKIE);if(validToken(device)){await db.prepare(DEVICE_SCHEMA).run();await db.prepare("DELETE FROM planning_trusted_devices_2027 WHERE token_hash=?").bind(await hash(device)).run()}}
+   if(current&&b.forgetDevice!==true){const known=await trustedTeacher(db,request,current.login);if(!known||known.legacy)remember=await trustDevice(db,current)}
+   const personalDevice=current?await deviceName(current.login):null;
+   if(b.forgetDevice===true&&current){await db.prepare(DEVICE_SCHEMA).run();for(const device of [cookieValue(request,personalDevice),cookieValue(request,DEVICE_COOKIE)].filter(validToken))await db.prepare("DELETE FROM planning_trusted_devices_2027 WHERE token_hash=? AND teacher_id=?").bind(await hash(device),current.id).run()}
    const tokens=[...new Set([cookieValue(request),cookieValue(request,PENDING_COOKIE)].filter(validToken))];
    for(const token of tokens){const digest=await hash(token);await db.batch([db.prepare("DELETE FROM planning_access_2027 WHERE token_hash=? AND kind='session'").bind(digest),db.prepare("DELETE FROM planning_device_requests_2027 WHERE token_hash=?").bind(digest)])}
-   const res=response({ok:true},200,setCookie("",0));res.headers.append("Set-Cookie",setCookie("",0,PENDING_COOKIE));if(remember)res.headers.append("Set-Cookie",remember);else if(b.forgetDevice===true)res.headers.append("Set-Cookie",setCookie("",0,DEVICE_COOKIE));return res
+   const res=response({ok:true},200,setCookie("",0));res.headers.append("Set-Cookie",setCookie("",0,PENDING_COOKIE));if(remember)res.headers.append("Set-Cookie",remember);else if(b.forgetDevice===true&&personalDevice)res.headers.append("Set-Cookie",setCookie("",0,personalDevice));return res
   }
   return response({ok:false,error:"Operação desconhecida."},400)
  }catch{return response({ok:false,error:"Serviço indisponível. A coordenação deve verificar a configuração."},503)}
