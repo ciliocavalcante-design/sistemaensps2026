@@ -105,12 +105,18 @@ export async function onRequest({request,env}){
  try{
   await setupDevices(db);
   if(request.method==="GET"){
-   const teacher=await teacherSession(db,request)||await teacherSession(db,request,PENDING_COOKIE);
+   const activeSession=await teacherSession(db,request),teacher=activeSession||await teacherSession(db,request,PENDING_COOKIE);
    if(teacher){
     const known=await trustedTeacher(db,request,teacher.login);
-    if(known&&cookieValue(request,COOKIE))return response({ok:true,teacher:teacherData(teacher)});
+    if(known&&activeSession){
+     const registered=await db.prepare("SELECT device_hash FROM planning_device_activity_2027 WHERE device_hash=? AND teacher_id=?").bind(await hash(known.deviceToken),teacher.id).first();
+     if(!registered)await recordLogin(db,request,teacher,known.deviceToken);
+     const res=response({ok:true,teacher:teacherData(teacher)});
+     res.headers.append("Set-Cookie",setCookie(known.deviceToken,deviceAge,await deviceName(teacher.login)));
+     return res
+    }
     const device=known?.deviceToken||await registerDevice(db,request,teacher);
-    const old=cookieValue(request,COOKIE)||cookieValue(request,PENDING_COOKIE);
+    const old=cookieValue(request,activeSession?COOKIE:PENDING_COOKIE);
     if(validToken(old))await db.prepare("DELETE FROM planning_access_2027 WHERE token_hash=? AND kind='session'").bind(await hash(old)).run();
     if(!device){const res=limitError();res.headers.append("Set-Cookie",setCookie("",0));res.headers.append("Set-Cookie",setCookie("",0,PENDING_COOKIE));return res}
     return startSession(db,request,teacher,device)
@@ -205,7 +211,7 @@ export async function onRequest({request,env}){
    let remember=null;
    if(current&&b.forgetDevice!==true){const known=await trustedTeacher(db,request,current.login);const device=known?.deviceToken||await registerDevice(db,request,current);if(device)remember=setCookie(device,deviceAge,await deviceName(current.login))}
    const personalDevice=current?await deviceName(current.login):null;
-   if(b.forgetDevice===true&&current){await db.prepare(DEVICE_SCHEMA).run();for(const device of [cookieValue(request,personalDevice),cookieValue(request,DEVICE_COOKIE)].filter(validToken))await db.prepare("DELETE FROM planning_trusted_devices_2027 WHERE token_hash=? AND teacher_id=?").bind(await hash(device),current.id).run()}
+   if(b.forgetDevice===true&&current){for(const device of [...new Set([cookieValue(request,personalDevice),cookieValue(request,DEVICE_COOKIE)].filter(validToken))]){const digest=await hash(device);await db.batch([db.prepare("DELETE FROM planning_trusted_devices_2027 WHERE token_hash=? AND teacher_id=?").bind(digest,current.id),db.prepare("DELETE FROM planning_device_activity_2027 WHERE device_hash=? AND teacher_id=?").bind(digest,current.id)])}await db.prepare("DELETE FROM planning_access_2027 WHERE teacher_id=? AND kind='session'").bind(current.id).run()}
    const tokens=[...new Set([cookieValue(request),cookieValue(request,PENDING_COOKIE)].filter(validToken))];
    for(const token of tokens){const digest=await hash(token);await db.batch([db.prepare("DELETE FROM planning_access_2027 WHERE token_hash=? AND kind='session'").bind(digest),db.prepare("DELETE FROM planning_device_requests_2027 WHERE token_hash=?").bind(digest)])}
    const res=response({ok:true},200,setCookie("",0));res.headers.append("Set-Cookie",setCookie("",0,PENDING_COOKIE));if(remember)res.headers.append("Set-Cookie",remember);else if(b.forgetDevice===true&&personalDevice)res.headers.append("Set-Cookie",setCookie("",0,personalDevice));return res
