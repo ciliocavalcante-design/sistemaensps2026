@@ -23,9 +23,15 @@ const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
 const random=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
 const hash=async value=>hex(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value))));
 const passwordValid=v=>typeof v==="string"&&v.length>=8&&v.length<=128;
-async function passwordDigest(value,salt){
- const enc=new TextEncoder(),key=await crypto.subtle.importKey("raw",enc.encode(value),"PBKDF2",false,["deriveBits"]);
- return hex(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(salt),iterations:600000},key,256)))
+async function passwordDigest(value,salt,secret){
+ if(typeof secret!=="string"||secret.length<32)throw Error("PASSWORD_SECRET_NOT_CONFIGURED");
+ const enc=new TextEncoder();
+ // Domain-separated pepper from the existing private Cloudflare binding.
+ // Workers currently supports at most 100,000 PBKDF2 iterations.
+ const pepperKey=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+ const input=await crypto.subtle.sign("HMAC",pepperKey,enc.encode("ENSPS-teacher-password-v1\u0000"+value));
+ const key=await crypto.subtle.importKey("raw",input,"PBKDF2",false,["deriveBits"]);
+ return hex(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(salt),iterations:100000},key,256)))
 }
 function sameDigest(a,b){if(typeof a!=="string"||typeof b!=="string"||a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0}
 async function passwordRecord(db,t){
@@ -160,7 +166,7 @@ export async function onRequest({request,env}){
    if(action==="issueLinks"||action==="approve"||action==="deny")return response({ok:false,error:"Acesso por matrícula e senha."},410);
    if(action==="setGeneralPassword"){
     if(!passwordValid(b.password))return response({ok:false,error:"Use uma senha de 8 a 128 caracteres."},400);
-    const salt=random(),digest=await passwordDigest(b.password,salt);
+    const salt=random(),digest=await passwordDigest(b.password,salt,env.PLANNING_PILOT_TOKEN);
     await db.batch([db.prepare("INSERT INTO planning_general_password_2027(id,salt,digest) VALUES(1,?,?) ON CONFLICT(id) DO UPDATE SET salt=excluded.salt,digest=excluded.digest").bind(salt,digest),
      db.prepare("DELETE FROM planning_access_2027 WHERE kind='invite' OR (kind='session' AND teacher_id NOT IN (SELECT teacher_id FROM planning_individual_passwords_2027))"),
      db.prepare("DELETE FROM planning_device_requests_2027"),db.prepare("DELETE FROM planning_login_limits_2027")]);
@@ -187,7 +193,7 @@ export async function onRequest({request,env}){
     let statement;
     if(action==="setIndividualPassword"){
      if(!passwordValid(b.password))return response({ok:false,error:"Use uma senha de 8 a 128 caracteres."},400);
-     const salt=random(),digest=await passwordDigest(b.password,salt);
+     const salt=random(),digest=await passwordDigest(b.password,salt,env.PLANNING_PILOT_TOKEN);
      statement=db.prepare("INSERT INTO planning_individual_passwords_2027(teacher_id,salt,digest) VALUES(?,?,?) ON CONFLICT(teacher_id) DO UPDATE SET salt=excluded.salt,digest=excluded.digest").bind(teacher.id,salt,digest);
     }else statement=db.prepare("DELETE FROM planning_individual_passwords_2027 WHERE teacher_id=?").bind(teacher.id);
     await db.batch([statement,db.prepare("DELETE FROM planning_access_2027 WHERE teacher_id=?").bind(teacher.id),db.prepare("DELETE FROM planning_device_requests_2027 WHERE teacher_id=?").bind(teacher.id),db.prepare("DELETE FROM planning_login_limits_2027 WHERE bucket=?").bind(await hash("login:"+teacher.login))]);
@@ -222,7 +228,7 @@ export async function onRequest({request,env}){
    if(!await rateAllowed(db,"ip:"+ip,40)||!await rateAllowed(db,"login:"+login,8))return response({ok:false,error:"Muitas tentativas. Tente novamente em 15 minutos."},429);
    const teacher=await db.prepare("SELECT id,login,display_name,provisional FROM planning_teachers_2027 WHERE login=? AND active=1").bind(login).first();
    const record=teacher?await passwordRecord(db,teacher):null;
-   if(!record?.digest||!sameDigest(await passwordDigest(password,record.salt),record.digest))return response({ok:false,error:"Matrícula ou senha inválida."},401);
+   if(!record?.digest||!sameDigest(await passwordDigest(password,record.salt,env.PLANNING_PILOT_TOKEN),record.digest))return response({ok:false,error:"Matrícula ou senha inválida."},401);
    const old=await teacherSession(db,request);
    if(old&&old.id!==teacher.id)return response({ok:false,error:"Saia da sessão atual antes de trocar de professor."},409);
    const device=await registerDevice(db,request,teacher);
